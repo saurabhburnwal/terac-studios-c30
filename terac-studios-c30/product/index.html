@@ -204,7 +204,7 @@
   @media (max-width: 700px) { .dock { display: none; } }
 
   /* ---------- Desktop 1440 ---------- */
-  .desk .device { width: 100%; max-width: 1440px; height: 100vh; min-height: 860px; margin: 0 auto; border-radius: 0; box-shadow: none;
+  .desk .device { width: 100%; max-width: 1440px; height: calc(100vh - var(--shell-h, 0px)); min-height: calc(860px - var(--shell-h, 0px)); margin: 0 auto; border-radius: 0; box-shadow: none;
     display: grid; grid-template-columns: 248px minmax(0, 1fr); grid-template-rows: 68px minmax(0, 1fr); }
   .desk.shot .device { height: 900px; min-height: 0; }
   .desk .top { grid-column: 1 / -1; height: 68px; padding: 0 24px 0 28px; border-bottom: 1px solid var(--line); background: var(--bg); }
@@ -389,8 +389,38 @@
   .lp-card.rv { transition: opacity 620ms var(--ease), transform 620ms var(--ease), box-shadow var(--t); transition-delay: var(--d, 0ms); } .lp-card.rv.in:hover { transform: translateY(-2px); box-shadow: 0 10px 24px #0000000f; transition-delay: 0ms; }
   .lp-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 24px #0a06f740; }
   .shot .rv { opacity: 1 !important; transform: none !important; } .shot #s-landing *, .shot .screen.on > * { animation: none !important; } .shot .lp-prog { display: none; }
+  /* ---------- flow: journey cue, identity chip, tiles, outcome cards ---------- */
+  .journey { display: flex; align-items: center; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 5px; margin: 0 0 14px; }
+  .landing .journey { display: none; } .desk .journey { max-width: 1192px; margin: 0 auto 18px; }
+  .jstep { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 50px; border-radius: 11px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); white-space: nowrap; transition: background var(--t), color var(--t); }
+  .jstep .n { width: 20px; height: 20px; border-radius: 10px; display: grid; place-items: center; font-size: 10.5px; font-weight: 700; border: 1px solid var(--line); background: #fff; color: var(--ink-3); }
+  .jstep.on { background: var(--blue-50); color: var(--blue); } .jstep.on .n { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .jstep.done { color: var(--ink-2); } .jstep.done .n { background: var(--blue-50); border-color: transparent; color: var(--blue); }
+  .jctx { display: none; }
+  .desk .jstep { flex-direction: row; gap: 8px; height: 42px; font-size: 14px; } .desk .jstep .n { width: 24px; height: 24px; border-radius: 12px; font-size: 11.5px; }
+  .desk .jctx { display: block; padding: 0 14px 0 10px; font-size: 12.5px; font-weight: 700; color: var(--blue); white-space: nowrap; }
+  .crumb { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; } .crumb .back { margin-bottom: 0; }
+  .idchip { height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid var(--line); background: #fff; font-size: 12.5px; font-weight: 600; color: var(--blue); white-space: nowrap; transition: background var(--t); } .idchip:hover { background: var(--blue-50); }
+  .tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+  .tile { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 3px; transition: transform var(--t) var(--ease), border-color var(--t); } button.tile:hover { border-color: #CFCCC4; transform: translateY(-1px); } button.tile:active { transform: scale(.985); }
+  .tile .label { letter-spacing: 1.3px; font-size: 11px; font-weight: 700; } .tile b { font-size: 18px; letter-spacing: -.4px; } .tile i { font-style: normal; color: var(--blue); font-size: 13px; font-weight: 600; margin-top: 4px; }
+  .tile .bw { display: flex; align-items: baseline; gap: 8px; } .tile .mut { color: var(--ink-2); font-size: 13px; } .tile .ebal { font-size: 22px; margin: 0; }
+  .tile .trow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; } .tile .lk { border: 0; background: none; padding: 0; min-height: 44px; color: var(--blue); font-weight: 600; font-size: 13px; }
+  .desk .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 4px; }
+  .desk .homegrid { grid-template-areas: "pass rec" "est est"; }
+  .appcard { margin: 0 auto 12px; max-width: 420px; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: grid; gap: 6px; justify-items: start; } .appcard b { font-size: 17px; letter-spacing: -.3px; line-height: 1.25; } .appcard small { color: var(--ink-3); font-size: 13px; }
+  .stampcard { display: flex; align-items: center; gap: 14px; text-align: left; width: 100%; max-width: 420px; margin: 0 auto 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; } .stampcard .no { width: 44px; height: 44px; border-radius: 22px; border: 2px solid var(--blue); color: var(--blue); display: grid; place-items: center; font-weight: 800; font-size: 14px; flex: none; }
+  .stampcard small { display: block; color: var(--blue); font-weight: 700; letter-spacing: 1.3px; font-size: 11px; } .stampcard b { font-size: 16px; } .stampcard > span:nth-child(2) { flex: 1; } .stampcard i { font-style: normal; color: var(--blue); font-weight: 600; font-size: 13px; }
+  .result .btn, .result .ghost { max-width: 420px; margin-left: auto; margin-right: auto; display: flex; }
+  .approw { margin: 0 0 10px; } .approw.hl .task { box-shadow: 0 0 0 2px var(--blue); } .approw .sim { height: 40px; margin: 6px 0 0; font-size: 13.5px; }
+  .empty .btn { margin: 14px auto 0; display: inline-flex; }
+  .pp-done { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; } .pp-done .btn { width: auto; height: 40px; font-size: 14px; }
+  .tile .btn.sec, .empty .btn.sec, .pp-done .btn.sec { margin: 0; align-items: center; justify-content: center; } .empty .btn.sec { margin: 14px auto 0; } .tile .trow { margin-top: auto; padding-top: 6px; }
+  .result .btn, .result .ghost { align-items: center; justify-content: center; width: 100%; }
+  .toast { pointer-events: none; } .toast.show { pointer-events: auto; } .toast .tlink { border: 0; background: #ffffff22; color: #fff; border-radius: 8px; padding: 6px 10px; font-weight: 600; font-size: 13px; white-space: nowrap; margin-left: auto; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
+<script src="/shell.js" defer></script>
 </head>
 <body>
 <div class="device" id="dev">
@@ -404,6 +434,7 @@
   </header>
 
   <main class="scroll" id="main">
+    <div class="journey" id="journey" aria-label="Your journey"></div>
 
     <!-- 0 · LANDING (entry) -->
     <section class="screen" id="s-landing" aria-label="Terac for experts">
@@ -458,8 +489,8 @@
             <button class="ghost" data-wb="1">Back</button>
           </div>
           <div class="wstep" data-w="3">
-            <h1>Ready to claim?</h1>
-            <p class="lede">One tap and your pass is yours. Only your name, expertise and stamps are ever shown on it.</p>
+            <h1 id="w3h">Ready to claim?</h1>
+            <p class="lede" id="w3l">One tap and your pass is yours. Only your name, expertise and stamps are ever shown on it.</p>
             <div id="sum"></div>
             <button class="btn" id="w3">Claim my profile</button>
             <button class="btn" id="w4" style="display:none">Go to my pass →</button>
@@ -489,9 +520,10 @@
           </section>
         </div>
         <div id="rec" style="grid-area:rec"></div>
-        <div class="estrip" style="grid-area:est" aria-label="Earnings">
-          <div><span class="label">Ready to cash out</span><b class="ebal" id="bal">$412.50</b></div>
-          <button class="btn sec" id="cashout">Cash out</button>
+        <div class="tiles" style="grid-area:est">
+          <button class="tile" id="tReview"><span class="label">IN REVIEW</span><b id="tRevN">1 application</b><i>View applications →</i></button>
+          <div class="tile" id="tBal"><span class="label">DEMO BALANCE</span><span class="bw"><b class="ebal" id="bal">$412.50</b><span class="mut" id="balState">available</span></span><div class="trow"><button class="lk" id="tEarn">View earnings →</button><button class="btn sec" id="cashout">Cash out</button></div></div>
+          <button class="tile" id="tStamp"><span class="label" id="tStampL">NEXT STAMP</span><b id="tStampT">Onboarding call</b><i>View next stamp →</i></button>
         </div>
       </div>
 
@@ -508,7 +540,7 @@
 
     <!-- 3 · PASSPORT -->
     <section class="screen" id="s-passport" aria-label="Expert passport">
-      <button class="back" id="backPass"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Home</button>
+      <button class="back" id="backPass"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Back to pass</button>
       <h1>Expert passport</h1>
       <p class="lede" id="ppSub"></p>
       <div class="pp-top">
@@ -529,13 +561,13 @@
     </section>
 
     <section class="screen" id="s-study" aria-label="Study details">
-      <button class="back" id="backOpps"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>All studies</button>
+      <div class="crumb"><button class="back" id="backOpps"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Back to opportunities</button><button class="idchip" data-chip></button></div>
       <div id="studyBody"></div>
     </section>
 
     <!-- 5 · SCREENER -->
     <section class="screen" id="s-assess" aria-label="Screener">
-      <button class="back" id="backAssess"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Leave screener</button>
+      <div class="crumb"><button class="back" id="backAssess"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Back to study</button><button class="idchip" data-chip></button></div>
       <div id="assessBody"></div>
     </section>
 
@@ -625,7 +657,7 @@ const TRID = "TR-A47C-9183";
 const SKILLS = { med: "Medical writing", ux: "UX research", sheet: "Spreadsheet modeling" };
 const STAMPS = [["claimed", "Identity claimed", "You claimed your expert profile."], ["study", "First study", "Finish a study for a client."], ["call", "Onboarding call", "Take a 10-minute call so we can match you better.", "Book the call"],
   ["sophia", "Sophia connected", "Text Sophia so she can reach you about studies.", "Connect Sophia"], ["cal", "Calendar connected", "Connect a calendar so matches fit your time.", "Connect calendar"],
-  ["assess", "First assessment", "Pass one skill assessment.", "Start an assessment"], ["payout", "First payout", "Cash out your first earnings.", "Go to cash out"], ["refer", "Referral", "Invite an expert who finishes a study.", "Copy invite link"]];
+  ["assess", "First assessment", "Pass one skill assessment.", "Start an assessment"], ["payout", "First cash-out", "Cash out your first earnings.", "Go to cash out"], ["refer", "Referral", "Invite an expert who finishes a study.", "Copy invite link"]];
 const TASKS = [["call", "10-minute onboarding call", "Tell us how you work for better matches"], ["sophia", "Set up Sophia", "Text Sophia so she can reach you"], ["cal", "Connect your calendar", "Matches you with work that fits"]];
 const QUIZ = {
   med: { name: "Medical writing", min: 15, qs: [
@@ -655,7 +687,7 @@ const PAYS = [["Cardiology Q&A, batch 2", "Submitted Dec 5 · Client is reviewin
   ["Device label review, batch 1", "Nov 10 · Paid out Nov 12", 92.5, "paid"], ["Onboarding study", "Oct 29 · Paid out Nov 3", 157.5, "paid"]];
 
 const S = { stamps: { claimed: 1, study: 1 }, issued: { claimed: "22 Oct", study: "29 Oct" }, bal: 412.5, cashed: false, tab: "your", filter: "all", study: null, assessed: {}, applied: { 2: 1 }, saved: {}, a: null,
-  read: {}, exp: new Set(["Medical writing"]), av: 1, years: 2, name: "Avery", claimed: false, w: 1, edit: false, newest: null, sound: shot ? false : (() => { try { return localStorage.getItem("snd") !== "off"; } catch (e) { return true; } })() };
+  read: {}, approved: {}, exp: new Set(["Medical writing"]), av: 1, years: 2, name: "Avery", claimed: false, w: 1, edit: false, newest: null, sound: shot ? false : (() => { try { return localStorage.getItem("snd") !== "off"; } catch (e) { return true; } })() };
 
 /* ---------- derived ---------- */
 const has = (s) => S.exp.has(SKILLS[s.k]);
@@ -695,6 +727,29 @@ function download(name, type, text) { const a = document.createElement("a"); a.h
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 let mctx; const tw = (t, size, wt, ls) => { try { mctx = mctx || document.createElement("canvas").getContext("2d"); mctx.font = `${wt} ${size}px Geist, Inter, Helvetica, Arial, sans-serif`; return mctx.measureText(t).width + (ls || 0) * Array.from(t).length; } catch (e) { return Array.from(t).length * size * .6; } };
 
+/* ---------- flow: journey, return paths, history ---------- */
+const BACK_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>';
+const setBack = (sel, ret) => { const e = $(sel); if (e) e.innerHTML = BACK_SVG + esc(ret.label); };
+const DRILL = new Set(["study", "passport", "assess"]); let popping = false;
+const DEF_STUDY_RET = { label: "Back to opportunities", fn: () => go("opps") }, DEF_PASS_RET = { label: "Back to pass", fn: () => go("home") };
+const backFns = { study: () => (S.ret || DEF_STUDY_RET).fn(), passport: () => (S.retPass || DEF_PASS_RET).fn(),
+  assess: () => (S.a && S.a.study ? openStudy(S.a.study, S.ret) : S.a && S.a.ret ? S.a.ret.fn() : go("home")) };
+const goBack = () => { if (history.state && history.state.d === cur) history.back(); else backFns[cur] && backFns[cur](); };
+addEventListener("popstate", () => { if (DRILL.has(cur)) { popping = true; try { backFns[cur](); } finally { popping = false; } } });
+function openPassport(ret) { S.retPass = ret || DEF_PASS_RET; go("passport"); }
+const PH = ["Claim", "Find work", "Apply", "Get paid"], newApps = () => Object.keys(S.applied).filter((id) => +id !== 2), xfer = () => S.cashAmt || 412.5;
+function phaseOf(n) { if (n === "welcome") return 0; if (n === "opps" || n === "study") return 1; if (n === "assess") return 2; if (n === "earn") return 3;
+  if (n === "home") return S.cashed ? 3 : newApps().length ? 2 : 1; return S.phase == null ? 1 : S.phase; }
+function renderJourney() {
+  const j = $("#journey"); if (!j || cur === "landing") return; const p = phaseOf(cur); if (cur !== "passport" && cur !== "profile") S.phase = p;
+  const d = [cur !== "welcome" || S.claimed, !!S.a || newApps().length > 0, newApps().length > 0, S.cashed];
+  const ctx = cur === "welcome" ? `Step ${Math.min(S.w, 3)} of 3` : cur === "assess" && S.a ? (S.a.qi < 3 ? `Question ${S.a.qi + 1} of 3` : "Result") : "";
+  j.innerHTML = PH.map((l, i) => `<span class="jstep ${i === p ? "on" : d[i] ? "done" : ""}" ${i === p ? 'aria-current="step"' : ""}><span class="n">${d[i] && i !== p ? "✓" : i + 1}</span><span class="jl">${l}</span></span>`).join("") + `<span class="jctx">${ctx}</span>`;
+}
+function updateChips() { $$("[data-chip]").forEach((b) => (b.textContent = `${S.name} · ${stampCount()} of 8 stamps`)); }
+$$("[data-chip]").forEach((b) => (b.onclick = () => { const from = cur; openPassport({ label: from === "assess" ? "Back to screener" : "Back to study", fn: () => { if (from === "assess") renderAssess(); go(from); } }); }));
+function toastAct(msg, label, fn) { toast(`<span>${msg}</span> <button class="tlink" id="tAct">${label}</button>`); const b = $("#tAct"); if (b) b.onclick = () => { $("#toast").classList.remove("show"); fn(); }; clearTimeout(tt); tt = setTimeout(() => $("#toast").classList.remove("show"), 7000); }
+
 /* ---------- router ---------- */
 const FLOW = new Set(["welcome", "assess"]), NAVOF = { home: "home", passport: "home", opps: "opps", study: "opps", earn: "earn", profile: "profile" };
 const DOCK = [["Claim", ["landing", "welcome"]], ["Pass", ["home", "passport"]], ["Find work", ["opps", "study"]], ["Screener", ["assess"]], ["Get paid", ["earn"]]];
@@ -703,13 +758,14 @@ function go(name) {
   cur = name; $$(".screen").forEach((s) => s.classList.toggle("on", s.id === "s-" + name)); dev.classList.toggle("flow", FLOW.has(name)); dev.classList.toggle("landing", name === "landing");
   $$("nav a").forEach((a) => (a.dataset.go === NAVOF[name] ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   if (!shot && ["home", "opps", "earn", "profile"].includes(name)) history.replaceState(null, "", location.search + "#" + name);
-  main.scrollTop = 0; scrollTo(0, 0); applyName();
+  if (!shot && !popping && DRILL.has(name) && !(history.state && history.state.d === name)) history.pushState({ d: name }, "", location.href);
+  main.scrollTop = 0; scrollTo(0, 0); applyName(); renderJourney(); updateChips();
   ({ home: renderHome, passport: renderPassport, opps: renderOpps, earn: renderEarn, profile: renderProfile, welcome: renderWelcome })[name]?.();
   $$("#steps button").forEach((b, i) => (DOCK[i][1].includes(name) ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
 }
 $$("nav a").forEach((a) => (a.onclick = (e) => { e.preventDefault(); go(a.dataset.go); }));
 $("#avatarBtn").onclick = () => go("profile"); $("#sophiaBtn").onclick = () => openSophia(); $("#bellBtn").onclick = () => openNotifs();
-$("#seePass").onclick = () => go("passport"); $("#backPass").onclick = () => go("home"); $("#backOpps").onclick = () => go("opps"); $("#backAssess").onclick = () => (S.a && S.a.study ? openStudy(S.a.study) : go("home"));
+$("#seePass").onclick = () => openPassport(); $("#backPass").onclick = goBack; $("#backOpps").onclick = goBack; $("#backAssess").onclick = goBack;
 $("#replay").onclick = () => { resetClaim(); go("welcome"); };
 const lpClaim = () => { resetClaim(); go("welcome"); };
 $("#lpClaim").onclick = lpClaim; $("#lpNavClaim").onclick = lpClaim;
@@ -719,14 +775,15 @@ function renderLanding() {
   $("#lpPill").innerHTML = `<div><b>${STUDIES.length}</b> demo studies</div><div><b>${Math.min(...mins)}–${Math.max(...mins)} min</b> per study</div><div><b>$${Math.min(...pays)}–$${Math.max(...pays)}/hr</b> sample rates</div>`;
   $("#lpAll").innerHTML = `Browse all ${STUDIES.length} demo studies ${arrow}`; $("#lpAll").onclick = () => go("opps");
   $("#lpCards").innerHTML = [1, 3, 5].map((id) => { const x = STUDIES.find((y) => y.id === id); return `<button class="lp-card rv" style="--d:${[1, 3, 5].indexOf(id) * 110}ms" data-id="${id}"><div class="top2"><span class="for">For ${who[x.k]}</span>${x.tag ? `<span class="chip">${tag[x.tag] || x.tag}</span>` : ""}</div><b class="tt">${x.t}</b><div class="bot"><span class="rate">$${x.pay}<small>/hr</small></span><span class="meta2">${x.min} min · ${/video/i.test(x.fmt) ? "Interview" : x.fmt}${arrow}</span></div></button>`; }).join("");
-  $$("#lpCards .lp-card").forEach((b) => (b.onclick = () => openStudy(+b.dataset.id)));
+  $$("#lpCards .lp-card").forEach((b) => (b.onclick = () => openStudy(+b.dataset.id, { label: "Back to sample studies", fn: () => go("landing") })));
 }
-const passGo = () => go("passport"); $("#passCard").onclick = passGo; $("#passCard").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); passGo(); } };
+const passGo = () => openPassport(); $("#passCard").onclick = passGo; $("#passCard").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); passGo(); } };
 
 /* ---------- claim ---------- */
 function resetClaim() { S.edit = false; S.claimed = false; S.w = 1; $("#idcard").classList.remove("claimed"); $("#idTier").textContent = "EXPERT · UNCLAIMED"; $("#w3").style.display = ""; $("#w4").style.display = "none"; $("#w5").style.display = "none"; setW(1); }
 function setW(n) { S.w = n; $("#w3").textContent = S.edit ? "Save changes" : "Claim my profile"; $("#wcancel").style.display = S.edit && n === 1 ? "" : "none"; $("#w3back").style.display = n === 3 && !S.claimedNow ? "" : "none";
-  $$(".wstep").forEach((s) => s.classList.toggle("on", +s.dataset.w === n)); $$("#wsteps i").forEach((i, k) => i.classList.toggle("on", k < n)); if (n === 3) renderSum(); }
+  $$(".wstep").forEach((s) => s.classList.toggle("on", +s.dataset.w === n)); $$("#wsteps i").forEach((i, k) => i.classList.toggle("on", k < n)); if (n === 3) renderSum(); claimText(); renderJourney(); }
+function claimText() { const on = S.claimedNow && !S.edit; if ($("#w3h")) { $("#w3h").textContent = on ? "Profile claimed" : "Ready to claim?"; $("#w3l").textContent = on ? "Your expert pass is ready. Stamp 01 · Identity claimed. Only your name, expertise and stamps are ever shown on it." : "One tap and your pass is yours. Only your name, expertise and stamps are ever shown on it."; } }
 function renderWelcome() {
   $("#nameIn").value = S.name;
   $("#exp").innerHTML = EXPERT_OPTS.map((o) => `<button class="pick" aria-pressed="${S.exp.has(o)}">${o}</button>`).join("");
@@ -741,7 +798,7 @@ function idRole() { $("#idRole").textContent = roleLine(); $("#w1").disabled = !
 function renderSum() { $("#sum").innerHTML = `<div class="sumrow"><span>Name</span><b>${esc(S.name)}</b></div><div class="sumrow"><span>Expertise</span><b>${[...S.exp].join(", ")}</b></div><div class="sumrow"><span>Experience</span><b>${YEARS[S.years]}</b></div><div class="sumrow"><span>Time</span><b>${AVAIL[S.av][0]}</b></div>`; }
 $("#nameIn").oninput = (e) => { S.name = e.target.value.trim().slice(0, 24) || "Avery"; applyName(); };
 $("#w1").onclick = () => setW(2); $("#w2").onclick = () => setW(3);
-$("#w3").onclick = () => { if (S.edit) { S.edit = false; toast("Saved · your matches are updated"); go("profile"); return; } S.claimed = true; S.claimedNow = true; const c = $("#idcard"); c.classList.add("claimed"); $("#idTier").textContent = "EXPERT · TIER 1"; thunk(); sfx("win"); burst($("#stampBox")); toast(`Claimed. Your pass is live: <b>${TRID}</b>`);
+$("#w3").onclick = () => { if (S.edit) { S.edit = false; toast("Saved · your matches are updated"); go("profile"); return; } S.claimed = true; S.claimedNow = true; const c = $("#idcard"); c.classList.add("claimed"); $("#idTier").textContent = "EXPERT · TIER 1"; thunk(); sfx("win"); burst($("#stampBox")); toast("Profile claimed. Your expert pass is ready."); claimText(); renderJourney();
   $("#w3").style.display = "none"; $("#w3back").style.display = "none"; $("#w4").style.display = ""; $("#w5").style.display = ""; };
 $("#w4").onclick = () => { S.claimedNow = false; go("home"); }; $("#w5").onclick = () => dlPass();
 
@@ -762,25 +819,31 @@ function renderStamps() {
 }
 function renderPassport() {
   const n = stampCount(), nx = nextStamp(); $("#ppSub").textContent = `Issued to ${S.name} · ${TRID}`; $("#ppCount").textContent = `${n} of 8`; $("#ppBar").style.width = n / 8 * 100 + "%"; $("#ppWrap").setAttribute("aria-valuenow", n);
-  $("#ppNext").innerHTML = nx ? `<div class="pp-next"><div class="label">Next stamp · No. ${String(STAMPS.indexOf(nx) + 1).padStart(2, "0")}</div><b>${nx[1]}</b><p>${nx[2]}</p><button class="btn" id="ppAct">${nx[3]}</button></div>` : `<div class="pp-done">All 8 stamps earned. Your passport is complete.</div>`;
-  if (nx) $("#ppAct").onclick = () => doStamp(nx[0]);
+  $("#ppNext").innerHTML = nx ? `<div class="pp-next"><div class="label">Next stamp · No. ${String(STAMPS.indexOf(nx) + 1).padStart(2, "0")}</div><b>${nx[1]}</b><p>${nx[2]}</p><button class="btn" id="ppAct">${nx[3]}</button></div>` : `<div class="pp-done"><span>All 8 stamps earned</span><button class="btn sec" id="ppBrowse">Browse opportunities</button></div>`;
+  if (nx) $("#ppAct").onclick = () => doStamp(nx[0]); else $("#ppBrowse").onclick = () => go("opps");
+  setBack("#backPass", S.retPass || DEF_PASS_RET);
   $("#ppGrid").innerHTML = STAMPS.map(([id, t, how], i) => { const on = S.stamps[id], inner = `${seal(i + 1, on)}<div class="t"><b>${t}</b><span class="d">${how}</span><span class="iss">${on ? `Issued ${S.issued[id] || "today"} · No. ${String(i + 1).padStart(2, "0")}` : "Not yet earned"}</span></div>${on ? '<span class="chip ok">Earned</span>' : '<span class="chev">›</span>'}`;
     return on ? `<div class="pp-item ${S.newest === id ? "new" : ""}" data-id="${id}">${inner}</div>` : `<button class="pp-item locked" data-id="${id}" data-act="${id}" aria-label="${t}: not earned. ${how}">${inner}</button>`; }).join("");
   $$("#ppGrid [data-act]").forEach((b) => (b.onclick = () => doStamp(b.dataset.act)));
 }
 
 /* ---------- home ---------- */
+function approve(id) { const s = STUDIES.find((x) => x.id === id); if (!s || S.approved[id] || S.cashed) return; S.approved[id] = 1; S.bal = +(S.bal + estOf(s)).toFixed(2); sfx("coin"); renderHome();
+  toastAct(`Demo study approved. ${money(estOf(s))} is available.`, "View earnings", () => go("earn")); }
 function renderHome() {
   applyName(); renderStamps(); const n = stampCount(), nx = nextStamp(), top = ranked()[0], f = fits().length;
   $("#hello").textContent = "Good morning, " + S.name; $("#hsub").textContent = f ? `${f} ${f === 1 ? "study fits" : "studies fit"} your profile and time this week.` : "Add an area of expertise to see matched studies.";
   $("#prole").textContent = roleLine() + " · Tier 1"; $("#pbarfill").style.width = n / 8 * 100 + "%"; $("#pbarWrap").setAttribute("aria-valuenow", n); $("#pcount2").textContent = `${n} of 8 stamps`; $("#pnext").textContent = nx ? `Next: ${nx[1]} →` : "Passport complete";
   const why = reasons(top).slice(0, 2).map((r) => `<li><span class="ck">✓</span>${r}</li>`).join("");
-  $("#rec").innerHTML = `<div class="sec" style="margin-top:22px"><h2>Recommended for you</h2><button id="seeAll">See all ${STUDIES.length}</button></div><div class="study rec"><div class="h"><div><b class="tt">${top.t}</b><div class="who">${top.who}</div></div><div class="pay">$${top.pay}<small>/hr</small></div></div>
-    <ul class="why">${why}</ul><div class="m"><span>${top.min} min</span><span>·</span><span>est. ${money(estOf(top))}</span><span>·</span><span>${matchOf(top)}% match</span></div><button class="btn" id="recGo">View study</button></div>`;
-  $("#seeAll").onclick = () => go("opps"); $("#recGo").onclick = () => openStudy(top.id);
-  $("#bal").textContent = money(S.bal); const cb = $("#cashout"); cb.disabled = S.cashed || !S.bal; cb.textContent = S.cashed ? "All cashed out" : "Cash out";
+  $("#rec").innerHTML = `<div class="sec" style="margin-top:22px"><h2>Your next step</h2><button id="seeAll">See all ${STUDIES.length}</button></div><div class="study rec"><div class="h"><div><b class="tt">${top.t}</b><div class="who">${top.who}</div></div><div class="pay">$${top.pay}<small>/hr</small></div></div>
+    <ul class="why">${why}</ul><div class="m"><span>${top.min} min</span><span>·</span><span>est. ${money(estOf(top))}</span><span>·</span><span>${matchOf(top)}% match</span></div><button class="btn" id="recGo">Review study</button></div>`;
+  $("#seeAll").onclick = () => go("opps"); $("#recGo").onclick = () => openStudy(top.id, { label: "Back to pass", fn: () => go("home") });
+  $("#bal").textContent = money(S.cashed ? xfer() : S.bal); $("#balState").textContent = S.cashed ? "in transit" : "available"; const nWait = 1 + Object.keys(S.applied).filter((id) => +id !== 2 && !S.approved[id]).length;
+  $("#tRevN").textContent = `${nWait} ${nWait === 1 ? "application" : "applications"}`; $("#tStampL").textContent = nx ? `NEXT STAMP · NO. ${String(STAMPS.indexOf(nx) + 1).padStart(2, "0")}` : "PASSPORT"; $("#tStampT").textContent = nx ? nx[1] : "All 8 stamps earned";
+  $("#tReview").onclick = () => { S.tab = "wait"; renderHome(); $(".tabs").scrollIntoView({ behavior: "smooth", block: "start" }); }; $("#tStamp").onclick = () => openPassport(); $("#tEarn").onclick = () => go("earn");
+  const cb = $("#cashout"); cb.disabled = S.cashed || !S.bal; cb.textContent = S.cashed ? "All cashed out" : "Cash out";
   $$(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.tab === S.tab));
-  const left = TASKS.filter((t) => !S.stamps[t[0]]).length + Object.keys(QUIZ).filter((k) => !S.assessed[k]).length, wait = 1 + Object.keys(S.applied).filter((id) => +id !== 2).length; $("#cYour").textContent = left; $("#cWait").textContent = wait;
+  const left = TASKS.filter((t) => !S.stamps[t[0]]).length + Object.keys(QUIZ).filter((k) => !S.assessed[k]).length, wait = nWait; $("#cYour").textContent = left; $("#cWait").textContent = wait;
   const chev = '<span class="chev">›</span>';
   if (S.tab === "your") {
     $("#tabBody").innerHTML = `<div class="tasklist"><div class="group">Earn your next stamps</div>` + TASKS.map(([id, t, s]) => `<button class="task ${S.stamps[id] ? "done" : ""}" data-t="${id}"><div class="t"><b>${t}</b><i>${s}</i></div>${S.stamps[id] ? '<span class="chip ok">Stamped</span>' : '<span class="chip">+ stamp</span>' + chev}</button>`).join("")
@@ -788,11 +851,15 @@ function renderHome() {
     $$("#tabBody [data-t]").forEach((b) => (b.onclick = () => { earnStamp(b.dataset.t, q.get("state") === "stamp"); renderHome(); }));
     $$("#tabBody [data-a]").forEach((b) => (b.onclick = () => startAssess(b.dataset.a)));
   } else if (S.tab === "wait") {
-    const ids = [2].concat(Object.keys(S.applied).map(Number).filter((id) => id !== 2));
-    $("#tabBody").innerHTML = `<div class="group">Applications under review</div>` + ids.map((id) => { const s = STUDIES.find((x) => x.id === id); return `<button class="task" data-s="${id}"><div class="t"><b>${s.t}</b><i>${id === 2 ? "Applied Nov 24" : "Applied today"} · the client replies in about a day</i></div><span class="chip grey">In review</span></button>`; }).join("");
-    $$("#tabBody [data-s]").forEach((b) => (b.onclick = () => openStudy(+b.dataset.s)));
+    const ids = [2].concat(newApps().map(Number)).filter((id) => !S.approved[id]);
+    $("#tabBody").innerHTML = ids.length ? `<div class="group">Applications under review</div>` + ids.map((id) => { const s = STUDIES.find((x) => x.id === id);
+      return `<div class="approw ${S.focusApp === id ? "hl" : ""}"><button class="task" data-s="${id}"><div class="t"><b>${s.t}</b><i>${id === 2 ? "Applied Nov 24" : "Applied today"} · the client replies in about a day</i></div><span class="chip grey">In review</span></button>${id !== 2 && !S.cashed ? `<button class="ghost sim" data-sim="${id}">Simulate study approval</button>` : ""}</div>`; }).join("")
+      : `<div class="empty">No applications in review yet.<br><button class="btn sec" id="emFind">Find a study</button></div>`;
+    $$("#tabBody [data-s]").forEach((b) => (b.onclick = () => openStudy(+b.dataset.s, { label: "Back to application", fn: () => { S.tab = "wait"; go("home"); } })));
+    $$("#tabBody [data-sim]").forEach((b) => (b.onclick = () => approve(+b.dataset.sim)));
+    $("#emFind")?.addEventListener("click", () => go("opps"));
   } else {
-    $("#tabBody").innerHTML = `<div class="group">Completed</div>` + ["Onboarding study|Oct 29|$157.50", "Device label review, batch 1|Nov 10|$92.50", "UX critique session|Nov 24|$27.50"].map((x) => { const p = x.split("|"); return `<div class="task"><div class="t"><b>${p[0]}</b><i>${p[1]}</i></div><b style="font-size:15px">${p[2]}</b></div>`; }).join("");
+    $("#tabBody").innerHTML = `<div class="group">Completed</div>` + Object.keys(S.approved).map((id) => { const s = STUDIES.find((x) => x.id === +id); return `${s.t}|Today|${money(estOf(s))}`; }).concat(["Onboarding study|Oct 29|$157.50", "Device label review, batch 1|Nov 10|$92.50", "UX critique session|Nov 24|$27.50"]).map((x) => { const p = x.split("|"); return `<div class="task"><div class="t"><b>${p[0]}</b><i>${p[1]}</i></div><b style="font-size:15px">${p[2]}</b></div>`; }).join("");
   }
 }
 $$(".tab").forEach((b) => (b.onclick = () => { S.tab = b.dataset.tab; renderHome(); }));
@@ -805,10 +872,12 @@ function renderOpps() {
   let list = ranked(); if (S.filter === "quick") list = list.filter((s) => s.min < 30); if (S.filter === "pay") list = list.filter((s) => s.pay >= 48); if (S.filter === "saved") list = list.filter((s) => S.saved[s.id]);
   $("#studies").innerHTML = list.map((s) => { const m = matchOf(s), on = has(s); return `<button class="study" data-id="${s.id}"><div class="h"><div><b class="tt">${s.t}</b><div class="who">${s.who}</div></div><div class="pay">$${s.pay}<small>/hr</small></div></div>
     <div class="m"><span>${s.min} min</span><span>·</span><span class="dots5">${[1, 2, 3, 4, 5].map((i) => `<i class="${m >= 55 + i * 8 ? "on" : ""}"></i>`).join("")}</span><span>${m}% match</span><span class="sp"></span>${S.applied[s.id] ? '<span class="chip ok">Applied</span>' : !on ? `<span class="chip grey">Add ${SKILLS[s.k]}</span>` : S.saved[s.id] ? '<span class="chip">Saved</span>' : s.tag ? `<span class="chip">${s.tag}</span>` : ""}</div></button>`; }).join("")
-    || `<div class="empty">${S.filter === "saved" ? "No saved studies yet. Open a study and tap the bookmark." : "No studies for this filter."}</div>`;
-  $$("#studies .study").forEach((b) => (b.onclick = () => openStudy(+b.dataset.id)));
+    || `<div class="empty">${S.filter === "saved" ? "No saved studies yet." : "No studies match these filters."}<br><button class="btn sec" id="emClear">${S.filter === "saved" ? "Browse studies" : "Clear filters"}</button></div>`;
+  $("#emClear")?.addEventListener("click", () => { S.filter = "all"; renderOpps(); });
+  $$("#studies .study").forEach((b) => (b.onclick = () => { const y = main.scrollTop, f = S.filter; openStudy(+b.dataset.id, { label: f === "saved" ? "Back to saved studies" : "Back to opportunities", fn: () => { go("opps"); main.scrollTop = y; } }); }));
 }
-function openStudy(id) {
+function openStudy(id, ret) {
+  if (ret) S.ret = ret; else if (cur !== "study" || S.study !== id) S.ret = DEF_STUDY_RET;
   S.study = id; const s = STUDIES.find((x) => x.id === id), ap = S.applied[id], on = has(s), sk = SKILLS[s.k], sv = S.saved[id];
   const rs = reasons(s).map((r, i) => `<li><span class="ck">${i === 0 && !on ? "○" : "✓"}</span>${r}</li>`).join("");
   $("#studyBody").innerHTML = `<div class="twocol"><div><h1 style="margin-top:0">${s.t}</h1><p class="lede" style="margin-top:-8px">${s.who} · ${s.domain}</p>
@@ -819,27 +888,29 @@ function openStudy(id) {
     <p class="privacy">Demo match: based on the expertise and time you chose. The client confirms eligibility after screening.</p></div>
     <div class="side">${on ? "" : `<div class="need"><span>This study needs <b>${sk}</b>. Add it to your profile to apply.</span></div>`}
     <div class="sec" style="margin:0 4px 6px"><h2>Before you start</h2></div><ul class="reqs"><li><span class="ck">${on ? "✓" : "○"}</span>${sk} on your profile</li><li><span class="ck">✓</span>${s.min} minutes free in the next 7 days</li><li><span class="ck">${ap ? "✓" : "○"}</span>${ap ? "Screener complete" : "3-question screener (about 2 min)"}</li></ul>
-    <div class="sticky" style="display:flex;gap:10px"><button class="btn" id="${ap || on ? "startQ" : "addSkill"}" ${ap ? "disabled" : ""}>${ap ? "Applied · reply in ~1 day" : on ? "Start the 3-question screener" : `Add ${sk} to apply`}</button>
+    <div class="sticky" style="display:flex;gap:10px"><button class="btn" id="${ap ? "viewApp" : on ? "startQ" : "addSkill"}">${ap ? "View application" : on ? "Start the 3-question screener" : `Add ${sk} to apply`}</button>
       <button class="bm" id="bmBtn" aria-pressed="${!!sv}" aria-label="${sv ? "Remove from saved" : "Save study"}"><svg width="20" height="20" viewBox="0 0 24 24" fill="${sv ? "#0A06F7" : "none"}" stroke="${sv ? "#0A06F7" : "#111"}" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg></button></div></div></div>`;
-  go("study"); const b = $("#startQ"); if (b && !ap && on) b.onclick = () => startAssess(s.k, id);
+  go("study"); setBack("#backOpps", S.ret); const va = $("#viewApp"); if (va) va.onclick = () => { S.tab = "wait"; S.focusApp = id; go("home"); }; const b = $("#startQ"); if (b && !ap && on) b.onclick = () => startAssess(s.k, id);
   $("#bmBtn").onclick = () => { S.saved[id] = !S.saved[id]; toast(S.saved[id] ? "Saved to your list" : "Removed from saved"); openStudy(id); };
   const ad = $("#addSkill"); if (ad) ad.onclick = () => { S.exp.add(sk); toast(`Added <b>${sk}</b> to your profile`); openStudy(id); };
 }
 
 /* ---------- screener: no answer reveal, back, time left, privacy, keyboard ---------- */
-function startAssess(k, study) { S.a = { k, qi: 0, ans: [null, null, null], study }; renderAssess(); go("assess"); }
+function startAssess(k, study) { const from = cur === "assess" ? "home" : cur; S.a = { k, qi: 0, ans: [null, null, null], study, ret: { label: from === "passport" ? "Back to passport" : "Back to pass", fn: () => go(from) } }; renderAssess(); go("assess"); }
 function renderAssess() {
-  const a = S.a, qz = QUIZ[a.k], body = $("#assessBody");
+  const a = S.a, qz = QUIZ[a.k], body = $("#assessBody"); setBack("#backAssess", { label: a.study ? "Back to study" : a.ret.label }); renderJourney();
   if (a.qi >= 3) {
     if (a.scoring) { body.innerHTML = `<div class="scoring"><div class="pulse"><i></i><i></i><i></i></div><b style="font-size:18px">Sophia is reading your answers…</b></div>`; return; }
     const ok = a.ans.filter((x, i) => x === qz.qs[i][2]).length, pass = ok >= 2;
-    if (!a.fin) { a.fin = true; if (pass) { S.assessed[a.k] = 1; if (a.study) S.applied[a.study] = 1; setTimeout(() => { const first = !S.stamps.assess; earnStamp("assess"); if (!first) thunk(); sfx("win"); burst($(".rs")); }, 350); } }
+    if (!a.fin) { a.fin = true; a.first = !S.stamps.assess; if (pass) { S.assessed[a.k] = 1; if (a.study) { S.applied[a.study] = 1; S.focusApp = a.study; } setTimeout(() => { earnStamp("assess"); if (!a.first) thunk(); sfx("win"); burst($(".rs")); renderJourney(); }, 350); } }
     const st = a.study && STUDIES.find((x) => x.id === a.study);
-    body.innerHTML = `<div class="result"><div class="rs ${pass ? "" : "no"}"><div><b>${pass ? "✓" : "–"}</b><small>${pass ? (st ? "IN THE POOL" : "ADDED") : "NOT NOW"}</small></div></div>
-      <h2>${pass ? (st ? "You're in the pool" : `${qz.name} is on your pass`) : (st ? "Not a fit for this study right now" : "Not passed this time")}</h2>
-      <p>${pass ? (st ? `You applied to “${st.t}”. The client replies in about a day, and you'll see it under review.` : "New studies in this area now match you better.") : "Thank you for your time. Here are studies that fit your profile, and you can try this one again later."}</p>
-      <button class="btn" id="rOpp">${pass ? "See matching studies" : "See studies that fit you"}</button><button class="ghost" id="rHome">Back to my pass</button></div>`;
-    $("#rOpp").onclick = () => go("opps"); $("#rHome").onclick = () => go("home"); return;
+    body.innerHTML = `<div class="result"><div class="rs ${pass ? "" : "no"}"><div><b>${pass ? "✓" : "–"}</b><small>${pass ? (st ? "IN REVIEW" : "ADDED") : "NOT NOW"}</small></div></div>
+      <h2>${pass ? (st ? "Application in review" : "Assessment complete") : (st ? "This study isn't a fit right now" : "Not passed this time")}</h2>
+      <p>${pass ? (st ? "You'll find this study under In review on your pass." : `${qz.name} is on your pass. New studies in this area now match you better.`) : "Thank you for your time. Here are studies that fit your profile."}</p>
+      ${pass && st ? `<div class="appcard"><span class="chip ok">Application sent</span><b>${st.t}</b><small>Demo study</small></div>` : ""}${pass && a.first ? '<button class="stampcard" id="rStamp"><span class="no">06</span><span><small>STAMP EARNED</small><b>First assessment</b></span><i>View stamp ›</i></button>' : ""}
+      <button class="btn" id="rPrimary">${pass ? (st ? "View application" : "View passport") : "Find matching studies"}</button><button class="ghost" id="rOpp">${pass ? "Browse opportunities" : "Back to my pass"}</button></div>`;
+    $("#rPrimary").onclick = () => (pass ? (st ? ((S.tab = "wait"), go("home")) : openPassport()) : go("opps")); $("#rOpp").onclick = () => (pass ? go("opps") : go("home"));
+    $("#rStamp")?.addEventListener("click", () => openPassport({ label: "Back to result", fn: () => go("assess") })); return;
   }
   const [qq, opts] = qz.qs[a.qi], mins = Math.max(1, Math.ceil((3 - a.qi) * 0.6)), picked = a.ans[a.qi];
   body.innerHTML = `<div class="aprog"><span class="label">${qz.name} · question ${a.qi + 1} of 3</span><span class="label">About ${mins} min left</span></div>
@@ -867,10 +938,11 @@ function chartSvg() {
       return `<rect x="${x}" y="${base - h}" width="${bw}" height="${h}" rx="6" fill="${last ? "#0A06F7" : v ? "#CFCCC4" : "#ECEAE4"}"/><text x="${x + bw / 2}" y="${base + 18}" text-anchor="middle" font-size="11" fill="#8A8A86">${d}</text>` +
         (v ? `<text x="${x + bw / 2}" y="${base - h - 6}" text-anchor="middle" font-size="11" font-weight="600" fill="${last ? "#0A06F7" : "#4A4A4A"}">$${v % 1 ? v.toFixed(2) : v}</text>` : ""); }).join("") + `</svg>`;
 }
-const payRows = () => (S.cashed ? [["Cash-out to bank ····0000", `Today · Expected ${bizDay(1)} to ${bizDay(2)}`, -412.5, "transit"]] : []).concat(PAYS.map((p) => (S.cashed && p[3] === "available" ? [p[0], p[1].replace("Available", "Included in your cash-out"), p[2], "cashout"] : p)));
+const apRows = () => Object.keys(S.approved).map((id) => { const s = STUDIES.find((x) => x.id === +id); return [s.t, "Today · Available", estOf(s), "available"]; });
+const payRows = () => (S.cashed ? [["Cash-out to bank ····0000", `Today · Expected ${bizDay(1)} to ${bizDay(2)}`, -xfer(), "transit"]] : []).concat(apRows().concat(PAYS).map((p) => (S.cashed && p[3] === "available" ? [p[0], p[1].replace("Available", "Included in your cash-out"), p[2], "cashout"] : p)));
 function renderEarn() {
-  $("#bal2").textContent = money(S.bal); const b = $("#cashout2"); b.disabled = S.cashed || !S.bal; b.textContent = S.cashed ? "All cashed out" : "Cash out"; $("#balSub").textContent = S.cashed ? `${money(412.5)} in transit · expected ${bizDay(1)} to ${bizDay(2)}` : `Arrives ${bizDay(1)} to ${bizDay(2)}`;
-  $("#sts").innerHTML = `<div class="p"><span>Pending</span><b>${money(35)}</b></div><div class="a"><span>${S.cashed ? "In transit" : "Available"}</span><b>${money(S.cashed ? 412.5 : S.bal)}</b></div><div><span>Paid out</span><b>${money(250)}</b></div>`;
+  $("#bal2").textContent = money(S.bal); const b = $("#cashout2"); b.disabled = S.cashed || !S.bal; b.textContent = S.cashed ? "All cashed out" : "Cash out"; $("#balSub").textContent = S.cashed ? `${money(xfer())} in transit · expected ${bizDay(1)} to ${bizDay(2)}` : `Arrives ${bizDay(1)} to ${bizDay(2)}`;
+  $("#sts").innerHTML = `<div class="p"><span>Pending</span><b>${money(35)}</b></div><div class="a"><span>${S.cashed ? "In transit" : "Available"}</span><b>${money(S.cashed ? xfer() : S.bal)}</b></div><div><span>Paid out</span><b>${money(250)}</b></div>`;
   $("#chart").innerHTML = chartSvg(); const rows = payRows();
   $("#pays").innerHTML = rows.map(([t, s, a, c], i) => `<button class="pay-row ${c === "transit" ? "new" : ""}" data-i="${i}"><div class="t"><b>${t}</b><small>${s}</small></div><span class="chip ${c === "pending" ? "pend" : c === "available" ? "ok" : "grey"}">${c === "pending" ? "Pending" : c === "available" ? "Available" : c === "transit" ? "In transit" : c === "cashout" ? "In cash-out" : "Paid out"}</span><span class="amt">${a < 0 ? "−" : "+"}${money(Math.abs(a))}</span></button>`).join("");
   $$("#pays .pay-row").forEach((r) => (r.onclick = () => receipt(+r.dataset.i)));
@@ -880,7 +952,7 @@ function receipt(i) { const r = payRows()[i], lab = { pending: "Pending approval
 $("#exportCsv").onclick = () => { download("terac-earnings-demo.csv", "text/csv;charset=utf-8", "\uFEFFitem,status,detail,amount\n" + payRows().map((r) => `"${r[0]}",${r[3]},"${r[1]}",${r[2].toFixed(2)}`).join("\n") + "\n"); toast("Exported demo earnings as CSV"); };
 const openCash = () => { $("#shGet").textContent = money(S.bal); $("#shEta").textContent = `${bizDay(1)} to ${bizDay(2)}`; $("#sh-t").textContent = "Cash out " + money(S.bal); dev.classList.remove("open2"); dev.classList.add("open"); }, close = () => { dev.classList.remove("open"); dev.classList.remove("open2"); };
 $("#cashout").onclick = openCash; $("#cashout2").onclick = openCash; $("#cancel").onclick = close; $("#scrim").onclick = close; $("#sh2-x").onclick = close;
-$("#confirm").onclick = () => { close(); S.cashed = true; S.bal = 0; sfx("coin"); toast(`Cash-out sent (demo) · expected ${bizDay(1)} to ${bizDay(2)}`); S.stamps.payout || setTimeout(() => earnStamp("payout"), 1400); cur === "home" ? renderHome() : cur === "earn" ? renderEarn() : cur === "passport" && renderPassport(); };
+$("#confirm").onclick = () => { close(); S.cashAmt = S.bal; S.cashed = true; S.bal = 0; sfx("coin"); S.stamps.payout || setTimeout(() => earnStamp("payout"), 7400); if (cur === "earn") renderEarn(); else go("earn"); toastAct(`Demo cash-out sent · ${money(S.cashAmt)} · expected ${bizDay(1)} to ${bizDay(2)}.`, "View cash-out receipt", () => receipt(0)); };
 
 /* ---------- profile + shareable pass ---------- */
 function passSvg() {
@@ -899,7 +971,7 @@ function renderProfile() {
   applyName(); const n = stampCount(); $("#profStamps").textContent = `${n} of 8 stamps`; $("#profExp").textContent = [...S.exp].join(", ") || "-"; $("#profYrs").textContent = YEARS[S.years]; $("#profAv").textContent = AVAIL[S.av][0]; $("#profSub").textContent = ([...S.exp][0] || "Expert") + " · Tier 1";
   $("#pubpass").innerHTML = `<div class="band"><span>EXPERT · TIER 1</span><span>${TRID}</span></div><div class="pb"><span class="pstamp">CLAIMED</span><b>${esc(S.name)}</b><small>${roleLine()}</small><div class="dots8">${STAMPS.map((s, i) => `<i class="${S.stamps[s[0]] ? "on" : ""}">${String(i + 1).padStart(2, "0")}</i>`).join("")}</div><small style="display:block;margin-top:8px">${n} of 8 stamps</small></div>`;
 }
-$("#pfPass").onclick = (e) => { e.preventDefault(); go("passport"); };
+$("#pfPass").onclick = (e) => { e.preventDefault(); openPassport({ label: "Back to profile", fn: () => go("profile") }); };
 const editClaim = (n) => { S.edit = true; S.claimedNow = false; $("#idcard").classList.add("claimed"); $("#idTier").textContent = "EXPERT · TIER 1"; $("#w3").style.display = ""; $("#w4").style.display = "none"; $("#w5").style.display = "none"; go("welcome"); setW(n); };
 $("#pfExp").onclick = (e) => { e.preventDefault(); editClaim(1); }; $("#pfYrs").onclick = (e) => { e.preventDefault(); editClaim(2); }; $("#pfAv").onclick = (e) => { e.preventDefault(); editClaim(2); };
 $$("[data-wb]").forEach((b) => (b.onclick = () => setW(+b.dataset.wb))); $("#wcancel").onclick = () => { S.edit = false; go("profile"); }; $("#dlPass").onclick = dlPass;
@@ -908,11 +980,11 @@ addEventListener("hashchange", () => { const h = location.hash.slice(1); if (NAV
 /* ---------- sheet2: notifications, Sophia thread, receipts ---------- */
 function sheet2(title, html) { $("#sh2-t").textContent = title; $("#sh2-b").innerHTML = html; dev.classList.remove("open"); dev.classList.add("open2"); }
 function openNotifs() {
-  $(".ping")?.remove(); const top = ranked()[0];
+  $(".ping")?.remove(); const from = cur, top = ranked()[0];
   const N = [["study", `New match: ${top.t}`, `${matchOf(top)}% match · $${top.pay}/hr`], ["wait", "Medical device label review is under review", "The client usually replies in about a day"],
-    ["pay", S.cashed ? `${money(412.5)} cash-out is in transit` : `${money(S.bal)} is available to cash out`, `Expected ${bizDay(1)} to ${bizDay(2)}`]];
+    ["pay", S.cashed ? `${money(xfer())} cash-out is in transit` : `${money(S.bal)} is available to cash out`, `Expected ${bizDay(1)} to ${bizDay(2)}`]];
   sheet2("Notifications", N.map(([id, t, d]) => `<button class="task" data-n="${id}"><span class="notif-dot ${S.read[id] ? "read" : ""}"></span><div class="t"><b>${t}</b><i>${d}</i></div><span class="chev">›</span></button>`).join(""));
-  $$("#sh2-b [data-n]").forEach((b) => (b.onclick = () => { close(); const n = b.dataset.n; S.read[n] = 1; if (n === "study") openStudy(top.id); else if (n === "wait") { S.tab = "wait"; go("home"); } else go("earn"); }));
+  $$("#sh2-b [data-n]").forEach((b) => (b.onclick = () => { close(); const n = b.dataset.n; S.read[n] = 1; if (n === "study") openStudy(top.id, { label: "Back to notifications", fn: () => { go(from); openNotifs(); } }); else if (n === "wait") { S.tab = "wait"; go("home"); } else go("earn"); }));
 }
 function openSophia() {
   const f = fits().length, nx = nextStamp(), sk = [...S.exp][0] || "your";
@@ -922,12 +994,12 @@ function openSophia() {
   $$("#sugg [data-s]").forEach((b) => (b.onclick = () => ask(b.dataset.s, b.textContent.replace("›", "").trim())));
 }
 function answer(k) {
-  const top = ranked()[0], nx = nextStamp(), eta = `${bizDay(1)} to ${bizDay(2)}`, chips = [`${top.min} min`, `$${top.pay}/hr`, `Est. ${money(estOf(top))}`];
+  const from = cur, top = ranked()[0], nx = nextStamp(), eta = `${bizDay(1)} to ${bizDay(2)}`, chips = [`${top.min} min`, `$${top.pay}/hr`, `Est. ${money(estOf(top))}`];
   const fit = `${has(top) ? "your " + SKILLS[top.k].toLowerCase() + " profile" : "part of your profile"} and the time you have: ${AVAIL[S.av][0].toLowerCase()}`;
-  if (k === "best") return { lab: "BEST MATCH FOR YOU", h: top.t, t: `It matches ${fit}.`, chips, a: ["View study", () => openStudy(top.id)] };
-  if (k === "why") return { lab: "WHY YOU MATCHED", h: top.t, t: `You match through ${fit}. This is a demo estimate; the client confirms eligibility after screening.`, chips, a: ["View study", () => openStudy(top.id)] };
-  if (k === "stamp") return nx ? { lab: "YOUR NEXT STAMP", h: `No. ${String(STAMPS.indexOf(nx) + 1).padStart(2, "0")} · ${nx[1]}`, t: nx[2], a: ["Open passport", () => go("passport")] } : { lab: "YOUR PASSPORT", h: "Every stamp earned", t: "Your passport is complete.", a: ["Open passport", () => go("passport")] };
-  return { lab: "YOUR PAYMENT", h: S.cashed ? `${money(412.5)} in transit` : `${money(S.bal)} available now`, t: S.cashed ? `Your cash-out is expected ${eta}. $35.00 is still pending client approval.` : `If you cash out, expect it ${eta}. $35.00 more is pending client approval.`, a: ["Go to earnings", () => go("earn")] };
+  if (k === "best") return { lab: "BEST MATCH FOR YOU", h: top.t, t: `It matches ${fit}.`, chips, a: ["View study", () => openStudy(top.id, { label: "Back to Sophia", fn: () => { go(from); openSophia(); } })] };
+  if (k === "why") return { lab: "WHY YOU MATCHED", h: top.t, t: `You match through ${fit}. This is a demo estimate; the client confirms eligibility after screening.`, chips, a: ["View study", () => openStudy(top.id, { label: "Back to Sophia", fn: () => { go(from); openSophia(); } })] };
+  if (k === "stamp") return nx ? { lab: "YOUR NEXT STAMP", h: `No. ${String(STAMPS.indexOf(nx) + 1).padStart(2, "0")} · ${nx[1]}`, t: nx[2], a: ["Open passport", () => openPassport({ label: "Back to Sophia", fn: () => { go(from); openSophia(); } })] } : { lab: "YOUR PASSPORT", h: "Every stamp earned", t: "Your passport is complete.", a: ["Open passport", () => openPassport({ label: "Back to Sophia", fn: () => { go(from); openSophia(); } })] };
+  return { lab: "YOUR PAYMENT", h: S.cashed ? `${money(xfer())} in transit` : `${money(S.bal)} available now`, t: S.cashed ? `Your cash-out is expected ${eta}. $35.00 is still pending client approval.` : `If you cash out, expect it ${eta}. $35.00 more is pending client approval.`, a: ["Go to earnings", () => go("earn")] };
 }
 function ask(k, label) {
   const thr = $("#thr"); thr.insertAdjacentHTML("beforeend", `<div class="bubble me">${esc(label)}</div>`); $(`#sugg [data-s="${k}"]`)?.remove(); const typing = document.createElement("div"); typing.className = "sophia"; typing.innerHTML = '<span class="dot">S</span><div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div>'; thr.appendChild(typing); thr.scrollTop = thr.scrollHeight;

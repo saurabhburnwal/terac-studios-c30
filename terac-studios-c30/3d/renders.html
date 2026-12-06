@@ -1,21 +1,52 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Terac Drop 01 — 3D &amp; Studio renders</title>
-<style>body{margin:0;background:#E7E6E1;font:500 16px system-ui,sans-serif;color:#111}main{max-width:1500px;margin:0 auto;padding:40px 24px 80px}
-h1{font-size:32px;margin:0 0 6px}p{margin:0 0 24px;opacity:.7}.g{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-figure{margin:0}img{width:100%;display:block;border-radius:14px;background:#fff}figcaption{margin-top:8px;font-size:14px;opacity:.75}.wide{grid-column:1/-1}</style></head>
-<body><main><h1>Terac Drop 01 — CLAIMED · Studio &amp; 3D renders</h1><p>Interactive version: <a href="index.html?scene=lineup">drag to orbit</a> · scenes: <a href="index.html?scene=pair">tote + cap</a>, <a href="index.html?scene=cap">cap</a>, <a href="index.html?scene=hoodieFront">hoodie front</a>, <a href="index.html?scene=hoodieBack">hoodie back</a></p>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terac Drop 01 — CLAIMED · Studio &amp; 3D renders</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --blue:#0A06F7; --ink:#111; --cream:#F7F6F2; --bg:#E7E6E1; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); font:500 16px Geist,system-ui,sans-serif; color:var(--ink); }
+  header { max-width:1500px; margin:0 auto; padding:28px 24px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  header img { height:34px; display:block; }
+  nav a { font-size:15px; font-weight:600; color:var(--blue); text-decoration:none; margin-left:20px; }
+  nav a:hover { text-decoration:underline; }
+  main { max-width:1500px; margin:0 auto; padding:28px 24px 80px; }
+  h1 { font-size:clamp(30px,4vw,44px); letter-spacing:-1.2px; margin:0 0 8px; }
+  p { margin:0 0 24px; color:#444; }
+  p a { color:var(--blue); font-weight:600; text-decoration:none; }
+  p a:hover { text-decoration:underline; }
+  .g { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  figure { margin:0; }
+  img { width:100%; display:block; border-radius:14px; background:#fff; box-shadow:0 10px 30px #00000014; }
+  figcaption { margin-top:8px; font-size:14px; color:#444; }
+  .wide { grid-column:1/-1; }
+  @media (max-width:720px) { .g { grid-template-columns:1fr; } }
+</style>
+<script src="/shell.js" defer></script>
+</head><body>
+<header>
+  <a href="/" aria-label="All work"><img src="/wordmark-light.svg" alt="Terac"></a>
+  <nav aria-label="Tracks"><a href="/">All work</a><a href="/product/">Product</a><a href="/brand/">Brand</a><a href="/merch/">Merch</a><a href="/motion/">Motion</a></nav>
+</header>
+<main>
+<h1>Terac Drop 01 — CLAIMED · Studio &amp; 3D renders</h1>
+<p>Studio photography composites and Blender cap renders for <a href="/merch/">Apparel &amp; merch</a> · <a href="/merch/SAURABH_C30_Merch.pdf" target="_blank" rel="noopener">Open overview PDF</a> · <a href="/merch/">Back to the merch drop</a></p>
 <div class="g">
-<figure class="wide"><img src="/merch/out/A01_3d_lineup.png"><figcaption>A01 · the drop lineup</figcaption></figure>
-<figure class="wide"><img src="/merch/out/A02_studio_on_body.png"><figcaption>A02 · hoodie on body (front &amp; back with TR-0001 sleeve serial)</figcaption></figure>
-<figure><img src="/merch/out/A02_3d_hoodie_front.png"><figcaption>A02 · hoodie front</figcaption></figure>
-<figure><img src="/merch/out/A02_3d_hoodie_back.png"><figcaption>A02 · hoodie back</figcaption></figure>
-<figure class="wide"><img src="/merch/out/A02_embroidery_detail.png"><figcaption>A02 · chest embroidery macro study (80 × 28 mm)</figcaption></figure>
-<figure><img src="/merch/out/A04_3d_tote-and-cap.png"><figcaption>A04 · tote in hand and cap</figcaption></figure>
-<figure><img src="/merch/out/A04_studio_carry.png"><figcaption>A04 · passport tote carried in hand</figcaption></figure>
-<figure><img src="/merch/out/A04_3d_tote_front.png"><figcaption>A04 · tote front, expert passport</figcaption></figure>
-<figure><img src="/merch/out/A04_3d_tote_back.png"><figcaption>A04 · tote back</figcaption></figure>
-<figure><img src="/merch/out/A04_3d_tote_three.png"><figcaption>A04 · freestanding Blender tote (two sewn panels, no gusset)</figcaption></figure>
-<figure><img src="/merch/out/A04_3d_cap.png"><figcaption>A04 · cap, CLAIMED embroidery</figcaption></figure>
-<figure><img src="/merch/out/A04_cap_front.png"><figcaption>A04 · cap front</figcaption></figure>
-<figure><img src="/merch/out/A04_cap_detail.png"><figcaption>A04 · cap embroidery close-up</figcaption></figure>
-</div></main><div style="position:fixed;z-index:99;left:50%;transform:translateX(-50%);bottom:10px;background:#111;color:#fff;font:500 12px/1 system-ui,sans-serif;padding:8px 12px;border-radius:99px;opacity:.85;pointer-events:none">Design concept · Terac Studios 01 hackathon · SAURABH C30 · not a live Terac product</div>
+<figure class="wide"><img src="/merch/out/A01_3d_lineup.png" alt="A01 the drop lineup"><figcaption>A01 · the drop lineup</figcaption></figure>
+<figure class="wide"><img src="/merch/out/A02_studio_on_body.png" alt="A02 hoodie on body"><figcaption>A02 · hoodie on body (front &amp; back with TR-0001 sleeve serial)</figcaption></figure>
+<figure><img src="/merch/out/A02_3d_hoodie_front.png" alt="A02 hoodie front"><figcaption>A02 · hoodie front</figcaption></figure>
+<figure><img src="/merch/out/A02_3d_hoodie_back.png" alt="A02 hoodie back"><figcaption>A02 · hoodie back</figcaption></figure>
+<figure class="wide"><img src="/merch/out/A02_embroidery_detail.png" alt="A02 chest embroidery macro study"><figcaption>A02 · chest embroidery macro study (80 × 28 mm)</figcaption></figure>
+<figure><img src="/merch/out/A04_3d_tote-and-cap.png" alt="A04 tote in hand and cap"><figcaption>A04 · tote in hand and cap</figcaption></figure>
+<figure><img src="/merch/out/A04_studio_carry.png" alt="A04 passport tote carried in hand"><figcaption>A04 · passport tote carried in hand</figcaption></figure>
+<figure><img src="/merch/out/A04_3d_tote_front.png" alt="A04 tote front"><figcaption>A04 · tote front, expert passport</figcaption></figure>
+<figure><img src="/merch/out/A04_3d_tote_back.png" alt="A04 tote back"><figcaption>A04 · tote back</figcaption></figure>
+<figure><img src="/merch/out/A04_3d_cap.png" alt="A04 cap CLAIMED embroidery"><figcaption>A04 · cap, CLAIMED embroidery</figcaption></figure>
+<figure><img src="/merch/out/A04_cap_front.png" alt="A04 cap front"><figcaption>A04 · cap front</figcaption></figure>
+<figure><img src="/merch/out/A04_cap_detail.png" alt="A04 cap embroidery close-up"><figcaption>A04 · cap embroidery close-up</figcaption></figure>
+</div>
+</main>
+<div style="position:fixed;z-index:99;left:50%;transform:translateX(-50%);bottom:10px;background:#111;color:#fff;font:500 12px/1 system-ui,sans-serif;padding:8px 12px;border-radius:99px;opacity:.85;pointer-events:none">Design concept · Terac Studios 01 hackathon · SAURABH C30 · not a live Terac product</div>
 </body></html>
