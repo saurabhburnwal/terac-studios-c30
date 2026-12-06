@@ -563,7 +563,7 @@ const PAYS = [["Cardiology Q&A, batch 2", "Submitted Dec 5 · Client is reviewin
   ["Device label review, batch 1", "Nov 10 · Paid out Nov 12", 92.5, "paid"], ["Onboarding study", "Oct 29 · Paid out Nov 3", 157.5, "paid"]];
 
 const S = { stamps: { claimed: 1, study: 1 }, issued: { claimed: dfmt(TODAY), study: "29 Oct" }, bal: 412.5, cashed: false, tab: "your", filter: "all", study: null, assessed: {}, applied: { 2: 1 }, saved: {}, a: null,
-  exp: new Set(["Medical writing"]), av: 1, years: 2, name: "Avery", claimed: false, w: 1, edit: false, newest: null, sound: shot ? false : localStorage.getItem("snd") !== "off" };
+  exp: new Set(["Medical writing"]), av: 1, years: 2, name: "Avery", claimed: false, w: 1, edit: false, newest: null, sound: shot ? false : (() => { try { return localStorage.getItem("snd") !== "off"; } catch (e) { return true; } })() };
 
 /* ---------- derived ---------- */
 const has = (s) => S.exp.has(SKILLS[s.k]);
@@ -574,18 +574,34 @@ const ranked = () => STUDIES.slice().sort((a, b) => matchOf(b) - matchOf(a));
 const stampCount = () => Object.keys(S.stamps).length;
 const nextStamp = () => STAMPS.find((s) => !S.stamps[s[0]]);
 const reasons = (s) => { const r = []; r.push(has(s) ? `${SKILLS[s.k]} is on your profile` : `${SKILLS[s.k]} is not on your profile yet`); r.push(`Fits your time: ${AVAIL[S.av][0].toLowerCase()}`); r.push(`${s.domain} study · ${s.fmt.toLowerCase()}`); return r; };
-const ini = () => { const w = S.name.trim().split(/\s+/).filter(Boolean); return ((w.length > 1 ? w[0][0] + w[1][0] : (w[0] || "A").slice(0, 2)) || "A").toUpperCase(); };
+const ini = () => { const w = S.name.trim().split(/\s+/).filter(Boolean).map((x) => Array.from(x)); return ((w.length > 1 ? w[0][0] + w[1][0] : (w[0] || ["A"]).slice(0, 2).join("")) || "A").toUpperCase(); };
 function applyName() { $$(".nm").forEach((e) => (e.textContent = S.name)); $$(".in").forEach((e) => (e.textContent = ini())); $("#avatarBtn").setAttribute("aria-label", S.name + "'s profile"); }
 const roleLine = () => { const e = [...S.exp]; return e.length ? e.slice(0, 2).join(" · ") + (e.length > 2 ? ` +${e.length - 2}` : "") : "Add your expertise to start"; };
 const seal = (n, on) => `<svg class="seal2" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="${on ? "#0A06F7" : "none"}" ${on ? "" : 'stroke="#CFCCC4" stroke-width="1.5" stroke-dasharray="4 4"'}/>${on ? '<circle cx="28" cy="28" r="21.5" fill="none" stroke="#F7F6F2" stroke-width="1.2" opacity=".7"/><text x="28" y="24" text-anchor="middle" font-family="Geist,sans-serif" font-size="8.5" font-weight="700" fill="#F7F6F2" letter-spacing="1.5">NO.</text>' : ""}<text x="28" y="${on ? 38 : 33}" text-anchor="middle" font-family="Geist,sans-serif" font-size="${on ? 15 : 13}" font-weight="${on ? 800 : 600}" fill="${on ? "#F7F6F2" : "#8A8A86"}">${String(n).padStart(2, "0")}</text></svg>`;
 
 /* ---------- fx ---------- */
-let ac; function thunk() { if (!S.sound) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
-  o.type = "sine"; o.frequency.setValueAtTime(170, t); o.frequency.exponentialRampToValueAtTime(52, t + .13); g.gain.setValueAtTime(.2, t); g.gain.exponentialRampToValueAtTime(.001, t + .2); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .22); } catch (e) {} }
+let ac;
+function au() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); return ac; } catch (e) { return null; } }
+function tone(f0, f1, dur, type, vol, delay) { const a = au(); if (!a) return; const t = a.currentTime + (delay || 0), o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .03); }
+function hiss(dur, vol, hp) { const a = au(); if (!a) return; const n = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = buf; f.type = "highpass"; f.frequency.value = hp; g.gain.value = vol; s.connect(f).connect(g).connect(a.destination); s.start(); }
+function sfx(kind) { if (!S.sound) return;
+  if (kind === "stamp") { tone(190, 70, .24, "sine", .55); tone(640, 300, .09, "triangle", .22); hiss(.07, .35, 1800); }
+  else if (kind === "win") { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, f, .32, "sine", .16, .12 + i * .09)); }
+  else if (kind === "coin") { tone(988, 988, .09, "square", .07); tone(1319, 1319, .35, "square", .07, .09); }
+  else if (kind === "bad") { tone(240, 160, .22, "triangle", .2); }
+  else tone(880, 620, .045, "triangle", .1); }
+const thunk = () => sfx("stamp");
+
 function burst(el) { if (!el) return; const r = el.getBoundingClientRect(), d = dev.getBoundingClientRect(), fx = $("#fx"); for (let i = 0; i < 20; i++) { const s = document.createElement("i"); s.className = "bd"; const a = i / 20 * Math.PI * 2, k = 60 + Math.random() * 60;
   s.style.cssText = `left:${r.left - d.left + r.width / 2}px;top:${r.top - d.top + r.height / 2}px;--x:${Math.cos(a) * k}px;--y:${Math.sin(a) * k}px`; fx.appendChild(s); setTimeout(() => s.remove(), 900); } }
 let tt; function toast(m, stay) { $("#toastMsg").innerHTML = m; const t = $("#toast"); t.classList.add("show"); clearTimeout(tt); if (!stay) tt = setTimeout(() => t.classList.remove("show"), 2800); }
 function download(name, type, text) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+
+const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+let mctx; const tw = (t, size, wt, ls) => { try { mctx = mctx || document.createElement("canvas").getContext("2d"); mctx.font = `${wt} ${size}px Geist, Inter, Helvetica, Arial, sans-serif`; return mctx.measureText(t).width + (ls || 0) * Array.from(t).length; } catch (e) { return Array.from(t).length * size * .6; } };
 
 /* ---------- router ---------- */
 const FLOW = new Set(["welcome", "assess"]), NAVOF = { home: "home", passport: "home", opps: "opps", study: "opps", earn: "earn", profile: "profile" };
@@ -620,10 +636,10 @@ function renderWelcome() {
   idRole(); applyName();
 }
 function idRole() { $("#idRole").textContent = roleLine(); $("#w1").disabled = !S.exp.size; }
-function renderSum() { $("#sum").innerHTML = `<div class="sumrow"><span>Name</span><b>${S.name}</b></div><div class="sumrow"><span>Expertise</span><b>${[...S.exp].join(", ")}</b></div><div class="sumrow"><span>Experience</span><b>${YEARS[S.years]}</b></div><div class="sumrow"><span>Time</span><b>${AVAIL[S.av][0]}</b></div>`; }
+function renderSum() { $("#sum").innerHTML = `<div class="sumrow"><span>Name</span><b>${esc(S.name)}</b></div><div class="sumrow"><span>Expertise</span><b>${[...S.exp].join(", ")}</b></div><div class="sumrow"><span>Experience</span><b>${YEARS[S.years]}</b></div><div class="sumrow"><span>Time</span><b>${AVAIL[S.av][0]}</b></div>`; }
 $("#nameIn").oninput = (e) => { S.name = e.target.value.trim().slice(0, 24) || "Avery"; applyName(); };
 $("#w1").onclick = () => setW(2); $("#w2").onclick = () => setW(3);
-$("#w3").onclick = () => { if (S.edit) { S.edit = false; toast("Saved · your matches are updated"); go("profile"); return; } S.claimed = true; S.claimedNow = true; const c = $("#idcard"); c.classList.add("claimed"); $("#idTier").textContent = "EXPERT · TIER 1"; thunk(); burst($("#stampBox")); toast(`Claimed. Your pass is live: <b>${TRID}</b>`);
+$("#w3").onclick = () => { if (S.edit) { S.edit = false; toast("Saved · your matches are updated"); go("profile"); return; } S.claimed = true; S.claimedNow = true; const c = $("#idcard"); c.classList.add("claimed"); $("#idTier").textContent = "EXPERT · TIER 1"; thunk(); sfx("win"); burst($("#stampBox")); toast(`Claimed. Your pass is live: <b>${TRID}</b>`);
   $("#w3").style.display = "none"; $("#w3back").style.display = "none"; $("#w4").style.display = ""; $("#w5").style.display = ""; };
 $("#w4").onclick = () => { S.claimedNow = false; go("home"); }; $("#w5").onclick = () => dlPass();
 
@@ -688,7 +704,7 @@ function renderOpps() {
   $("#studies").innerHTML = list.map((s) => { const m = matchOf(s), on = has(s); return `<button class="study" data-id="${s.id}"><div class="h"><div><b class="tt">${s.t}</b><div class="who">${s.who}</div></div><div class="pay">$${s.pay}<small>/hr</small></div></div>
     <div class="m"><span>${s.min} min</span><span>·</span><span class="dots5">${[1, 2, 3, 4, 5].map((i) => `<i class="${m >= 55 + i * 8 ? "on" : ""}"></i>`).join("")}</span><span>${m}% match</span><span class="sp"></span>${S.applied[s.id] ? '<span class="chip ok">Applied</span>' : !on ? `<span class="chip grey">Add ${SKILLS[s.k]}</span>` : S.saved[s.id] ? '<span class="chip">Saved</span>' : s.tag ? `<span class="chip">${s.tag}</span>` : ""}</div></button>`; }).join("")
     || `<div class="empty">${S.filter === "saved" ? "No saved studies yet. Open a study and tap the bookmark." : "No studies for this filter."}</div>`;
-  $$(".study").forEach((b) => (b.onclick = () => openStudy(+b.dataset.id)));
+  $$("#studies .study").forEach((b) => (b.onclick = () => openStudy(+b.dataset.id)));
 }
 function openStudy(id) {
   S.study = id; const s = STUDIES.find((x) => x.id === id), ap = S.applied[id], on = has(s), sk = SKILLS[s.k], sv = S.saved[id];
@@ -715,7 +731,7 @@ function renderAssess() {
   if (a.qi >= 3) {
     if (a.scoring) { body.innerHTML = `<div class="scoring"><div class="pulse"><i></i><i></i><i></i></div><b style="font-size:18px">Sophia is reading your answers…</b></div>`; return; }
     const ok = a.ans.filter((x, i) => x === qz.qs[i][2]).length, pass = ok >= 2;
-    if (!a.fin) { a.fin = true; if (pass) { S.assessed[a.k] = 1; if (a.study) S.applied[a.study] = 1; setTimeout(() => { const first = !S.stamps.assess; earnStamp("assess"); if (!first) thunk(); burst($(".rs")); }, 350); } }
+    if (!a.fin) { a.fin = true; if (pass) { S.assessed[a.k] = 1; if (a.study) S.applied[a.study] = 1; setTimeout(() => { const first = !S.stamps.assess; earnStamp("assess"); if (!first) thunk(); sfx("win"); burst($(".rs")); }, 350); } }
     const st = a.study && STUDIES.find((x) => x.id === a.study);
     body.innerHTML = `<div class="result"><div class="rs ${pass ? "" : "no"}"><div><b>${pass ? "✓" : "–"}</b><small>${pass ? (st ? "IN THE POOL" : "ADDED") : "NOT NOW"}</small></div></div>
       <h2>${pass ? (st ? "You're in the pool" : `${qz.name} is on your pass`) : (st ? "Not a fit for this study right now" : "Not passed this time")}</h2>
@@ -759,17 +775,19 @@ function renderEarn() {
 }
 function receipt(i) { const r = payRows()[i], lab = { pending: "Pending approval", available: "Available", paid: "Paid out", transit: "In transit" }[r[3]];
   sheet2("Receipt", `<div class="row"><span>Item</span><b>${r[0]}</b></div><div class="row"><span>Status</span><b>${lab}</b></div><div class="row"><span>Detail</span><b>${r[1]}</b></div><div class="row"><span>Amount</span><b>${r[2] < 0 ? "−" : ""}${money(Math.abs(r[2]))}</b></div><div class="row"><span>Reference</span><b>RC-${1040 + i}</b></div><p class="privacy">Demo receipt for this prototype. It is not a real payment record.</p>`); }
-$("#exportCsv").onclick = () => { download("terac-earnings-demo.csv", "text/csv", "item,status,detail,amount\n" + payRows().map((r) => `"${r[0]}",${r[3]},"${r[1]}",${r[2].toFixed(2)}`).join("\n") + "\n"); toast("Exported demo earnings as CSV"); };
+$("#exportCsv").onclick = () => { download("terac-earnings-demo.csv", "text/csv;charset=utf-8", "\uFEFFitem,status,detail,amount\n" + payRows().map((r) => `"${r[0]}",${r[3]},"${r[1]}",${r[2].toFixed(2)}`).join("\n") + "\n"); toast("Exported demo earnings as CSV"); };
 const openCash = () => { $("#shGet").textContent = money(S.bal); $("#shEta").textContent = `${bizDay(1)} to ${bizDay(2)}`; $("#sh-t").textContent = "Cash out " + money(S.bal); dev.classList.remove("open2"); dev.classList.add("open"); }, close = () => { dev.classList.remove("open"); dev.classList.remove("open2"); };
 $("#cashout").onclick = openCash; $("#cashout2").onclick = openCash; $("#cancel").onclick = close; $("#scrim").onclick = close; $("#sh2-x").onclick = close;
-$("#confirm").onclick = () => { close(); S.cashed = true; S.bal = 0; thunk(); toast(`Cash-out sent (demo) · expected ${bizDay(1)} to ${bizDay(2)}`); S.stamps.payout || setTimeout(() => earnStamp("payout"), 1400); cur === "home" ? renderHome() : cur === "earn" ? renderEarn() : cur === "passport" && renderPassport(); };
+$("#confirm").onclick = () => { close(); S.cashed = true; S.bal = 0; sfx("coin"); toast(`Cash-out sent (demo) · expected ${bizDay(1)} to ${bizDay(2)}`); S.stamps.payout || setTimeout(() => earnStamp("payout"), 1400); cur === "home" ? renderHome() : cur === "earn" ? renderEarn() : cur === "passport" && renderPassport(); };
 
 /* ---------- profile + shareable pass ---------- */
 function passSvg() {
-  const on = STAMPS.map((s) => !!S.stamps[s[0]]), role = roleLine().replace(/&/g, "and");
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400"><title>Terac expert pass · ${S.name}</title><rect width="640" height="400" rx="28" fill="#F7F6F2"/><rect width="640" height="64" rx="28" fill="#0A06F7"/><rect y="40" width="640" height="24" fill="#0A06F7"/>
+  const on = STAMPS.map((s) => !!S.stamps[s[0]]), nm = S.name;
+  let role = roleLine(); if (tw(role, 22, 500) > 350) { while (role.length > 1 && tw(role + "…", 22, 500) > 350) role = role.slice(0, -1).trimEnd(); role += "…"; }
+  let fs = 52; while (fs > 24 && tw(nm, fs, 700, -1.5) > 350) fs -= 2; const fit = tw(nm, fs, 700, -1.5) > 350 ? ` textLength="350" lengthAdjust="spacingAndGlyphs"` : "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400"><title>Terac expert pass · ${esc(nm)}</title><rect width="640" height="400" rx="28" fill="#F7F6F2"/><rect width="640" height="64" rx="28" fill="#0A06F7"/><rect y="40" width="640" height="24" fill="#0A06F7"/>
 <text x="32" y="40" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-weight="700" font-size="16" letter-spacing="4" fill="#F7F6F2">EXPERT · TIER 1</text><text x="608" y="40" text-anchor="end" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-weight="700" font-size="16" letter-spacing="3" fill="#F7F6F2">${TRID}</text>
-<text x="32" y="150" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-weight="700" font-size="52" letter-spacing="-1.5" fill="#111111">${S.name.replace(/&/g, "and").replace(/</g, "")}</text><text x="32" y="188" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-weight="500" font-size="22" fill="#4A4A4A">${role}</text>
+<text x="32" y="150" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-weight="700" font-size="${fs}" letter-spacing="-1.5"${fit} fill="#111111">${esc(nm)}</text><text x="32" y="188" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-weight="500" font-size="22" fill="#4A4A4A">${esc(role)}</text>
 <g transform="rotate(-8 500 150)"><rect x="396" y="118" width="214" height="56" rx="8" fill="none" stroke="#0A06F7" stroke-width="4"/><text x="503" y="158" text-anchor="middle" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-weight="800" font-size="28" letter-spacing="4" fill="#0A06F7">CLAIMED</text></g>
 ${on.map((o, i) => `<circle cx="${52 + i * 74}" cy="272" r="26" fill="${o ? "#0A06F7" : "none"}" ${o ? "" : 'stroke="#CFCCC4" stroke-width="2" stroke-dasharray="5 5"'}/><text x="${52 + i * 74}" y="279" text-anchor="middle" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-weight="800" font-size="19" fill="${o ? "#F7F6F2" : "#8A8A86"}">${String(i + 1).padStart(2, "0")}</text>`).join("")}
 <text x="32" y="350" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-weight="600" font-size="18" fill="#111111">${on.filter(Boolean).length} of 8 stamps</text><text x="608" y="350" text-anchor="end" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-weight="500" font-size="15" fill="#8A8A86">Demo pass · terac.com</text></svg>\n`;
@@ -777,7 +795,7 @@ ${on.map((o, i) => `<circle cx="${52 + i * 74}" cy="272" r="26" fill="${o ? "#0A
 function dlPass() { download(`${TRID}-expert-pass.svg`, "image/svg+xml", passSvg()); toast("Pass downloaded. It shows your name, expertise and stamps only."); }
 function renderProfile() {
   applyName(); const n = stampCount(); $("#profStamps").textContent = `${n} of 8 stamps`; $("#profExp").textContent = [...S.exp].join(", ") || "-"; $("#profYrs").textContent = YEARS[S.years]; $("#profAv").textContent = AVAIL[S.av][0]; $("#profSub").textContent = ([...S.exp][0] || "Expert") + " · Tier 1";
-  $("#pubpass").innerHTML = `<div class="band"><span>EXPERT · TIER 1</span><span>${TRID}</span></div><div class="pb"><b>${S.name}</b><small>${roleLine()}</small><div class="dots8">${STAMPS.map((s) => `<i class="${S.stamps[s[0]] ? "on" : ""}"></i>`).join("")}</div><small style="display:block;margin-top:8px">${n} of 8 stamps</small></div>`;
+  $("#pubpass").innerHTML = `<div class="band"><span>EXPERT · TIER 1</span><span>${TRID}</span></div><div class="pb"><b>${esc(S.name)}</b><small>${roleLine()}</small><div class="dots8">${STAMPS.map((s) => `<i class="${S.stamps[s[0]] ? "on" : ""}"></i>`).join("")}</div><small style="display:block;margin-top:8px">${n} of 8 stamps</small></div>`;
 }
 $("#pfPass").onclick = (e) => { e.preventDefault(); go("passport"); };
 const editClaim = (n) => { S.edit = true; S.claimedNow = false; $("#idcard").classList.add("claimed"); $("#idTier").textContent = "EXPERT · TIER 1"; $("#w3").style.display = ""; $("#w4").style.display = "none"; $("#w5").style.display = "none"; go("welcome"); setW(n); };
@@ -796,7 +814,7 @@ function openNotifs() {
 }
 function openSophia() {
   const f = fits().length, nx = nextStamp(), sk = [...S.exp][0] || "your";
-  sheet2("Ask Sophia", `<div class="thread" id="thr"><div class="sophia"><span class="dot">S</span><div class="bubble">${S.name}, ${f ? `${f} ${f === 1 ? "study fits" : "studies fit"} your ${sk} background and time this week.` : "add an area of expertise and I can match you to studies."}${nx ? ` Your next stamp is “${nx[1]}”.` : " Your passport is complete."}</div></div></div>
+  sheet2("Ask Sophia", `<div class="thread" id="thr"><div class="sophia"><span class="dot">S</span><div class="bubble">${esc(S.name)}, ${f ? `${f} ${f === 1 ? "study fits" : "studies fit"} your ${sk} background and time this week.` : "add an area of expertise and I can match you to studies."}${nx ? ` Your next stamp is “${nx[1]}”.` : " Your passport is complete."}</div></div></div>
     <div class="label" style="margin:12px 2px 8px">Ask about</div><div id="sugg">${[["best", "Which study is best for me?"], ["why", "Why did I match this study?"], ["stamp", "How can I earn my next stamp?"], ["pay", "When will my payment arrive?"]].map(([k, t]) => `<button class="task" data-s="${k}"><div class="t"><b>${t}</b></div><span class="chev">›</span></button>`).join("")}</div>
     <p class="privacy">Demo: Sophia's answers are simulated from this prototype's data. She can't change eligibility or see your screener answers.</p>`);
   $$("#sugg [data-s]").forEach((b) => (b.onclick = () => ask(b.dataset.s, b.textContent.replace("›", "").trim())));
@@ -823,7 +841,9 @@ setView(q.get("view") || (innerWidth >= 1024 ? "desktop" : "mobile"));
 $("#vDesk").onclick = () => { setView("desktop"); q.set("view", "desktop"); history.replaceState(null, "", "?" + q + location.hash); };
 $("#vMobile").onclick = () => { setView("mobile"); q.set("view", "mobile"); history.replaceState(null, "", "?" + q + location.hash); };
 if (auto) addEventListener("resize", () => { if (!q.get("view")) setView(innerWidth >= 1024 ? "desktop" : "mobile"); });
-$("#snd").setAttribute("aria-pressed", S.sound); $("#snd").onclick = () => { S.sound = !S.sound; localStorage.setItem("snd", S.sound ? "on" : "off"); $("#snd").setAttribute("aria-pressed", S.sound); S.sound && thunk(); };
+const paintSnd = () => { $("#snd").setAttribute("aria-pressed", S.sound); $("#snd").textContent = S.sound ? "Sound on" : "Sound off"; };
+paintSnd(); $("#snd").onclick = () => { S.sound = !S.sound; try { localStorage.setItem("snd", S.sound ? "on" : "off"); } catch (e) {} paintSnd(); if (S.sound) { sfx("stamp"); toast("Sound on · stamps, claims and cash-outs make a sound"); } else toast("Sound off"); };
+document.addEventListener("click", (e) => { const t = e.target.closest && e.target.closest("button, a, [role=radio]"); if (t && t.id !== "snd" && !t.closest(".dock")) sfx("tick"); }, true);
 
 /* ---------- boot: ?screen=welcome|home|passport|opps|study|assess|earn|profile &state=… (used for the board screenshots) ---------- */
 const hs = location.hash.slice(1), st = q.get("state"), scr = q.get("screen") || (["home", "opps", "earn", "profile"].includes(hs) ? hs : "welcome");
