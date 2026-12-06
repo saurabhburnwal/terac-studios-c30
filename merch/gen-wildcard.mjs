@@ -3,8 +3,13 @@
 // Tote: black cotton canvas, screen print, 2 spot inks (Cream + Terac Blue). Black areas = no ink (canvas shows).
 // Cap: black 6-panel, front = laser-cut woven patch of the S04 seal, back = cream embroidery.
 import { readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 
 const OUT = new URL("./out/", import.meta.url).pathname;
+const embedJpg = (file, width = 1000) => {
+  const b64 = execFileSync("ffmpeg", ["-loglevel", "error", "-i", OUT + file, "-vf", `scale=${width}:-1`, "-f", "image2pipe", "-vcodec", "mjpeg", "-q:v", "4", "-"]).toString("base64");
+  return `data:image/jpeg;base64,${b64}`;
+};
 const BLUE = "#0A06F7", INK = "#111111", CREAM = "#F7F6F2", BG = "#E7E6E1";
 const BLACK = "#161616"; // dyed black canvas / cap twill (garment colour, not an ink)
 const FONT = "Geist, Inter, Helvetica, Arial, sans-serif";
@@ -121,30 +126,46 @@ const board = `
   ${txt(W - 100, 128, "A05 · Wildcard · GROUND TRUTH edition", { size: 22, fill: INK, weight: 500, anchor: "end" })}
   ${txt(100, 196, "The GROUND TRUTH sticker, grown into a black tote and cap. Ground truth is what AI is checked against, and it always comes from a person.", { size: 20, fill: INK, weight: 500, anchor: "start" })}
 
-  ${txt(100, 300, "TOTE · FRONT", { size: 16, fill: INK, weight: 700, anchor: "start", ls: 3 })}
-  ${toteBody(100, 520, toteFrontArt)}
-  ${dim(100, 1140, 100 + TW, 1140, "380 mm")}
-  ${txt(760, 300, "TOTE · BACK", { size: 16, fill: INK, weight: 700, anchor: "start", ls: 3 })}
-  ${toteBody(760, 520, toteBackArt)}
-  ${dim(760 + TW + 34, 520, 760 + TW + 34, 520 + TH, "420 mm", true)}
-  ${txt(100, 1200, "Black cotton canvas, 12 oz · screen print, 2 spot inks: Cream + Terac Blue (Pantone Blue 072 C) · black areas are bare canvas", { size: 15, fill: INK, weight: 500, anchor: "start" })}
-  ${txt(100, 1226, "Front seal 300 mm across, cream scallop edge printed so the shape reads on black", { size: 15, fill: INK, weight: 500, anchor: "start" })}
+  <defs>
+    <clipPath id="wtf"><rect x="100" y="330" width="540" height="720" rx="14"/></clipPath>
+    <clipPath id="wtb"><rect x="720" y="330" width="540" height="720" rx="14"/></clipPath>
+    <clipPath id="wc"><rect x="1440" y="330" width="760" height="570" rx="14"/></clipPath>
+  </defs>
 
-  ${txt(1880, 300, "CAP · FRONT", { size: 16, fill: INK, weight: 700, anchor: "middle", ls: 3 })}
-  <g transform="translate(1880 600) scale(0.8)">${capFront(0, 0, patch(0, -84, 140))}</g>
-  ${txt(1880, 730, "CAP · BACK", { size: 16, fill: INK, weight: 700, anchor: "middle", ls: 3 })}
-  <g transform="translate(1880 990) scale(0.8)">${capBack(0, 0, capBackEmb(0, -118))}</g>
+  ${txt(100, 300, "TOTE · FRONT (STUDIO)", { size: 16, fill: INK, weight: 700, anchor: "start", ls: 3 })}
+  <image href="${embedJpg("A04W_3d_tote_front.png", 1000)}" x="100" y="330" width="540" height="720" preserveAspectRatio="xMidYMid slice" clip-path="url(#wtf)"/>
+  ${dim(100, 1084, 640, 1084, "380 mm")}
 
-  <g transform="translate(1670 1060)">
-    <rect width="440" height="236" rx="10" fill="${CREAM}"/>
-    ${txt(24, 38, "CAP SPEC", { size: 14, fill: INK, weight: 700, anchor: "start", ls: 3 })}
-    ${txt(24, 72, "Black 6-panel, unstructured, brass buckle", { size: 15, fill: INK, weight: 500, anchor: "start" })}
-    ${txt(24, 100, "Front: 60 mm woven patch, laser-cut scallop,", { size: 15, fill: INK, weight: 500, anchor: "start" })}
-    ${txt(24, 124, "Ink ground, Cream + Terac Blue threads", { size: 15, fill: INK, weight: 500, anchor: "start" })}
-    ${txt(24, 152, "Woven, not embroidered: keeps the 3 mm lines sharp", { size: 15, fill: INK, weight: 500, anchor: "start" })}
-    ${txt(24, 180, "Back: HUMAN-LABELLED + TR-0001, cream thread", { size: 15, fill: INK, weight: 500, anchor: "start" })}
-    ${txt(24, 208, "Same seal as sticker S04, unchanged", { size: 15, fill: INK, weight: 500, anchor: "start" })}
+  ${txt(720, 300, "TOTE · BACK (STUDIO)", { size: 16, fill: INK, weight: 700, anchor: "start", ls: 3 })}
+  <image href="${embedJpg("A04W_3d_tote_back.png", 1000)}" x="720" y="330" width="540" height="720" preserveAspectRatio="xMidYMid slice" clip-path="url(#wtb)"/>
+  ${dim(1290, 330, 1290, 1050, "420 mm", true)}
+
+  <g transform="translate(100 1136)">
+    <rect width="1160" height="196" rx="12" fill="${CREAM}"/>
+    ${txt(28, 44, "TOTE SPEC · BLACK 12 OZ CANVAS", { size: 14, fill: INK, weight: 700, anchor: "start", ls: 3 })}
+    ${txt(28, 86, "Flat-sewn 380 × 420 mm black cotton canvas · 2 spot inks: Cream + Terac Blue (Pantone Blue 072 C) over cream underbase", { size: 16, fill: INK, weight: 500, anchor: "start" })}
+    ${txt(28, 120, "Front: 300 mm CERTIFIED GROUND TRUTH seal with cream scallop outline · DROP 01 · WILDCARD · No. TR-0001", { size: 16, fill: INK, weight: 500, anchor: "start" })}
+    ${txt(28, 154, "Back: “Ground truth is a person.” · Everyone is an expert in something. · terac.com · HUMAN-LABELLED", { size: 16, fill: INK, weight: 500, anchor: "start" })}
   </g>
-  ${txt(100, H - 70, "Wildcard, outside the core drop: same kit (Terac Blue #0A06F7 exact, official mark unaltered, Geist only), on a black base, 2 inks on the tote.", { size: 15, fill: INK, weight: 500, anchor: "start" })}`;
+
+  ${txt(1440, 300, "CAP · 3D STUDIO (60 MM WOVEN PATCH)", { size: 16, fill: INK, weight: 700, anchor: "start", ls: 3 })}
+  <image href="${embedJpg("A04W_3d_cap.png", 1100)}" x="1440" y="330" width="760" height="570" preserveAspectRatio="xMidYMid slice" clip-path="url(#wc)"/>
+
+  <g transform="translate(1440 936)">
+    <rect width="760" height="396" rx="12" fill="${CREAM}"/>
+    ${txt(28, 44, "CAP SPEC · BLACK 6-PANEL TWILL", { size: 14, fill: INK, weight: 700, anchor: "start", ls: 3 })}
+    ${txt(28, 88, "Black 6-panel unstructured cotton twill · brass slide buckle", { size: 16, fill: INK, weight: 500, anchor: "start" })}
+    ${txt(28, 122, "Front: 60 mm laser-cut woven scallop patch (Ink ground, Cream + Terac Blue)", { size: 16, fill: INK, weight: 500, anchor: "start" })}
+    ${txt(28, 156, "Woven instead of embroidered so the 3 mm CERTIFIED / HUMAN-LABELLED lines stay sharp", { size: 16, fill: INK, weight: 500, anchor: "start" })}
+    ${txt(28, 190, "Back: HUMAN-LABELLED + TR-0001 in cream thread above arch", { size: 16, fill: INK, weight: 500, anchor: "start" })}
+    ${txt(28, 224, "Same seal as sticker S04, unaltered", { size: 16, fill: INK, weight: 500, anchor: "start" })}
+    <g transform="translate(565 268)">
+      <rect width="166" height="96" rx="8" fill="${BLACK}"/>
+      ${txt(83, 44, "HUMAN-LABELLED", { size: 12, fill: CREAM, weight: 700, ls: 2 })}
+      ${txt(83, 66, "TR-0001", { size: 11, fill: CREAM, weight: 600, ls: 2 })}
+    </g>
+    ${txt(28, 344, "Back embroidery preview (cream thread on black twill)", { size: 14, fill: INK, weight: 500, anchor: "start" })}
+  </g>
+  ${txt(100, H - 56, "Wildcard, outside the core drop: same kit (Terac Blue #0A06F7 exact, official mark unaltered, Geist only), on a black base, 2 inks on the tote.", { size: 15, fill: INK, weight: 500, anchor: "start" })}`;
 writeFileSync(OUT + "A04W_board_ground-truth-edition.svg", svg(W, H, board, "A05 Wildcard — GROUND TRUTH edition"));
 console.log("A05 wildcard written (A04W_ files)");

@@ -1,7 +1,12 @@
 // Terac Drop 01 "CLAIMED" — A01 drop board: name, story, hero graphic, how the pieces sit together.
 import { readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 
 const OUT = new URL("./out/", import.meta.url).pathname;
+const embedJpg = (file) => {
+  const b64 = execFileSync("ffmpeg", ["-loglevel", "error", "-i", OUT + file, "-vf", "scale=900:-1", "-f", "image2pipe", "-vcodec", "mjpeg", "-q:v", "4", "-"]).toString("base64");
+  return `data:image/jpeg;base64,${b64}`;
+};
 const BLUE = "#0A06F7", INK = "#111111", CREAM = "#F7F6F2", CANVAS = "#ECE5D3", BG = "#E7E6E1";
 const FONT = "Geist, Inter, Helvetica, Arial, sans-serif";
 const MARK_D = readFileSync(new URL("./brand/logo.svg", import.meta.url), "utf8").match(/ d="([^"]+)"/)[1];
@@ -49,7 +54,7 @@ const body = `
   ${txt(600, 1180, "CLAIMED", { size: 186, fill: CREAM, weight: 800, anchor: "middle", ls: -4 })}
   ${txt(600, 1262, "Everyone is an expert in something.", { size: 38, fill: CREAM, weight: 600, anchor: "middle", ls: -0.5 })}
   ${txt(600, 1312, "Now it's on record.", { size: 38, fill: CREAM, weight: 600, anchor: "middle", ls: -0.5 })}
-  ${txt(600, 1410, "Tote · Cap · Sticker pack — numbered, stamped, collected", { size: 20, fill: CREAM, weight: 500, anchor: "middle", ls: 1 })}
+  ${txt(600, 1410, "Hoodie · Tote · Cap · Sticker pack — numbered, stamped, collected", { size: 20, fill: CREAM, weight: 500, anchor: "middle", ls: 1 })}
 
   <!-- STORY -->
   ${txt(1180, 220, "THE STORY", { size: 18, fill: INK, weight: 700, ls: 4 })}
@@ -67,13 +72,19 @@ const body = `
 
   <!-- COLLECTION -->
   ${txt(1180, 640, "THE COLLECTION", { size: 18, fill: INK, weight: 700, ls: 4 })}
-  ${card(1180, 670, 360, 500, "Tote — Expert Passport", "A04 · 2 inks on natural canvas", fit("A04_tote_front_print.svg", 1210, 694, 300, 340))}
-  ${card(1560, 670, 360, 500, "Cap — CLAIMED", "A04 · Blue embroidery, TR- serial", fit("A04_cap_front_view.svg", 1580, 740, 320, 230))}
-  ${card(1940, 670, 360, 500, "Sticker pack — 9 stamps", "A03 · 3 spot inks, kiss-cut", `
-    ${fit("A03_S08_un-claimed.svg", 1960, 700, 320, 110, -3)}
-    ${fit("A03_S03_paid-for-knowing.svg", 1950, 800, 170, 170, 5)}
-    ${fit("A03_S07_tier-1.svg", 2120, 830, 150, 150, -4)}
-    ${fit("A03_S05_everyone-is-an-expert.svg", 1965, 975, 310, 100)}`)}
+  <defs>
+    <clipPath id="c1"><rect x="1192" y="684" width="241" height="322" rx="12"/></clipPath>
+    <clipPath id="c2"><rect x="1477" y="684" width="241" height="322" rx="12"/></clipPath>
+    <clipPath id="c3"><rect x="1762" y="684" width="241" height="322" rx="12"/></clipPath>
+  </defs>
+  ${card(1180, 670, 265, 500, "Hoodie — CLAIMED", "A02 · 400 gsm ecru fleece", `<image href="${embedJpg("A02_3d_hoodie_back.png")}" x="1192" y="684" width="241" height="322" preserveAspectRatio="xMidYMid slice" clip-path="url(#c1)"/>`)}
+  ${card(1465, 670, 265, 500, "Tote — Passport", "A04 · 2 inks on canvas", `<image href="${embedJpg("A04_3d_tote_front.png")}" x="1477" y="684" width="241" height="322" preserveAspectRatio="xMidYMid slice" clip-path="url(#c2)"/>`)}
+  ${card(1750, 670, 265, 500, "Cap — CLAIMED", "A04 · 70 mm embroidery", `<image href="${embedJpg("A04_3d_cap.png")}" x="1762" y="684" width="241" height="322" preserveAspectRatio="xMidYMid slice" clip-path="url(#c3)"/>`)}
+  ${card(2035, 670, 265, 500, "Sticker pack — 9", "A03 · 3 spot inks, kiss-cut", `
+    ${fit("A03_S08_un-claimed.svg", 2048, 704, 240, 88, -3)}
+    ${fit("A03_S03_paid-for-knowing.svg", 2046, 800, 128, 128, 5)}
+    ${fit("A03_S07_tier-1.svg", 2170, 818, 114, 114, -4)}
+    ${fit("A03_S05_everyone-is-an-expert.svg", 2050, 940, 236, 78)}`)}
 
   <!-- SYSTEM -->
   ${txt(1180, 1240, "HOW IT HOLDS TOGETHER", { size: 18, fill: INK, weight: 700, ls: 4 })}

@@ -1,64 +1,648 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Terac Studios 01 · SAURABH C30 · pick a track</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&display=swap" rel="stylesheet">
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terac Studios 01 · SAURABH C30 · All work</title>
+<link rel="icon" type="image/svg+xml" href="motion/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --blue:#0A06F7; --gap:14px; --size:min(40vw, 300px); }
-  * { box-sizing:border-box; }
-  html, body { height:100%; }
-  body { margin:0; font-family:Geist,system-ui,sans-serif; color:#fff; overflow-x:hidden;
-    background: radial-gradient(120% 90% at 18% 12%, #3b37ff 0%, #0A06F7 38%, #05037a 100%); min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:56px 20px 64px; position:relative; }
-  /* coloured light behind the glass so the panes have something to refract */
-  .orb { position:fixed; border-radius:50%; filter:blur(70px); pointer-events:none; z-index:0; }
-  .o1 { width:46vmax; height:46vmax; left:-14vmax; top:-16vmax; background:#6f8bff; opacity:.55; }
-  .o2 { width:38vmax; height:38vmax; right:-12vmax; bottom:-14vmax; background:#00d4ff; opacity:.35; }
-  .o3 { width:26vmax; height:26vmax; left:52%; top:6%; background:#d9a7ff; opacity:.30; }
-  .o4 { width:30vmax; height:30vmax; left:8%; bottom:-10vmax; background:#ff9ad5; opacity:.22; }
-  header, main, footer { position:relative; z-index:1; }
-  header { text-align:center; margin-bottom:34px; }
-  header img { height:34px; display:block; margin:0 auto 22px; filter:brightness(0) invert(1); }
-  h1 { font-size:clamp(28px,4.4vw,44px); letter-spacing:-1.2px; margin:0 0 8px; font-weight:600; line-height:1.05; }
-  header p { margin:0; font-size:16px; opacity:.8; }
-  /* the big window: four panes with a thin gap, like the Windows mark */
-  .window { display:grid; grid-template-columns:repeat(2, var(--size)); grid-template-rows:repeat(2, var(--size)); gap:var(--gap); filter:drop-shadow(0 30px 50px rgba(2,0,60,.45)); }
-  .pane { position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:22px 22px 20px; border-radius:16px; text-decoration:none; color:#fff; overflow:hidden; isolation:isolate;
-    background: linear-gradient(145deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.12) 46%, rgba(255,255,255,.07) 100%);
-    -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
-    border:1px solid rgba(255,255,255,.42); box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(255,255,255,.12), inset 0 0 40px rgba(255,255,255,.06);
-    transition: transform 240ms cubic-bezier(.2,.8,.2,1), background 240ms, box-shadow 240ms; }
-  /* glassy sheen: a soft diagonal highlight across the top-left of each pane */
-  .pane::before { content:""; position:absolute; z-index:-1; left:-30%; top:-60%; width:160%; height:100%; transform:rotate(-14deg);
-    background: linear-gradient(180deg, rgba(255,255,255,.30), rgba(255,255,255,0) 70%); pointer-events:none; }
-  .pane::after { content:""; position:absolute; z-index:-1; inset:0; border-radius:inherit; background: radial-gradient(90% 70% at 100% 100%, rgba(255,255,255,.16), transparent 60%); pointer-events:none; }
-  .pane:hover { transform:translateY(-4px) scale(1.012); background: linear-gradient(145deg, rgba(255,255,255,.44) 0%, rgba(255,255,255,.18) 46%, rgba(255,255,255,.10) 100%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -1px 0 rgba(255,255,255,.16), 0 10px 30px rgba(255,255,255,.12); }
-  .pane:active { transform:scale(.99); }
-  .pane:focus-visible { outline:3px solid #fff; outline-offset:3px; }
-  .cards { font-size:12px; font-weight:700; letter-spacing:3px; text-transform:uppercase; opacity:.85; }
-  .pane h2 { margin:0; font-size:clamp(24px,3.4vw,34px); letter-spacing:-.9px; font-weight:600; line-height:1.05; }
-  .pane p { margin:8px 0 0; font-size:14px; line-height:1.4; opacity:.85; max-width:220px; }
-  .go { display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:600; }
-  .go i { font-style:normal; display:inline-grid; place-items:center; width:30px; height:30px; border-radius:15px; background:rgba(255,255,255,.28); box-shadow:inset 0 1px 0 rgba(255,255,255,.6); transition:transform 240ms cubic-bezier(.2,.8,.2,1); }
-  .pane:hover .go i { transform:translateX(4px); }
-  footer { margin-top:34px; font-size:13px; opacity:.7; text-align:center; max-width:560px; line-height:1.5; }
-  footer a { color:#fff; }
-  @media (max-width:560px) { :root { --size:min(44vw, 200px); } .pane { padding:16px 14px; border-radius:14px; } .pane p { display:none; } .go span { display:none; } }
-  @media (prefers-reduced-motion: reduce) { .pane, .go i { transition:none; } .pane:hover { transform:none; } }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .pane { background:rgba(255,255,255,.22); } }
-</style></head><body>
-<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div>
-<header>
-  <img src="wordmark-light.svg" alt="Terac">
-  <h1>Terac Studios 01</h1>
-  <p>SAURABH · C30 — pick a track</p>
-</header>
+  :root {
+    --blue: #0A06F7;
+    --ink: #111111;
+    --soft: #4A4945;
+    --dim: #6B6A65;
+    --bg: #E7E6E1;
+    --cream: #F7F6F2;
+    --cream-hover: #EFEDE6;
+    --white: #FFFFFF;
+    --line: #D8D6CF;
+    --product: #59B4F5;
+    --apparel: #EE4FA6;
+    --brand: #5FD07A;
+    --motion: #A77BE0;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Geist, system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+
+  /* top bar matching /brand/ and /merch/ */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(231, 230, 225, .92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  header {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brandmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .brandmark img { height: 32px; display: block; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  nav a {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--blue);
+    text-decoration: none;
+  }
+  nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+  nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+  /* hero */
+  main { max-width: 1400px; margin: 0 auto; padding: 40px 24px 96px; }
+  .hero { max-width: 860px; }
+  .eyebrow { margin-bottom: 14px; }
+  h1 {
+    font-size: clamp(34px, 6vw, 68px);
+    letter-spacing: -1.8px;
+    line-height: 1.02;
+    font-weight: 700;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  h1 em { font-style: normal; color: var(--blue); }
+  .lead {
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--soft);
+    margin: 0 0 22px;
+    max-width: 740px;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+  }
+  .btn:hover { opacity: .92; transform: translateY(-1px); }
+  .btn.alt {
+    background: var(--cream);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn.alt:hover { background: var(--white); opacity: 1; }
+
+  /* 4 track jump tiles inspired by Participant Pack */
+  .tracks {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .tile {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    text-decoration: none;
+    transition: transform 240ms var(--ease), background 240ms var(--ease), box-shadow 240ms var(--ease);
+  }
+  .tile:hover {
+    background: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, .08);
+  }
+  .tile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .chip {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    flex: none;
+  }
+  .chip svg { width: 22px; height: 22px; }
+  .tmeta {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--dim);
+    text-align: right;
+    line-height: 1.35;
+  }
+  .tname {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -.6px;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .tdesc {
+    display: block;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--soft);
+  }
+  .tgo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue);
+  }
+  .tile:hover .tgo span { transform: translateX(3px); }
+  .tgo span { transition: transform 220ms var(--ease); display: inline-block; }
+
+  /* section headings */
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 56px 0 18px;
+  }
+  h2 {
+    font-size: 26px;
+    letter-spacing: -.7px;
+    font-weight: 600;
+    margin: 0;
+  }
+  h2 small {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--dim);
+    margin-left: 8px;
+    letter-spacing: 0;
+  }
+  .sec-link { font-size: 14px; font-weight: 600; color: var(--blue); text-decoration: none; }
+  .sec-link:hover { text-decoration: underline; }
+
+  /* showcase grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-decoration: none;
+    transition: transform 240ms var(--ease), background 240ms var(--ease), box-shadow 240ms var(--ease);
+  }
+  .card:hover {
+    background: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .09);
+  }
+  .media {
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--line);
+    aspect-ratio: 16 / 10;
+  }
+  .media img, .media video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: #F7F6F2;
+  }
+  .media.white img { background: var(--white); }
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .card h3 {
+    font-size: 20px;
+    letter-spacing: -.4px;
+    font-weight: 600;
+    margin: 0;
+  }
+  .card p {
+    font-size: 14px;
+    color: var(--soft);
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  /* shared system / palette kit */
+  .kit {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 16px;
+  }
+  .kit-lead {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .kit-lead small {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .65);
+  }
+  .kit-lead strong {
+    display: block;
+    font-size: 28px;
+    letter-spacing: -.8px;
+    line-height: 1.15;
+    margin-top: 6px;
+  }
+  .kit-lead p {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, .78);
+    line-height: 1.5;
+  }
+  .kit-links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .kit-links a {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .kit-links a.ghost {
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+  }
+  .kit-side {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .lab {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--dim);
+    margin: 0 0 10px;
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .sw {
+    all: unset;
+    cursor: pointer;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--white);
+    transition: transform 180ms var(--ease);
+  }
+  .sw:hover { transform: translateY(-2px); }
+  .sw:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .sw i { display: block; height: 46px; }
+  .sw span { display: block; padding: 8px; font-size: 12px; line-height: 1.3; }
+  .sw b { display: block; font-weight: 600; }
+  .sw em { font-style: normal; color: var(--dim); }
+  .rules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    font-size: 13px;
+    color: var(--soft);
+  }
+  .rules b { color: var(--ink); font-weight: 600; }
+
+  footer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px 48px;
+    font-size: 13px;
+    color: var(--dim);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer a { color: var(--blue); font-weight: 600; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 16px);
+    opacity: 0;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+    z-index: 20;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 1020px) {
+    .tracks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kit { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    header { padding: 14px 16px; gap: 10px; }
+    nav { gap: 12px; }
+    nav a { font-size: 14px; }
+    main { padding: 28px 16px 72px; }
+    .tracks { grid-template-columns: minmax(0, 1fr); }
+    .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+    .tile:hover, .card:hover, .btn:hover, .sw:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <header>
+    <a class="brandmark" href="/" aria-label="Terac Studios 01 — All work">
+      <img src="wordmark-light.svg" alt="Terac">
+      <span class="pill">Studios 01</span>
+    </a>
+    <nav aria-label="Tracks">
+      <a href="/" aria-current="page">All work</a>
+      <a href="/product/">Product</a>
+      <a href="/brand/">Brand</a>
+      <a href="/merch/">Merch</a>
+      <a href="/motion/">Motion</a>
+      <a href="/3d/">3D</a>
+    </nav>
+  </header>
+</div>
+
 <main>
-  <nav class="window" aria-label="Tracks">
-    <a class="pane" href="/product/"><span class="cards">P09</span><span><h2>Product</h2><p>Expert pass: claim, find work, screener, get paid.</p></span><span class="go"><span>Open the prototype</span><i aria-hidden="true">→</i></span></a>
-    <a class="pane" href="/brand/"><span class="cards">B03 · B05 · B06</span><span><h2>Brand</h2><p>Human Signal: blog covers, deck templates, and style kit.</p></span><span class="go"><span>See the system</span><i aria-hidden="true">→</i></span></a>
-    <a class="pane" href="/merch/"><span class="cards">A01 – A05</span><span><h2>Apparel &amp; merch</h2><p>Drop 01 CLAIMED: hoodie, stickers, tote, cap, wildcard.</p></span><span class="go"><span>See the drop</span><i aria-hidden="true">→</i></span></a>
-    <a class="pane" href="/motion/"><span class="cards">M03</span><span><h2>Motion</h2><p>Animated logo and loader, 14 s, with a live loader.</p></span><span class="go"><span>Watch it</span><i aria-hidden="true">→</i></span></a>
+  <section class="hero">
+    <div class="eyebrow"><span class="pill">Bengaluru · 6 Dec 2026 · SAURABH C30</span></div>
+    <h1>Terac Studios 01 <em>all work</em></h1>
+    <p class="lead">Four tracks built on one system — Terac Blue #0A06F7, Ink, Cream, warm stone, and Geist. Open any track below to inspect the live prototype, boards, motion reel, or 3D collection.</p>
+    <div class="actions">
+      <a class="btn" href="/product/">Open Product prototype</a>
+      <a class="btn alt" href="/3d/">Spin 3D models</a>
+      <a class="btn alt" href="/3d/renders.html">3D &amp; studio renders</a>
+      <a class="btn alt" href="/gallery.html">Submission index</a>
+    </div>
+  </section>
+
+  <nav class="tracks" aria-label="Jump to a track">
+    <a class="tile" href="/product/">
+      <div class="tile-top">
+        <span class="chip" style="background:var(--product)" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg>
+        </span>
+        <span class="tmeta">P09<br>Mobile + desktop</span>
+      </div>
+      <div>
+        <span class="tname">Product</span>
+        <span class="tdesc">Expert pass: claim profile, find work, screener, get paid.</span>
+        <span class="tgo">Open prototype <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+
+    <a class="tile" href="/merch/">
+      <div class="tile-top">
+        <span class="chip" style="background:var(--apparel)" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 6.6 16 4a4 4 0 0 1-8 0L3.6 6.6a1 1 0 0 0-.5 1.2l1 3a1 1 0 0 0 1.2.6L7 11v9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-9l1.7.4a1 1 0 0 0 1.2-.6l1-3a1 1 0 0 0-.5-1.2z"/></svg>
+        </span>
+        <span class="tmeta">A01 – A05<br>5 cards + 3D</span>
+      </div>
+      <div>
+        <span class="tname">Apparel &amp; merch</span>
+        <span class="tdesc">Drop 01 CLAIMED: hoodie, stickers, passport tote, cap, wildcard.</span>
+        <span class="tgo">See the drop <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+
+    <a class="tile" href="/brand/">
+      <div class="tile-top">
+        <span class="chip" style="background:var(--brand)" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7 17 2.5-7.5L21 11z"/></svg>
+        </span>
+        <span class="tmeta">B03 · B05 · B06<br>Covers + decks</span>
+      </div>
+      <div>
+        <span class="tname">Brand</span>
+        <span class="tdesc">Human Signal: blog covers, deck templates, graphic style kit.</span>
+        <span class="tgo">See the system <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+
+    <a class="tile" href="/motion/">
+      <div class="tile-top">
+        <span class="chip" style="background:var(--motion)" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>
+        </span>
+        <span class="tmeta">M03<br>14 s · 30 fps</span>
+      </div>
+      <div>
+        <span class="tname">Motion</span>
+        <span class="tdesc">Animated logo reveal and dot-matrix loader, with a live button state.</span>
+        <span class="tgo">Watch &amp; test <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
   </nav>
+
+  <div class="sec-head">
+    <h2>Selected highlights <small>Boards, prototype, motion &amp; 3D</small></h2>
+    <a class="sec-link" href="/gallery.html">View full submission sheet →</a>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="/product/">
+      <div class="media"><img src="merch/submit/SAURABH_C30_P09.png" alt="Product P09 Expert pass board"></div>
+      <div class="card-meta">
+        <span class="badge"><i class="dot" style="background:var(--product)"></i>Product · P09</span>
+        <span class="tgo" style="margin:0">Open prototype →</span>
+      </div>
+      <h3>Expert pass</h3>
+      <p>Claim flow, passport stamps, screener, and instant cash-out across mobile (390 px) and desktop (1440 px).</p>
+    </a>
+
+    <a class="card" href="/merch/">
+      <div class="media white"><img src="merch/img/a01.jpg" alt="Apparel and merch A01 Drop 01 board"></div>
+      <div class="card-meta">
+        <span class="badge"><i class="dot" style="background:var(--apparel)"></i>Apparel &amp; merch · A01–A05</span>
+        <span class="tgo" style="margin:0">Explore drop →</span>
+      </div>
+      <h3>Drop 01 · CLAIMED</h3>
+      <p>400 gsm ecru hoodie, 9-piece sticker pack, expert passport tote, 6-panel twill cap, and Ground Truth black edition.</p>
+    </a>
+
+    <a class="card" href="/brand/">
+      <div class="media"><img src="brand/img/b03.jpg" alt="Brand B03 blog cover system"></div>
+      <div class="card-meta">
+        <span class="badge"><i class="dot" style="background:var(--brand)"></i>Brand · B03 · B05 · B06</span>
+        <span class="tgo" style="margin:0">See the system →</span>
+      </div>
+      <h3>Human Signal visual kit</h3>
+      <p>Emerge, Converge, and Pulse dot-field grammar across 1920×1080 covers, Open Graph, social squares, and deck masters.</p>
+    </a>
+
+    <a class="card" href="/motion/">
+      <div class="media"><video src="motion/terac-human-signal.mp4" poster="motion/poster.png" autoplay loop muted playsinline preload="metadata"></video></div>
+      <div class="card-meta">
+        <span class="badge"><i class="dot" style="background:var(--motion)"></i>Motion · M03</span>
+        <span class="tgo" style="margin:0">Open live loader →</span>
+      </div>
+      <h3>Logo reveal &amp; loader</h3>
+      <p>420K+ expert dots gather from the centre into the Terac mark, paired with a 240 ms beat loader and button state.</p>
+    </a>
+  </div>
+
+  <section class="kit" aria-label="Shared brand kit">
+    <div class="kit-lead">
+      <div>
+        <small>Shared system</small>
+        <strong>One palette across every track</strong>
+        <p>Every surface stays light and legible in warm stone, Cream, and White, with Terac Blue #0A06F7 reserved strictly for signal, identity, and primary actions.</p>
+      </div>
+      <div class="kit-links">
+        <a href="/brand/SAURABH_C30_Brand.pdf" target="_blank" rel="noopener">Brand PDF</a>
+        <a href="/merch/SAURABH_C30_Merch.pdf" target="_blank" rel="noopener">Merch PDF</a>
+        <a class="ghost" href="/3d/">3D orbit</a>
+      </div>
+    </div>
+
+    <div class="kit-side">
+      <div>
+        <p class="lab">Colours · click to copy hex</p>
+        <div class="swatches">
+          <button class="sw" type="button" data-hex="#0A06F7"><i style="background:#0A06F7"></i><span><b>Terac Blue</b><em>#0A06F7</em></span></button>
+          <button class="sw" type="button" data-hex="#FFFFFF"><i style="background:#FFFFFF"></i><span><b>White</b><em>#FFFFFF</em></span></button>
+          <button class="sw" type="button" data-hex="#F7F6F2"><i style="background:#F7F6F2"></i><span><b>Cream</b><em>#F7F6F2</em></span></button>
+          <button class="sw" type="button" data-hex="#E7E6E1"><i style="background:#E7E6E1"></i><span><b>Warm Stone</b><em>#E7E6E1</em></span></button>
+          <button class="sw" type="button" data-hex="#111111"><i style="background:#111111"></i><span><b>Ink</b><em>#111111</em></span></button>
+        </div>
+      </div>
+      <div class="rules">
+        <span><b>Type:</b> Geist (Display &amp; Text)</span>
+        <span><b>Print base:</b> Ecru Canvas #ECE5D3</span>
+        <span><b>Motion beat:</b> 240 ms cubic-bezier(.2,.8,.2,1)</span>
+      </div>
+    </div>
+  </section>
 </main>
-<footer>Design concept · Terac Studios 01 hackathon · not a live Terac product. 3D models: <a href="/3d/">drag to orbit</a>.</footer>
+
+<footer>
+  <span>Design concept · Terac Studios 01 hackathon · SAURABH C30 · not a live Terac product.</span>
+  <span><a href="/product/">Product</a> · <a href="/brand/">Brand</a> · <a href="/merch/">Merch</a> · <a href="/motion/">Motion</a> · <a href="/3d/">3D</a></span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const toast = document.getElementById('toast');
+  let timer;
+  document.querySelectorAll('.sw').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const hex = btn.dataset.hex;
+      try { await navigator.clipboard?.writeText(hex); } catch {}
+      toast.textContent = 'Copied ' + hex;
+      toast.classList.add('on');
+      clearTimeout(timer);
+      timer = setTimeout(() => toast.classList.remove('on'), 1600);
+    });
+  });
+</script>
 </body></html>

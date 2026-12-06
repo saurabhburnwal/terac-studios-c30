@@ -4,8 +4,13 @@
 // Helpers copied from gen-tote-cap.mjs (do not import: that file writes its own outputs when run).
 // Garment geometry is drawn in mm (origin = centre of neck at shoulder line), then scaled onto the board.
 import { readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 
 const OUT = new URL("./out/", import.meta.url).pathname;
+const embedJpg = (file, width = 1200) => {
+  const b64 = execFileSync("ffmpeg", ["-loglevel", "error", "-i", OUT + file, "-vf", `scale=${width}:-1`, "-f", "image2pipe", "-vcodec", "mjpeg", "-q:v", "4", "-"]).toString("base64");
+  return `data:image/jpeg;base64,${b64}`;
+};
 const BLUE = "#0A06F7", INK = "#111111", CREAM = "#F7F6F2", BG = "#E7E6E1";
 const ECRU = "#ECE5D3", ECRU_SHADE = "#DCD3BE"; // garment colour (not an ink) + inside-of-hood shade
 const FONT = "Geist, Inter, Helvetica, Arial, sans-serif"; // no Geist Mono, by brief
@@ -337,12 +342,17 @@ const board = `
   ${dim(...Q(-BP_W / 2, 280 + BP_H + 140), ...Q(BP_W / 2, 280 + BP_H + 140), "280 mm · top edge 260 mm below collar")}
   ${dim(...Q(470, 260), ...Q(470, 260 + BP_H), "360 mm", true)}
 
-  ${txt(1880, 300, "ON A PERSON", { size: 16, fill: INK, weight: 700, anchor: "middle", ls: 3 })}
-  <defs>${FIG_DEFS}</defs>
-  <g transform="translate(1700 ${BFLOOR - HER.floor * KP}) scale(${KP})">${herFront(HER)}</g>
-  <g transform="translate(2040 ${BFLOOR - HIM.floor * KP}) scale(${KP})">${himBack(HIM)}</g>
-  ${txt(1700, BFLOOR + 40, "FRONT · ON HER", { size: 13, fill: INK, weight: 700, ls: 3 })}
-  ${txt(2040, BFLOOR + 40, "BACK · ON HIM", { size: 13, fill: INK, weight: 700, ls: 3 })}
+  ${txt(1480, 300, "STUDIO · ON BODY & DETAILS", { size: 16, fill: INK, weight: 700, anchor: "start", ls: 3 })}
+  <defs>
+    ${FIG_DEFS}
+    <clipPath id="ob"><rect x="1480" y="330" width="720" height="480" rx="14"/></clipPath>
+    <clipPath id="df"><rect x="1480" y="852" width="350" height="224" rx="12"/></clipPath>
+    <clipPath id="de"><rect x="1850" y="852" width="350" height="224" rx="12"/></clipPath>
+  </defs>
+  <image href="${embedJpg("A02_studio_on_body.png", 1200)}" x="1480" y="330" width="720" height="480" preserveAspectRatio="xMidYMid slice" clip-path="url(#ob)"/>
+  ${txt(1480, 834, "FULL-LENGTH · FRONT ON HER, BACK ON HIM · TR-0001 SLEEVE", { size: 12, fill: INK, weight: 700, anchor: "start", ls: 2.2 })}
+  <image href="${embedJpg("A02_3d_hoodie_front.png", 800)}" x="1480" y="852" width="350" height="224" preserveAspectRatio="xMidYMid slice" clip-path="url(#df)"/>
+  <image href="${embedJpg("A02_embroidery_detail.png", 800)}" x="1850" y="852" width="350" height="224" preserveAspectRatio="xMidYMid slice" clip-path="url(#de)"/>
 
   ${card(100, 1110, 560, 240, "FRONT · LEFT CHEST", [
     "Flat embroidery, Terac Blue thread",
