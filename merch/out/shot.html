@@ -1,0 +1,6 @@
+<!doctype html><html><head><link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#E7E6E1;overflow:hidden}svg{display:block}</style></head>
+<body><div id="s"></div><script>
+const f=new URLSearchParams(location.search).get('f');
+fetch(f,{cache:'no-store'}).then(r=>r.text()).then(t=>{document.getElementById('s').innerHTML=t;document.fonts.ready.then(()=>document.title='ready')});
+</script></body></html>

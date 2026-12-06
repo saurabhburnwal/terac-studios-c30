@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: 2000px 1930px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 2000px; height: 1930px; background: #E7E6E1; font-family: Geist, system-ui, sans-serif; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 64px 100px 0; }
+  header .l { display: flex; align-items: center; gap: 20px; } header img { height: 40px; }
+  header b { font-size: 34px; letter-spacing: -.5px; } header span { font-size: 22px; font-weight: 500; }
+  .lede { margin: 26px 100px 0; font-size: 20px; font-weight: 500; max-width: 1500px; line-height: 1.4; }
+  .row { display: grid; grid-template-columns: repeat(5, 300px); column-gap: 70px; margin: 46px 100px 0; }
+  .st { font-size: 16px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; height: 22px; display: flex; align-items: center; gap: 10px; }
+  .st i { font-style: normal; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 13px; background: #0A06F7; color: #fff; font-size: 13px; letter-spacing: 0; }
+  .ph { position: relative; } .ph img { width: 300px; height: 649px; display: block; border-radius: 30px; box-shadow: 0 20px 44px #00000026; border: 1px solid #00000014; }
+  .ph .arrow { position: absolute; right: -52px; top: 300px; width: 34px; height: 34px; display: grid; place-items: center; font-size: 22px; color: #0A06F7; font-weight: 700; }
+  .ph b { display: block; margin-top: 16px; font-size: 17px; letter-spacing: -.2px; } .ph small { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.35; opacity: .75; max-width: 290px; }
+  .pair { display: contents; }
+  footer { position: absolute; left: 100px; right: 100px; bottom: 52px; display: flex; justify-content: space-between; font-size: 15px; font-weight: 500; }
+</style></head><body>
+<header><div class="l"><img src="wordmark-light.svg" alt="Terac"><b>P09 · The expert journey, on a phone</b></div><span>Product · Mobile pass (also covers join, opportunities, assessment and payouts)</span></header>
+<p class="lede">An expert claims their profile, sees work that fits and why, passes a short screener, gets paid, and every step is a stamp in a passport that reads like a professional record.</p>
+
+<div class="row">
+  <div><div class="st"><i>1</i>Claim</div><div class="ph"><img src="shots/m-claim1.png"><b>Your name and what you know</b><small>The pass fills in as you type. Experience and time come next.</small><span class="arrow">›</span></div></div>
+  <div><div class="st">&nbsp;</div><div class="ph"><img src="shots/m-claim2.png"><b>One tap: UNCLAIMED → CLAIMED</b><small>The stamp lands with a thunk and a dot burst. Download your pass.</small><span class="arrow">›</span></div></div>
+  <div><div class="st"><i>2</i>Pass</div><div class="ph"><img src="shots/m-pass.png"><b>Identity first, then work</b><small>The pass, your next stamp, a recommended study with reasons. Cash out stays one tap away.</small><span class="arrow">›</span></div></div>
+  <div><div class="st">&nbsp;</div><div class="ph"><img src="shots/m-passport.png"><b>A passport you can read</b><small>Numbered stamps, issue dates, how each is earned, what's next.</small><span class="arrow">›</span></div></div>
+  <div><div class="st"><i>3</i>Find work</div><div class="ph"><img src="shots/m-opps.png"><b>Ranked by fit</b><small>Studies missing your expertise say so, and rank lower.</small></div></div>
+</div>
+<div class="row" style="margin-top:40px">
+  <div><div class="st">&nbsp;</div><div class="ph"><img src="shots/m-study.png"><b>Why this fits you</b><small>Pay, time, estimated earnings and honest reasons. Save it for later.</small><span class="arrow">›</span></div></div>
+  <div><div class="st"><i>4</i>Screener</div><div class="ph"><img src="shots/m-q1.png"><b>One question at a time</b><small>Time left, a privacy line, back and keyboard. No right or wrong reveal.</small><span class="arrow">›</span></div></div>
+  <div><div class="st">&nbsp;</div><div class="ph"><img src="shots/m-result.png"><b>A seal, not a score</b><small>If it's not a fit, the next step is other studies, not a retry loop.</small><span class="arrow">›</span></div></div>
+  <div><div class="st"><i>5</i>Get paid</div><div class="ph"><img src="shots/m-earn.png"><b>Pending, available, paid out</b><small>Arrival dates, receipts, CSV export. Demo data is labelled.</small><span class="arrow">›</span></div></div>
+  <div><div class="st"><i>6</i>Ask Sophia</div><div class="ph"><img src="shots/m-sophia.png"><b>A concierge that knows your pass</b><small>Answers come from your matches, stamps and payments, with an action on each.</small></div></div>
+</div>
+<footer><span>Demo expert Avery, demo numbers (labelled in the product). Geist only, Terac Blue #0A06F7, 44 px tap targets, 2 px focus ring, reduced motion respected.</span><span>Every control in the prototype is clickable.</span></footer>
+</body></html>

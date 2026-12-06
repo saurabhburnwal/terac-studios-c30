@@ -1,0 +1,17 @@
+# Vercel local link metadata
+.vercel/
+**/.vercel/
+
+# Local logs, tool state, and caches
+.playwright-mcp/
+gemini/*.log
+*.log
+*.tmp
+__pycache__/
+*.py[cod]
+node_modules/
+.DS_Store
+
+# Blender backup files
+*.blend1
+*.blend2

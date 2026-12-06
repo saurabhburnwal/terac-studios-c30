@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: 2300px 1480px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 2300px; height: 1480px; background: #E7E6E1; font-family: Geist, system-ui, sans-serif; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 64px 100px 0; }
+  header .l { display: flex; align-items: center; gap: 20px; } header img { height: 40px; }
+  header b { font-size: 34px; letter-spacing: -.5px; } header span { font-size: 22px; font-weight: 500; }
+  .lede { margin: 26px 100px 0; font-size: 20px; font-weight: 500; max-width: 1700px; line-height: 1.4; }
+  .grid { display: grid; grid-template-columns: repeat(3, 660px); gap: 56px 50px; margin: 44px 100px 0; }
+  .st { font-size: 16px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .st i { font-style: normal; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 13px; background: #0A06F7; color: #fff; font-size: 13px; letter-spacing: 0; }
+  .ph img { width: 660px; height: 412px; display: block; border-radius: 14px; box-shadow: 0 18px 40px #00000022; border: 1px solid #00000014; }
+  .ph b { display: block; margin-top: 14px; font-size: 17px; } .ph small { display: block; margin-top: 4px; font-size: 14.5px; opacity: .75; line-height: 1.35; }
+  footer { position: absolute; left: 100px; right: 100px; bottom: 44px; display: flex; justify-content: space-between; font-size: 15px; font-weight: 500; }
+</style></head><body>
+<header><div class="l"><img src="wordmark-light.svg" alt="Terac"><b>P09 · The same journey, on desktop (1440)</b></div><span>Product · same page, same markup, a sidebar instead of a tab bar</span></header>
+<p class="lede">At 1024 px and up the tab bar becomes a sidebar, the pass and the recommended study sit side by side, the passport runs two columns and payments sit beside the balance. Cash-out opens as a centred modal.</p>
+<div class="grid">
+  <div class="ph"><div class="st"><i>1</i>Claim</div><img src="shots/d-claimed.png"><b>The ID card tilts, the stamp lands</b><small>Claim in 3 steps with the card beside the form, then download the pass.</small></div>
+  <div class="ph"><div class="st"><i>2</i>Pass</div><img src="shots/d-pass.png"><b>Identity first, work next, cash one tap away</b><small>The pass and its next stamp on the left, a recommended study with reasons on the right.</small></div>
+  <div class="ph"><div class="st"><i>2</i>Passport</div><img src="shots/d-passport.png"><b>Stamps as a record</b><small>Numbered, dated, with the exact criteria and a clear next stamp.</small></div>
+  <div class="ph"><div class="st"><i>3</i>Find work</div><img src="shots/d-study.png"><b>Reasons, estimated earnings, save</b><small>"Before you start" stays in view on the right, with one button to start.</small></div>
+  <div class="ph"><div class="st"><i>4</i>Screener</div><img src="shots/d-q1.png"><b>One question, no reveal</b><small>Progress, time left and a privacy line. Keys 1–3 and Enter work.</small></div>
+  <div class="ph"><div class="st"><i>5</i>Get paid</div><img src="shots/d-earn.png"><b>Pending, available, paid out, side by side with payments</b><small>Tap a payment for a receipt. Export CSV. Arrival dates on every cash-out.</small></div>
+</div>
+<footer><span>Demo expert Avery, demo numbers (labelled in the product). Geist only, Terac Blue #0A06F7, hover and focus states for mouse and keyboard.</span><span>Every control in the prototype is clickable.</span></footer>
+</body></html>

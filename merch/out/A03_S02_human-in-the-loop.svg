@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600"><title>Terac Drop 01 — S02_human-in-the-loop</title>
+  <g transform="rotate(-6 300 300)">
+    <rect x="40" y="130" width="520" height="340" rx="34" fill="#FFFFFF"/>
+    <rect x="58" y="148" width="484" height="304" rx="22" fill="#F7F6F2"/>
+    <rect x="78" y="168" width="444" height="264" rx="14" fill="none" stroke="#0A06F7" stroke-width="8"/>
+    <rect x="94" y="184" width="412" height="232" rx="8" fill="none" stroke="#0A06F7" stroke-width="3"/>
+    <text x="300" y="266" text-anchor="middle" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-weight="800" font-size="86" letter-spacing="4" fill="#0A06F7" >HUMAN</text>
+    <text x="300" y="340" text-anchor="middle" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-weight="700" font-size="58" letter-spacing="3" fill="#0A06F7" >IN THE LOOP</text>
+    <line x1="130" y1="366" x2="470" y2="366" stroke="#0A06F7" stroke-width="3"/>
+    <text x="300" y="398" text-anchor="middle" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-weight="600" font-size="20" letter-spacing="3" fill="#0A06F7" >APPROVED BY 420K+ EXPERTS</text>
+  </g></svg>

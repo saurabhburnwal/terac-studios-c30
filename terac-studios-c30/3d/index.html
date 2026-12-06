@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Terac Drop 01 — CLAIMED · 3D</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #E7E6E1; overflow: hidden; }
+  canvas { display: block; }
+  #hint { position: fixed; left: 20px; bottom: 16px; font: 500 14px Geist, system-ui, sans-serif; color: #111a; }
+  .shot #hint { display: none; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="hint">Drag to orbit · scroll to zoom</div>
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const q = new URLSearchParams(location.search);
+const SCENE = q.get("scene") || "lineup";
+const W = +(q.get("w") || innerWidth), H = +(q.get("h") || innerHeight);
+if (q.has("shot")) document.documentElement.classList.add("shot");
+const OUT = "/merch/out/";
+const BLUE = "#0A06F7", ECRU = "#ECE5D3", CREAM = "#F2EEE4", INK = "#111111";
+
+// ---------- fonts: embed Geist into SVGs so text renders inside textures ----------
+let FONT_CSS = "";
+async function loadFont() {
+  try {
+    const css = await (await fetch("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=block")).text();
+    const blocks = css.split("@font-face").filter((b) => b.includes("latin") && !b.includes("latin-ext"));
+    const url = (blocks[0] || css).match(/url\((https:[^)]+\.woff2)\)/)[1];
+    const buf = await (await fetch(url)).arrayBuffer();
+    let bin = ""; const u8 = new Uint8Array(buf); for (let i = 0; i < u8.length; i += 8192) bin += String.fromCharCode(...u8.subarray(i, i + 8192));
+    FONT_CSS = `@font-face{font-family:Geist;src:url(data:font/woff2;base64,${btoa(bin)}) format("woff2");font-weight:100 900;}`;
+  } catch (e) { console.warn("font embed failed", e); }
+}
+async function svgImage(file) {
+  let s = await (await fetch(OUT + file, { cache: "no-store" })).text();
+  s = s.replace(/<svg([^>]*)>/, `<svg$1><style>${FONT_CSS}</style>`);
+  const img = new Image(); img.src = URL.createObjectURL(new Blob([s], { type: "image/svg+xml" }));
+  await img.decode(); return img;
+}
+
+// ---------- texture helpers ----------
+function canvas(w, h) { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d")]; }
+function fabricNoise(g, w, h, amt, seed = 1, weave = 0) {
+  const img = g.getImageData(0, 0, w, h), d = img.data; let s = seed;
+  for (let i = 0; i < d.length; i += 4) {
+    s = (s * 1664525 + 1013904223) >>> 0; let n = ((s / 4294967296) - .5) * amt;
+    if (weave) { const p = (i / 4) | 0, x = p % w, y = (p / w) | 0; n += ((x % weave < weave / 2) ^ (y % weave < weave / 2) ? 1 : -1) * amt * .35; }
+    d[i] += n; d[i + 1] += n; d[i + 2] += n;
+  }
+  g.putImageData(img, 0, 0);
+}
+function tex(c, srgb = true) { const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+function bumpFrom(c, weave, extra) {
+  const [b, g] = canvas(c.width, c.height); g.fillStyle = "#808080"; g.fillRect(0, 0, b.width, b.height);
+  if (extra) extra(g); fabricNoise(g, b.width, b.height, 60, 7, weave); return tex(b, false);
+}
+
+// ---------- renderer / scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(q.has("shot") ? 1 : Math.min(devicePixelRatio, 2));
+renderer.setSize(W, H);
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 0.92;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#E7E6E1");
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.45;
+
+const key = new THREE.DirectionalLight(0xffffff, 2.2);
+key.position.set(-1.2, 2.4, 1.8); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -0.0004;
+Object.assign(key.shadow.camera, { left: -1.2, right: 1.2, top: 1.4, bottom: -0.4, near: 0.1, far: 6 });
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xfff4e6, 0.6); fill.position.set(2, 1, 1.5); scene.add(fill);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d4c8, 0.5));
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: 0.16 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+const fabric = (map, bump, rough = 0.93, color = 0xffffff) =>
+  new THREE.MeshStandardMaterial({ map, bumpMap: bump, bumpScale: 1.2, roughness: rough, metalness: 0, color, side: THREE.DoubleSide });
+
+// ---------- TOTE ----------
+async function makeTote(face = "front") {
+  const TW = 0.38, TH = 0.42, BULGE = 0.028;
+  const group = new THREE.Group();
+  const panel = async (file, back) => {
+    const img = await svgImage(file);
+    const [c, g] = canvas(1064, 1176); g.drawImage(img, 0, 0, 1064, 1176); fabricNoise(g, 1064, 1176, 10, back ? 3 : 2, 4);
+    const geo = new THREE.PlaneGeometry(TW, TH, 80, 80);
+    if (back) geo.rotateY(Math.PI);
+    const p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), nx = x / (TW / 2), ny = y / (TH / 2);
+      const pillow = Math.pow(Math.max(0, 1 - nx * nx), .55) * Math.pow(Math.max(0, 1 - ny * ny), .45);
+      const wrinkle = 0.0016 * Math.sin(x * 60 + y * 25) * (1 - pillow * .6) + 0.0012 * Math.sin(y * 90 - x * 14);
+      p.setZ(i, (back ? -1 : 1) * (BULGE * pillow + wrinkle * pillow));
+    }
+    geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, fabric(tex(c), bumpFrom(c, 4)));
+    m.castShadow = m.receiveShadow = true; return m;
+  };
+  group.add(await panel("A04_tote_front_print.svg", false));
+  group.add(await panel("A04_tote_back_print.svg", true));
+  // handles: flat canvas straps
+  const [hc, hg] = canvas(256, 256); hg.fillStyle = "#E3DAC4"; hg.fillRect(0, 0, 256, 256); fabricNoise(hg, 256, 256, 14, 5, 4);
+  const hm = fabric(tex(hc), bumpFrom(hc, 4), 0.95);
+  for (const z of [0.006, -0.006]) {
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.085, TH / 2 - 0.03, z), new THREE.Vector3(-0.08, TH / 2 + 0.11, z * 2.2),
+      new THREE.Vector3(0, TH / 2 + 0.19, z * 3), new THREE.Vector3(0.08, TH / 2 + 0.11, z * 2.2), new THREE.Vector3(0.085, TH / 2 - 0.03, z)]);
+    const tg = new THREE.TubeGeometry(curve, 80, 0.011, 12, false);
+    const pp = tg.attributes.position; const center = new THREE.Vector3();
+    // flatten the tube into a strap (squash along z around its centreline)
+    for (let i = 0; i < pp.count; i++) { pp.setZ(i, z * 2.2 + (pp.getZ(i) - z * 2.2) * 0.35); }
+    tg.computeVertexNormals();
+    const h = new THREE.Mesh(tg, hm); h.castShadow = true; group.add(h);
+  }
+  group.position.y = TH / 2;
+  if (face === "back") group.rotation.y = Math.PI;
+  return group;
+}
+
+// ---------- CAP ----------
+async function makeCap() {
+  const R = 0.095, SY = 0.8, SZ = 1.08, group = new THREE.Group();
+  const CW = 4096, CH = 1024;
+  const [c, g] = canvas(CW, CH); g.fillStyle = CREAM; g.fillRect(0, 0, CW, CH); fabricNoise(g, CW, CH, 9, 11, 3);
+  // panel seams (6-panel, centre seam at front u = .25) + stitch lines near the rim
+  g.strokeStyle = "rgba(0,0,0,.18)"; g.lineWidth = 3;
+  for (let k = 0; k < 6; k++) { const x = ((0.25 + k / 6) % 1) * CW; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, CH); g.stroke(); }
+  g.setLineDash([10, 8]); g.strokeStyle = "rgba(0,0,0,.14)"; g.beginPath(); g.moveTo(0, CH - 40); g.lineTo(CW, CH - 40); g.stroke(); g.setLineDash([]);
+  // embroidery: 70 mm lockup on the front, raised thread via bump
+  const emb = await svgImage("A04_cap_front_embroidery.svg");
+  const ew = 842, eh = 368, ex = 0.25 * CW - ew / 2, ey = CH * 0.6 - eh / 2;
+  g.drawImage(emb, ex, ey, ew, eh);
+  const bump = bumpFrom(c, 3, (bg) => { bg.filter = "brightness(0) invert(1)"; bg.globalAlpha = .9; bg.drawImage(emb, ex, ey, ew, eh); bg.filter = "none"; bg.globalAlpha = 1; });
+  const crownMat = fabric(tex(c), bump, 0.9);
+  const crown = new THREE.Mesh(new THREE.SphereGeometry(R, 128, 64, 0, Math.PI * 2, 0, Math.PI / 2), crownMat);
+  crown.scale.set(1, SY, SZ); crown.castShadow = crown.receiveShadow = true; group.add(crown);
+  // brim: curved bill growing out of the front of the rim
+  const [bc, bgc] = canvas(512, 512); bgc.fillStyle = CREAM; bgc.fillRect(0, 0, 512, 512); fabricNoise(bgc, 512, 512, 9, 13, 3);
+  bgc.strokeStyle = "rgba(0,0,0,.16)"; bgc.setLineDash([8, 7]); bgc.lineWidth = 3;
+  for (const t of [.25, .55, .85]) { bgc.beginPath(); bgc.moveTo(0, t * 512); bgc.lineTo(512, t * 512); bgc.stroke(); }
+  const NA = 96, NT = 20, pos = [], uv = [], idx = [];
+  for (let i = 0; i <= NA; i++) {
+    const a = -Math.PI * 0.46 + (i / NA) * Math.PI * 0.92;      // front arc of the rim
+    const L = 0.082 * Math.pow(Math.cos(a), 0.45);
+    for (let j = 0; j <= NT; j++) {
+      const t = j / NT, rx = R * Math.sin(a), rz = R * SZ * Math.cos(a);
+      const x = rx * (1 - 0.06 * t), z = rz + L * t;                     // bill projects forward, not outward
+      const k = L / 0.078, y = -0.003 - (0.014 * t * t + 0.022 * Math.pow(Math.abs(Math.sin(a)), 2) * t) * k;
+      pos.push(x, y, z); uv.push(i / NA, t);
+    }
+  }
+  for (let i = 0; i < NA; i++) for (let j = 0; j < NT; j++) { const a = i * (NT + 1) + j, b = a + NT + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const bg = new THREE.BufferGeometry(); bg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); bg.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); bg.setIndex(idx); bg.computeVertexNormals();
+  const brim = new THREE.Mesh(bg, fabric(tex(bc), bumpFrom(bc, 3), 0.9)); brim.castShadow = brim.receiveShadow = true; group.add(brim);
+  const button = new THREE.Mesh(new THREE.SphereGeometry(0.0075, 24, 12), crownMat); button.position.y = R * SY; button.scale.y = .6; group.add(button);
+  group.position.y = 0.035;
+  return group;
+}
+
+// ---------- HOODIE (soft-3D silhouette, front and back prints) ----------
+function hoodieShape() {
+  const s = new THREE.Shape(), P = [
+    [0.29, -0.36], [0.30, 0.06], [0.37, -0.33], [0.47, -0.31], [0.43, 0.10], [0.36, 0.25], [0.22, 0.31],
+    [0.17, 0.36], [0.19, 0.50], [0.10, 0.61], [0, 0.63]];
+  s.moveTo(0, -0.37);
+  const pts = [[0, -0.37], ...P, ...P.slice(0, -1).reverse().map(([x, y]) => [-x, y]), [0, -0.37]];
+  for (let i = 1; i < pts.length; i++) s.lineTo(pts[i][0], pts[i][1]);
+  const sp = new THREE.SplineCurve(pts.slice(0, -1).map(([x, y]) => new THREE.Vector2(x, y)).concat([new THREE.Vector2(pts[0][0], pts[0][1])]));
+  return new THREE.Shape(sp.getSpacedPoints(600));
+}
+async function hoodieTexture(side) {
+  const CW = 2048, CH = 2150, X = (x) => (x + 0.5) * CW, Y = (y) => (1 - (y + 0.4) / 1.05) * CH, S = CW;
+  const [c, g] = canvas(CW, CH); g.fillStyle = ECRU; g.fillRect(0, 0, CW, CH); fabricNoise(g, CW, CH, 12, side === "front" ? 21 : 22, 2);
+  g.strokeStyle = "rgba(0,0,0,.2)"; g.lineWidth = 4;
+  // ribs: hem + cuffs
+  g.fillStyle = "rgba(0,0,0,.05)"; g.fillRect(X(-0.29), Y(-0.31), 0.58 * S, (Y(-0.37) - Y(-0.31)));
+  for (let x = -0.285; x < 0.29; x += 0.012) { g.beginPath(); g.moveTo(X(x), Y(-0.31)); g.lineTo(X(x), Y(-0.365)); g.stroke(); }
+  for (const sx of [1, -1]) {
+    g.beginPath(); g.moveTo(X(sx * 0.375), Y(-0.28)); g.lineTo(X(sx * 0.465), Y(-0.265)); g.stroke();
+    g.beginPath(); g.moveTo(X(sx * 0.30), Y(0.06)); g.quadraticCurveTo(X(sx * 0.27), Y(0.2), X(sx * 0.22), Y(0.31)); g.stroke();  // armhole seam
+  }
+  if (side === "front") {
+    // hood opening + drawstrings + kangaroo pocket
+    g.fillStyle = "rgba(60,50,30,.16)"; g.beginPath(); g.ellipse(X(0), Y(0.43), 0.11 * S, 0.15 * S * 1.0, 0, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "rgba(0,0,0,.22)"; g.beginPath(); g.ellipse(X(0), Y(0.43), 0.12 * S, 0.16 * S, 0, 0, Math.PI * 2); g.stroke();
+    g.lineWidth = 7; g.strokeStyle = "#D8CFB9"; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(X(sx * 0.035), Y(0.3)); g.lineTo(X(sx * 0.04), Y(0.13)); g.stroke(); }
+    g.lineWidth = 4; g.strokeStyle = "rgba(0,0,0,.2)";
+    g.beginPath(); g.moveTo(X(-0.16), Y(-0.29)); g.lineTo(X(-0.12), Y(-0.06)); g.lineTo(X(0.12), Y(-0.06)); g.lineTo(X(0.16), Y(-0.29)); g.stroke();
+    const emb = await svgImage("A02_hoodie_chest_embroidery.svg");
+    g.drawImage(emb, X(0.13) - 0.08 * S / 2, Y(0.16) - 0.028 * S / 2, 0.08 * S, 0.028 * S);           // wearer's left chest
+    const sl = await svgImage("A02_hoodie_sleeve_print.svg");
+    g.save(); g.translate(X(0.40), Y(0.10)); g.rotate(Math.atan2(0.41, 0.06) ); g.drawImage(sl, 0, -0.015 * S, 0.32 * S, 0.03 * S); g.restore();
+  } else {
+    g.strokeStyle = "rgba(0,0,0,.2)"; g.beginPath(); g.ellipse(X(0), Y(0.43), 0.15 * S, 0.17 * S, 0, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.moveTo(X(0), Y(0.6)); g.lineTo(X(0), Y(0.27)); g.stroke();
+    const bp = await svgImage("A02_hoodie_back_print.svg");
+    g.drawImage(bp, X(0) - 0.28 * S / 2, Y(0.16), 0.28 * S, 0.36 * S);
+    const sl = await svgImage("A02_hoodie_sleeve_print.svg");
+    g.save(); g.translate(X(-0.40), Y(0.10)); g.rotate(Math.PI - Math.atan2(0.41, 0.06)); g.scale(-1, -1); g.translate(-0.32 * S, 0); g.drawImage(sl, 0, -0.015 * S, 0.32 * S, 0.03 * S); g.restore();
+  }
+  const t = tex(c); t.repeat.set(1, 1 / 1.05); t.offset.set(0.5, 0.4 / 1.05); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+  const b = bumpFrom(c, 2); b.repeat.copy(t.repeat); b.offset.copy(t.offset);
+  return [t, b];
+}
+async function makeHoodie(side = "front") {
+  const geo = new THREE.ExtrudeGeometry(hoodieShape(), { depth: 0.05, bevelEnabled: true, bevelThickness: 0.085, bevelSize: 0.045, bevelSegments: 16, curveSegments: 24 });
+  geo.translate(0, 0, -0.03);
+  const [t, b] = await hoodieTexture(side);
+  const capMat = fabric(t, b, 0.95), sideMat = fabric(null, null, 0.95, new THREE.Color(ECRU).convertSRGBToLinear().getHex());
+  sideMat.map = null;
+  const m = new THREE.Mesh(geo, [capMat, sideMat]); m.castShadow = m.receiveShadow = true;
+  const gp = new THREE.Group(); gp.add(m); gp.position.y = 0.37 + 0.02; return gp;
+}
+
+// ---------- scenes ----------
+const camera = new THREE.PerspectiveCamera(28, W / H, 0.01, 20);
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+function look(px, py, pz, tx, ty, tz) { camera.position.set(px, py, pz); controls.target.set(tx, ty, tz); controls.update(); }
+
+await loadFont(); await document.fonts?.ready;
+if (SCENE === "tote" || SCENE === "toteBack") {
+  const t = await makeTote(SCENE === "toteBack" ? "back" : "front"); t.rotation.y += -0.32; scene.add(t);
+  look(0.25, 0.36, 1.5, 0, 0.3, 0);
+} else if (SCENE === "cap") {
+  const c = await makeCap(); c.rotation.y = 0.42; scene.add(c);
+  look(0.1, 0.17, 0.6, 0, 0.055, 0.03);
+} else if (SCENE === "pair") {
+  const t = await makeTote("front"); t.rotation.y = -0.22; t.position.x = -0.16; scene.add(t);
+  const c = await makeCap(); c.rotation.y = 0.35; c.position.set(0.25, 0, 0.2); scene.add(c);
+  look(0.1, 0.4, 1.75, 0.04, 0.27, 0.05);
+} else if (SCENE === "hoodieFront" || SCENE === "hoodieBack") {
+  const h = await makeHoodie(SCENE === "hoodieBack" ? "back" : "front"); h.rotation.y = SCENE === "hoodieBack" ? 0.22 : -0.22; scene.add(h);
+  look(0.15, 0.55, 2.35, 0, 0.47, 0);
+} else { // lineup for the drop
+  const h = await makeHoodie("front"); h.rotation.y = -0.08; h.position.set(0.02, 0, -0.35); scene.add(h);
+  const t = await makeTote("front"); t.rotation.y = 0.3; t.position.set(-0.62, 0, 0.2); scene.add(t);
+  const c = await makeCap(); c.rotation.y = -0.75; c.scale.setScalar(1.35); c.position.set(0.56, 0, 0.36); scene.add(c);
+  look(0, 0.62, 3.25, 0, 0.4, 0);
+}
+
+function frame() { controls.update(); renderer.render(scene, camera); if (!q.has("shot")) requestAnimationFrame(frame); }
+frame();
+renderer.render(scene, camera);
+window.READY = true; document.title = "ready";
+addEventListener("resize", () => { if (q.has("shot")) return; camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+</script>
+<div style="position:fixed;z-index:99;left:50%;transform:translateX(-50%);bottom:10px;background:#111;color:#fff;font:500 12px/1 system-ui,sans-serif;padding:8px 12px;border-radius:99px;opacity:.85;pointer-events:none">Design concept · Terac Studios 01 hackathon · SAURABH C30 · not a live Terac product</div>
+</body>
+</html>

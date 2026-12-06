@@ -1,0 +1,29 @@
+# SAURABH · C30 · Product · P09 Mobile pass, and the journey around it
+
+## P09 · The expert pass, in your pocket and on your desk
+The 390 home screen was a stacked list: a greeting, a balance, then three to-do lists that all look the same, and the biggest button was Cash out. I rebuilt it around the ID card from the terac.com hero. The pass is now the expert's own identity (name, expertise, tier, TR- serial, stamped CLAIMED), with a progress line to the next stamp. Under it comes one recommended study with the reasons it fits, and Cash out stays one tap away as a quieter secondary action. Identity and work lead, withdrawal follows.
+
+A pass on its own is a screen, not a product, so I built the whole journey as a clickable prototype: **Claim** (your name, expertise, experience and time; the ID card fills in live, the UNCLAIMED stamp turns CLAIMED, and you can download your pass) → **Pass** → **Passport** → **Find work** → **Screener** → **Get paid** → **Ask Sophia** on every screen. By the brief's list this touches the join flow (P02), payouts (P05), opportunities (P06) and assessments (P07), in light form, around P09.
+
+**What changed after a design audit (and what I left out)**
+- **Passport is a record, not a chore list.** Eight numbered stamps, each with the exact criteria for earning it, an issue date, and a clear next stamp. Locked stamps are buttons that do the thing. The referral stamp does not auto-earn, because it needs a real referral to finish a study. The page says stamps record what you did on Terac and are not a certification of expertise.
+- **Matches are explained, not asserted.** Studies rank by fit with the expertise and time you chose. A study that needs a skill you haven't listed says so, ranks lower, and offers "Add to profile". Every study shows pay, time, estimated earnings, format and closing date, and the match is labelled a demo estimate.
+- **The screener doesn't teach you to game it.** One question at a time, time left, back and keyboard (keys 1–3, Enter, ←), a line on why answers are collected, and no right or wrong reveal. The result is a seal, never a score. If it isn't a fit, the next step is studies that do fit, not an instant retry.
+- **Sophia knows your pass.** Four suggested questions answered from your actual matches, stamps and payments, each with an action. She says it is a demo and that she can't change eligibility or see screener answers.
+- **Earnings tell the truth.** Pending, available and paid out are separate. Each cash-out shows expected arrival dates, every payment opens a receipt, and there is a CSV export. Demo data is labelled as demo, and the cash-out says no real transfer is made.
+- **Profile is an identity.** Shareable pass preview and download (name, expertise and stamps only; earnings and studies stay private), plus editable expertise, experience and availability.
+- **Left out on purpose:** pointer-driven holographic shimmer (decoration without a job), tying the pass to the physical Expert Kit (I won't imply a reward the product doesn't offer; the merch lives in the Merch track), a "verified research" badge (nothing to substantiate it), and the concept art's generic card styling. I kept the audit's hierarchy and kept the CLAIMED look.
+
+Everything is clickable: tabs and sidebar (real #home / #opps / #earn / #profile links), notifications, Sophia, profile edit, replay, a Mobile / Desktop switch and a Sound switch. A scan of every button and link on every screen and state found none dead, at 390 and 1440 px, and 50 scripted checks pass. The stamp lands with a short "thunk" and a dot burst.
+
+The home screen is built from the real /me/home 390 frame (demo expert Avery, demo numbers). The other screens are new, with demo data. Rules kept: Geist only (no mono), Terac Blue #0A06F7 as the one primary action per screen, 44 px tap targets, 2 px blue focus ring, ordinary transitions of 240 to 360 ms (only the stamp moment and Sophia's reply run longer), and reduced-motion is respected.
+
+**Desktop (1440):** the same page and markup. At 1024 px and up the tab bar becomes a sidebar, the pass and the recommended study sit side by side, the passport runs two columns, payments sit beside the balance, and the cash-out sheet becomes a centred modal.
+
+**References:** I opened Listen Labs, Exa, micro1 and Intelligence AI and took one idea from each: Listen Labs' warm paper ground with a single blue; Exa's data feel, carried by tabular numerals and TR- serials because the mono font is banned; micro1's one-message, low-chrome layout; Intelligence AI's task chips (filters and Sophia's suggested questions). From the top 10, as the brief describes them: the dotted ground (Invisible, Maze, Cursor) behind the pass and the earnings card, hairline cards and one primary action (Linear, Attio), the stamp slam, dot burst and 5-dot match meter (Mistral), and the stamp sound (Warp). What I left on purpose: the mono font, a video hero inside a logged-in screen (Mercor), micro1's dark low-contrast hero for a payout screen, and a wall of chips (Intelligence AI). One board shows each site: what was taken, where it appears, what was left.
+
+**With more time:** make the screener a real conversation, with Sophia asking follow-ups and scoring the answer, instead of three multiple-choice questions. Test the stamp criteria with real experts. Design the 768 tablet step, the empty state for a brand-new expert, and loading and error states for payments. Carry the pass into Expert stories and the client's study setup.
+
+**Live:** https://terac-studios-c30.vercel.app/product/ (clickable prototype, mobile and desktop, #home / #opps / #earn / #profile deep links)
+
+Files: SAURABH_C30_P09.png (mobile journey board), SAURABH_C30_P09_desktop.png (desktop board), SAURABH_C30_P09_references.png (references board), _m01 to _m11 (mobile screens), _d1 to _d6 (desktop screens), and SAURABH_C30_Product.pdf (3 pages: the three boards).

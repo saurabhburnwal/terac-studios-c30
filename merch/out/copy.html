@@ -1,0 +1,16 @@
+<!doctype html><html><head><title>copy</title><style>body{font:16px sans-serif;padding:20px}button{display:block;margin:8px 0;padding:10px 16px;font-size:16px}</style></head><body><div id=st>ready</div>
+<button data-f="A03_sheet_claimed-sticker-pack.svg">A03_sheet_claimed-sticker-pack.svg</button>
+<button data-f="A03_S01_claimed-seal.svg">A03_S01_claimed-seal.svg</button>
+<button data-f="A03_S02_human-in-the-loop.svg">A03_S02_human-in-the-loop.svg</button>
+<button data-f="A03_S03_paid-for-knowing.svg">A03_S03_paid-for-knowing.svg</button>
+<button data-f="A03_S04_ground-truth.svg">A03_S04_ground-truth.svg</button>
+<button data-f="A03_S05_everyone-is-an-expert.svg">A03_S05_everyone-is-an-expert.svg</button>
+<button data-f="A03_S06_studios-entry.svg">A03_S06_studios-entry.svg</button>
+<button data-f="A03_S07_tier-1.svg">A03_S07_tier-1.svg</button>
+<button data-f="A03_S08_un-claimed.svg">A03_S08_un-claimed.svg</button>
+<button data-f="A03_S09_you-unclaimed-id.svg">A03_S09_you-unclaimed-id.svg</button>
+<button data-f="A04_board_tote-and-cap.svg">A04_board_tote-and-cap.svg</button>
+<button data-f="A04_tote_front_print.svg">A04_tote_front_print.svg</button>
+<button data-f="A04_tote_back_print.svg">A04_tote_back_print.svg</button>
+<button data-f="A04_cap_front_embroidery.svg">A04_cap_front_embroidery.svg</button>
+<script>document.querySelectorAll("button").forEach(b=>b.onclick=async()=>{const t=await (await fetch(b.dataset.f)).text();await navigator.clipboard.writeText(t);document.getElementById("st").textContent="copied "+b.dataset.f+" ("+t.length+" chars)";});</script></body></html>

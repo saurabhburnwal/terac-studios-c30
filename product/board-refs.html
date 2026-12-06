@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: 2300px 1600px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 2300px; height: 1600px; background: #E7E6E1; font-family: Geist, system-ui, sans-serif; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 64px 100px 0; }
+  header .l { display: flex; align-items: center; gap: 20px; } header img { height: 40px; }
+  header b { font-size: 34px; letter-spacing: -.5px; } header span { font-size: 22px; font-weight: 500; }
+  .lede { margin: 26px 100px 0; font-size: 22px; font-weight: 500; max-width: 1800px; line-height: 1.4; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 40px 100px 0; }
+  .c { background: #F7F6F2; border-radius: 18px; padding: 24px 26px 24px; display: flex; flex-direction: column; gap: 10px; min-height: 296px; }
+  .c .h { display: flex; align-items: center; justify-content: space-between; } .c h3 { margin: 0; font-size: 24px; letter-spacing: -.4px; }
+  .tag { font-size: 11px; font-weight: 700; letter-spacing: 2px; padding: 5px 9px; border-radius: 7px; background: #ECEAE4; color: #4A4A4A; } .tag.go { background: #0A06F7; color: #fff; }
+  .c p { margin: 0; font-size: 18px; line-height: 1.42; color: #222; } .c p b { display: block; font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; color: #8A8A86; margin-bottom: 2px; font-weight: 700; }
+  .c p.left b { color: #B4321B; } .c p.in b { color: #0A06F7; }
+  .avoid { margin: 28px 100px 0; background: #111; color: #F7F6F2; border-radius: 18px; padding: 26px 32px; display: grid; grid-template-columns: 220px repeat(4, 1fr); gap: 28px; align-items: start; }
+  .avoid h2 { margin: 0; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #fff; font-weight: 700; padding-top: 3px; }
+  .avoid p { margin: 0; font-size: 17px; line-height: 1.42; } .avoid p b { display: block; font-size: 17px; margin-bottom: 4px; }
+  footer { position: absolute; left: 100px; right: 100px; bottom: 40px; font-size: 15px; font-weight: 500; opacity: .85; display: flex; justify-content: space-between; }
+</style></head><body>
+<header><div class="l"><img src="wordmark-light.svg" alt="Terac"><b>P09 · What we took from the references, and what we left</b></div><span>Product · Terac Studios reference list</span></header>
+<p class="lede">The four "start with" sites and the top 10, one card each: what we took, where it shows up in the pass, and what we left on purpose.</p>
+<div class="grid">
+  <div class="c"><div class="h"><h3>Listen Labs</h3><span class="tag go">START WITH</span></div>
+    <p><b>Took</b>A warm paper ground, one strong blue, calm large type.</p>
+    <p class="in"><b>In P09</b>Every screen is cream and ink with one blue primary action: View study, Continue, Start the screener.</p></div>
+  <div class="c"><div class="h"><h3>Exa</h3><span class="tag go">START WITH</span></div>
+    <p><b>Took</b>The data feel: a faint grid, numbers in the foreground.</p>
+    <p class="in"><b>In P09</b>Tabular numerals and TR- serials (TR-A47C-9183) carry the techy look, in Geist.</p>
+    <p class="left"><b>Left</b>The mono font. Geist Mono is banned in the brief.</p></div>
+  <div class="c"><div class="h"><h3>micro1</h3><span class="tag go">START WITH</span></div>
+    <p><b>Took</b>One message, almost no chrome: a quiet menu and one button.</p>
+    <p class="in"><b>In P09</b>The pass screen is one name, one progress line and one recommended study, under a thin top bar.</p>
+    <p class="left"><b>Left</b>The dark photo hero. A screen about money needs clear contrast.</p></div>
+  <div class="c"><div class="h"><h3>Intelligence AI</h3><span class="tag go">START WITH</span></div>
+    <p><b>Took</b>Task chips as shortcuts on a calm, prompt-first page.</p>
+    <p class="in"><b>In P09</b>Filter chips (Under 30 min, Top pay, Saved) and Sophia's 4 suggested questions, each with an action.</p>
+    <p class="left"><b>Left</b>The wall of 15+ chips. We stop at 4.</p></div>
+
+  <div class="c"><div class="h"><h3>Mercor</h3><span class="tag">TOP 10</span></div>
+    <p><b>Took (per the brief)</b>The hero with the video.</p>
+    <p class="left"><b>Left</b>A video hero belongs on the marketing homepage (P01). A logged-in screen has one job: the next action.</p></div>
+  <div class="c"><div class="h"><h3>Invisible</h3><span class="tag">TOP 10</span></div>
+    <p><b>Took (per the brief)</b>The dotted background.</p>
+    <p class="in"><b>In P09</b>A dot grid behind the pass and the earnings card, at 15% ink so the numbers stay clear.</p></div>
+  <div class="c"><div class="h"><h3>Maze</h3><span class="tag">TOP 10</span></div>
+    <p><b>Took (per the brief)</b>Quiet patterns behind sections.</p>
+    <p class="in"><b>In P09</b>The same dot grid, kept out of text areas so it never fights the content.</p></div>
+  <div class="c"><div class="h"><h3>Mistral</h3><span class="tag">TOP 10</span></div>
+    <p><b>Took (per the brief)</b>Fun elements and strong contrast.</p>
+    <p class="in"><b>In P09</b>The stamp slams in with a dot burst, and each study has a 5-dot match meter.</p></div>
+
+  <div class="c"><div class="h"><h3>Linear</h3><span class="tag">TOP 10</span></div>
+    <p><b>Took (per the brief)</b>The font, the simplicity, the colours.</p>
+    <p class="in"><b>In P09</b>1 px hairline cards, tabular numbers, and one primary action per screen.</p></div>
+  <div class="c"><div class="h"><h3>Cursor</h3><span class="tag">TOP 10</span></div>
+    <p><b>Took (per the brief)</b>Simplicity and creative backgrounds.</p>
+    <p class="in"><b>In P09</b>Single-action screens over the dotted ground, with no other decoration.</p></div>
+  <div class="c"><div class="h"><h3>Warp</h3><span class="tag">TOP 10</span></div>
+    <p><b>Took (per the brief)</b>The sound, the playful feel, the font.</p>
+    <p class="in"><b>In P09</b>A low "thunk" when a stamp lands (the prototype has a Sound switch) and the slam animation.</p></div>
+  <div class="c"><div class="h"><h3>Attio</h3><span class="tag">TOP 10</span></div>
+    <p><b>Took (per the brief)</b>Simplicity, the style of the creatives, the font.</p>
+    <p class="in"><b>In P09</b>The desktop sidebar, quiet list rows and segmented tabs.</p></div>
+</div>
+<div class="avoid"><h2>What we avoided</h2>
+  <p><b>Mono type</b>Exa's mono font clashes with the no-Geist-Mono rule. Numerals do the job.</p>
+  <p><b>Video heroes in-product</b>Mercor's idea suits the homepage, not the pass.</p>
+  <p><b>Dark, low-contrast heroes</b>micro1's mood is right for a data lab, wrong for a payout screen.</p>
+  <p><b>Chip walls</b>Intelligence AI's 15+ shortcuts. Four filters are enough for 5 studies.</p></div>
+<footer><span>Listen Labs, Exa, micro1 and Intelligence AI were opened and read for this board. "Took (per the brief)" follows Terac's own notes on each site.</span><span>Geist only · Terac Blue #0A06F7</span></footer>
+</body></html>

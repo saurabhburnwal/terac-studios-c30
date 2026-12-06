@@ -1,0 +1,6 @@
+<!doctype html><html><head><link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#ddd}#s svg{display:block;width:1700px;height:auto}</style></head>
+<body><div id="s"></div><script>
+const f=new URLSearchParams(location.search).get('f')||'A03_sheet_claimed-sticker-pack.svg';
+fetch(f,{cache:'no-store'}).then(r=>r.text()).then(t=>{document.getElementById('s').innerHTML=t;document.fonts.ready.then(()=>document.title='ready')});
+</script></body></html>

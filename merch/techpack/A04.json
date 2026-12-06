@@ -1,0 +1,146 @@
+{
+  "code": "SAURABH_C30_A04",
+  "item": "Tote and cap — Expert Passport",
+  "drop": "Terac Drop 01 — CLAIMED",
+  "owner": "Terac Studios 01 · SAURABH · C30",
+  "version": "v1 for quote",
+  "date": "06 Dec 2026",
+  "logo": "../brand/logo.svg",
+  "concept": "The tote is an expert passport: one stamp per study, three stamped, three waiting. The cap carries the first stamp you earn, CLAIMED, with your serial on the back.",
+  "garment": {
+    "Tote": "Flat tote, 380 × 420 mm, natural (undyed) cotton canvas 12 oz, self-fabric handles, no gusset",
+    "Tote colour ref": "#ECE5D3",
+    "Cap": "6-panel unstructured cap, cream cotton twill, brass slide buckle, adjustable one size (56–60 cm)",
+    "Cap colour ref": "#F7F6F2",
+    "Pre-treatment": "Canvas pre-shrunk; cap panels decorated before construction where the supplier can"
+  },
+  "colours": [
+    {
+      "name": "Terac Blue",
+      "pantone": "Blue 072 C",
+      "hex": "#0A06F7",
+      "type": "Spot ink + thread",
+      "use": "Tote stamps, No. TR-0001, back headline; cap embroidery and serial"
+    },
+    {
+      "name": "Ink",
+      "pantone": "Black 6 C",
+      "hex": "#111111",
+      "type": "Spot ink",
+      "use": "Tote passport type, rules, dashed slots, back footer"
+    },
+    {
+      "name": "Natural canvas",
+      "pantone": "Base colour",
+      "hex": "#ECE5D3",
+      "type": "No ink",
+      "use": "Light areas are bare canvas"
+    }
+  ],
+  "inkCount": 3,
+  "inkNote": "Tote: 2 inks per side. Cap: 1 thread colour + 1 ink under the brim.",
+  "views": [
+    {
+      "label": "Design board: tote front/back, cap front/back",
+      "img": "../out/A04_board_preview.png"
+    },
+    {
+      "label": "3D tote and cap",
+      "img": "../out/A04_3d_tote-and-cap.png"
+    },
+    {
+      "label": "3D tote front",
+      "img": "../out/A04_3d_tote_front.png"
+    },
+    {
+      "label": "3D cap",
+      "img": "../out/A04_3d_cap.png"
+    }
+  ],
+  "placements": [
+    {
+      "name": "Tote · front",
+      "art": "../out/A04_tote_front_print.svg",
+      "ground": "#ECE5D3",
+      "method": "Screen print, 2 spot colours",
+      "size": "314 × 361 mm print area",
+      "position": "Centred left–right (33 mm each side); top 41 mm below the top edge of the bag",
+      "colours": [
+        "Terac Blue (Pantone Blue 072 C)",
+        "Ink (Black 6 C)",
+        "Canvas = no ink"
+      ],
+      "notes": [
+        "The bottom line ('One stamp for every study you complete.') sits 19 mm above the bottom seam. Supplier to confirm platen clearance; if tight, scale the whole print to 95 % (300 × 343 mm), never crop it.",
+        "Three stamps (seal, postage, rubber stamp) are the sticker artwork with the white die-cut border removed: blue areas are ink, cream areas are bare canvas.",
+        "Dashed slots are 1.6 mm Ink lines; hold the dash pattern, don't fill it in.",
+        "Mesh 120–156 for canvas; check the small arc text on the seal stays open."
+      ],
+      "extra": {
+        "Screens": "2 (Blue, Ink), butt registration"
+      }
+    },
+    {
+      "name": "Tote · back",
+      "art": "../out/A04_tote_back_print.svg",
+      "ground": "#ECE5D3",
+      "method": "Screen print, 2 spot colours",
+      "size": "314 × 283 mm print area",
+      "position": "Centred left–right (33 mm each side); top 94 mm below the top edge of the bag",
+      "colours": [
+        "Terac Blue (Pantone Blue 072 C) for the headline",
+        "Ink (Black 6 C) for mark, terac.com and DROP 01 line"
+      ],
+      "notes": [
+        "Headline is Geist ExtraBold, left-aligned; outline all type in the print-ready file.",
+        "Official mark in Ink, 60 mm tall: never stretched, no outline added."
+      ]
+    },
+    {
+      "name": "Cap · front · CLAIMED stamp",
+      "art": "../out/A04_cap_front_embroidery.svg",
+      "ground": "#F7F6F2",
+      "method": "Flat embroidery, satin frame + fill, on the front panels across the centre seam",
+      "size": "70 × 21.5 mm (keep the vector's proportions)",
+      "position": "Centred on the centre front seam; bottom of the frame 18 mm above the brim seam",
+      "colours": [
+        "Terac Blue thread, matched to Pantone Blue 072 C (supplier to submit thread card)"
+      ],
+      "notes": [
+        "Lockup ≥ 50 mm brand rule: met at 70 mm.",
+        "The design board lists 70 × 26 mm; the vector's true proportion at 70 mm wide is 21.5 mm tall. Never stretch to 26 mm. If a 26 mm height is wanted, embroider at 85 × 26 mm instead.",
+        "Frame line about 1.6 mm satin; the inner lines of the mark must not fall under 0.8 mm. Flag before sew-out."
+      ]
+    },
+    {
+      "name": "Cap · back + under-brim",
+      "art": "../out/A04_cap_back_view.svg",
+      "ground": "#E7E6E1",
+      "method": "Back: flat embroidery. Under-brim: screen print, 1 ink",
+      "size": "Back serial TR-0001: 6 mm cap height, about 45 mm wide",
+      "position": "Back: centred, 12 mm above the strap opening. Under-brim: centred, one line",
+      "colours": [
+        "Back: Terac Blue thread (072 C match)",
+        "Under-brim: Terac Blue (Pantone Blue 072 C)"
+      ],
+      "notes": [
+        "Under-brim line: “Everyone is an expert in something.”, Geist SemiBold, about 5 mm cap height.",
+        "For a numbered run each cap gets its own TR- serial (quote embroidered per-unit serials)."
+      ]
+    }
+  ],
+  "packaging": [
+    "Tote: folded in thirds around a TR- serial card (85 × 55 mm, Terac Blue on cream board)",
+    "Cap: crown kept in shape with a tissue insert; ships with the tote in the kraft mailer stamped UNCLAIMED",
+    "Cap: woven size/care label inside the back band, Ink on cream",
+    "No other companies' logos on any label or trim"
+  ],
+  "qc": [
+    "Blue matches Pantone Blue 072 C on print and thread (D65 light booth)",
+    "Tote print square to the bag, within ±5 mm of position; no ink on the handles",
+    "Logo mark proportions unchanged (no stretch), no halo, shadow or outline added",
+    "Wash test on tote: 5 × 30 °C, no cracking or fading",
+    "Cap: embroidery centred on the seam, no pucker, backing trimmed inside"
+  ],
+  "quantities": "Quote tote and cap separately at 100 / 250 / 500 units each."
+}

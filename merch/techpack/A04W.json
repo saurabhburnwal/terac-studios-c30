@@ -1,0 +1,152 @@
+{
+  "code": "C30 · A05 wildcard",
+  "item": "GROUND TRUTH edition",
+  "drop": "Drop 01 · Wildcard",
+  "owner": "Terac Studios 01 · SAURABH · C30",
+  "version": "v1 for quote",
+  "date": "06 Dec 2026",
+  "logo": "../brand/logo.svg",
+  "concept": "The GROUND TRUTH sticker grown into a black tote and cap. Ground truth is what AI is checked against, and it always comes from a person.",
+  "garment": {
+    "Tote": "Flat tote, 380 × 420 mm, black cotton canvas 12 oz, self-fabric handles, no gusset",
+    "Tote colour ref": "#161616",
+    "Cap": "6-panel unstructured cap, black cotton twill, brass slide buckle, adjustable one size (56–60 cm)",
+    "Cap colour ref": "#161616",
+    "Pre-treatment": "Canvas pre-shrunk; dye lot checked for consistent black"
+  },
+  "colours": [
+    {
+      "name": "Cream",
+      "pantone": "Match #F7F6F2",
+      "hex": "#F7F6F2",
+      "type": "Spot ink + thread",
+      "use": "Seal ring and type, back headline, cap back embroidery, patch border"
+    },
+    {
+      "name": "Terac Blue",
+      "pantone": "Blue 072 C",
+      "hex": "#0A06F7",
+      "type": "Spot ink + woven thread",
+      "use": "TRUTH in the seal, 'truth' on the back, patch accent"
+    },
+    {
+      "name": "Ink",
+      "pantone": "Black 6 C",
+      "hex": "#111111",
+      "type": "Woven thread",
+      "use": "Cap patch ground"
+    },
+    {
+      "name": "Black base",
+      "pantone": "Base colour",
+      "hex": "#161616",
+      "type": "No ink",
+      "use": "Dark areas are the bare bag/cap"
+    }
+  ],
+  "inkCount": 3,
+  "inkNote": "Tote: Cream + Terac Blue (blue over a cream underbase). Patch: 3 woven threads.",
+  "views": [
+    {
+      "label": "Design board: tote front/back, cap front/back",
+      "img": "../out/A04W_board_preview.png"
+    },
+    {
+      "label": "Flat-lay mockup",
+      "img": "../out/A04W_mockup_flat-lay.png"
+    },
+    {
+      "label": "Cap front",
+      "img": "../out/A04W_cap_front_view.svg"
+    },
+    {
+      "label": "Cap back",
+      "img": "../out/A04W_cap_back_view.svg"
+    }
+  ],
+  "placements": [
+    {
+      "name": "Tote · front",
+      "art": "../out/A04W_tote_front_print.svg",
+      "ground": "#161616",
+      "method": "Screen print on black: cream underbase/flash, then Terac Blue",
+      "size": "314 × 346 mm print area; seal 300 mm across, rotated −6°",
+      "position": "Centred left–right (33 mm each side); top 40 mm below the top edge of the bag",
+      "colours": [
+        "Cream (#F7F6F2 match)",
+        "Terac Blue (Pantone Blue 072 C) over cream underbase",
+        "Black canvas = no ink"
+      ],
+      "notes": [
+        "Print the cream underbase under every blue area, then flash, then blue. Without it, Blue 072 C goes dull on black.",
+        "The scalloped seal edge is printed in cream so the seal shape reads on black. Hold the scallop points; don't round them off.",
+        "Small ring text (CERTIFIED · HUMAN-LABELLED) must stay open: mesh 156 or finer on the cream screen."
+      ],
+      "extra": {
+        "Screens": "3 (cream underbase, cream top, blue), or 2 if cream underbase doubles as the cream top"
+      }
+    },
+    {
+      "name": "Tote · back",
+      "art": "../out/A04W_tote_back_print.svg",
+      "ground": "#161616",
+      "method": "Screen print on black, 2 spot colours (blue over underbase)",
+      "size": "314 × 294 mm print area",
+      "position": "Centred left–right (33 mm each side); top 83 mm below the top edge of the bag",
+      "colours": [
+        "Cream for 'Ground', 'is a person.', subline, mark and terac.com",
+        "Terac Blue (Pantone Blue 072 C) for 'truth', over underbase"
+      ],
+      "notes": [
+        "Official mark printed in cream, 60 mm tall: high contrast on black, never stretched.",
+        "Outline all type (Geist ExtraBold / Medium) in the print-ready file."
+      ]
+    },
+    {
+      "name": "Cap · front · woven patch",
+      "art": "../out/A04W_cap_front_patch.svg",
+      "ground": "#161616",
+      "method": "Woven patch (not embroidery), laser-cut scallop edge, heat-seal backing + perimeter tack stitch",
+      "size": "60 mm across; 1.5 mm cream heat-cut border",
+      "position": "Centred on the centre front seam, rotated −6°; bottom 15 mm above the brim seam",
+      "colours": [
+        "Ground: Ink (Black 6 C)",
+        "Cream",
+        "Terac Blue (Pantone Blue 072 C)"
+      ],
+      "notes": [
+        "Woven on purpose: the 3 mm CERTIFIED / HUMAN-LABELLED lines would close up in embroidery.",
+        "Same seal as sticker S04, unchanged. Don't redraw it or simplify the scallops.",
+        "Supplier to send a woven sample photo next to a Pantone 072 C chip before bulk."
+      ]
+    },
+    {
+      "name": "Cap · back",
+      "art": "../out/A04W_cap_back_view.svg",
+      "ground": "#E7E6E1",
+      "method": "Flat embroidery",
+      "size": "HUMAN-LABELLED about 100 mm wide, 6 mm cap height; TR-0001 5 mm cap height",
+      "position": "Centred above the strap opening; TR-0001 line 6 mm below HUMAN-LABELLED",
+      "colours": [
+        "Cream thread (#F7F6F2 match)"
+      ],
+      "notes": [
+        "The board shows TR-0001 at about 3.5 mm cap height. That's below the 5 mm minimum for clean embroidered text, so it's raised to 5 mm here.",
+        "If the back arc is under 105 mm on the chosen blank, reduce HUMAN-LABELLED letter-spacing first, not the size."
+      ]
+    }
+  ],
+  "packaging": [
+    "Ships in the same kraft mailer stamped UNCLAIMED as the core drop, with a black TR- serial card (Cream + Blue)",
+    "Cap: woven size/care label inside the back band, Cream on black",
+    "No other companies' logos on any label or trim"
+  ],
+  "qc": [
+    "Blue on black still matches Pantone Blue 072 C (check the underbase is fully covered, no cream halo)",
+    "Cream is opaque on black: one pass with no canvas showing through",
+    "Logo mark proportions unchanged, no halo, shadow or outline added",
+    "Patch edge clean, no fraying after 5 × 30 °C wash; tote print no cracking",
+    "Black dye lot consistent across tote and cap"
+  ],
+  "quantities": "Limited run: quote 50 / 100 / 250 units each."
+}

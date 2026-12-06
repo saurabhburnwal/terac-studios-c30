@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terac Studios 01 · SAURABH C30 · pick a track</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --blue:#0A06F7; --gap:14px; --size:min(40vw, 300px); }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; font-family:Geist,system-ui,sans-serif; color:#fff; overflow-x:hidden;
+    background: radial-gradient(120% 90% at 18% 12%, #3b37ff 0%, #0A06F7 38%, #05037a 100%); min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:56px 20px 64px; position:relative; }
+  /* coloured light behind the glass so the panes have something to refract */
+  .orb { position:fixed; border-radius:50%; filter:blur(70px); pointer-events:none; z-index:0; }
+  .o1 { width:46vmax; height:46vmax; left:-14vmax; top:-16vmax; background:#6f8bff; opacity:.55; }
+  .o2 { width:38vmax; height:38vmax; right:-12vmax; bottom:-14vmax; background:#00d4ff; opacity:.35; }
+  .o3 { width:26vmax; height:26vmax; left:52%; top:6%; background:#d9a7ff; opacity:.30; }
+  .o4 { width:30vmax; height:30vmax; left:8%; bottom:-10vmax; background:#ff9ad5; opacity:.22; }
+  header, main, footer { position:relative; z-index:1; }
+  header { text-align:center; margin-bottom:34px; }
+  header img { height:34px; display:block; margin:0 auto 22px; filter:brightness(0) invert(1); }
+  h1 { font-size:clamp(28px,4.4vw,44px); letter-spacing:-1.2px; margin:0 0 8px; font-weight:600; line-height:1.05; }
+  header p { margin:0; font-size:16px; opacity:.8; }
+  /* the big window: four panes with a thin gap, like the Windows mark */
+  .window { display:grid; grid-template-columns:repeat(2, var(--size)); grid-template-rows:repeat(2, var(--size)); gap:var(--gap); filter:drop-shadow(0 30px 50px rgba(2,0,60,.45)); }
+  .pane { position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:22px 22px 20px; border-radius:16px; text-decoration:none; color:#fff; overflow:hidden; isolation:isolate;
+    background: linear-gradient(145deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.12) 46%, rgba(255,255,255,.07) 100%);
+    -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+    border:1px solid rgba(255,255,255,.42); box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(255,255,255,.12), inset 0 0 40px rgba(255,255,255,.06);
+    transition: transform 240ms cubic-bezier(.2,.8,.2,1), background 240ms, box-shadow 240ms; }
+  /* glassy sheen: a soft diagonal highlight across the top-left of each pane */
+  .pane::before { content:""; position:absolute; z-index:-1; left:-30%; top:-60%; width:160%; height:100%; transform:rotate(-14deg);
+    background: linear-gradient(180deg, rgba(255,255,255,.30), rgba(255,255,255,0) 70%); pointer-events:none; }
+  .pane::after { content:""; position:absolute; z-index:-1; inset:0; border-radius:inherit; background: radial-gradient(90% 70% at 100% 100%, rgba(255,255,255,.16), transparent 60%); pointer-events:none; }
+  .pane:hover { transform:translateY(-4px) scale(1.012); background: linear-gradient(145deg, rgba(255,255,255,.44) 0%, rgba(255,255,255,.18) 46%, rgba(255,255,255,.10) 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -1px 0 rgba(255,255,255,.16), 0 10px 30px rgba(255,255,255,.12); }
+  .pane:active { transform:scale(.99); }
+  .pane:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  .cards { font-size:12px; font-weight:700; letter-spacing:3px; text-transform:uppercase; opacity:.85; }
+  .pane h2 { margin:0; font-size:clamp(24px,3.4vw,34px); letter-spacing:-.9px; font-weight:600; line-height:1.05; }
+  .pane p { margin:8px 0 0; font-size:14px; line-height:1.4; opacity:.85; max-width:220px; }
+  .go { display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:600; }
+  .go i { font-style:normal; display:inline-grid; place-items:center; width:30px; height:30px; border-radius:15px; background:rgba(255,255,255,.28); box-shadow:inset 0 1px 0 rgba(255,255,255,.6); transition:transform 240ms cubic-bezier(.2,.8,.2,1); }
+  .pane:hover .go i { transform:translateX(4px); }
+  footer { margin-top:34px; font-size:13px; opacity:.7; text-align:center; max-width:560px; line-height:1.5; }
+  footer a { color:#fff; }
+  @media (max-width:560px) { :root { --size:min(44vw, 200px); } .pane { padding:16px 14px; border-radius:14px; } .pane p { display:none; } .go span { display:none; } }
+  @media (prefers-reduced-motion: reduce) { .pane, .go i { transition:none; } .pane:hover { transform:none; } }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .pane { background:rgba(255,255,255,.22); } }
+</style></head><body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div>
+<header>
+  <img src="wordmark-light.svg" alt="Terac">
+  <h1>Terac Studios 01</h1>
+  <p>SAURABH · C30 — pick a track</p>
+</header>
+<main>
+  <nav class="window" aria-label="Tracks">
+    <a class="pane" href="/product/"><span class="cards">P09</span><span><h2>Product</h2><p>Expert pass: claim, find work, screener, get paid.</p></span><span class="go"><span>Open the prototype</span><i aria-hidden="true">→</i></span></a>
+    <a class="pane" href="/brand/"><span class="cards">B03 · B05 · B06</span><span><h2>Brand</h2><p>Human Signal: blog covers, deck templates, and style kit.</p></span><span class="go"><span>See the system</span><i aria-hidden="true">→</i></span></a>
+    <a class="pane" href="/merch/"><span class="cards">A01 – A05</span><span><h2>Apparel &amp; merch</h2><p>Drop 01 CLAIMED: hoodie, stickers, tote, cap, wildcard.</p></span><span class="go"><span>See the drop</span><i aria-hidden="true">→</i></span></a>
+    <a class="pane" href="/motion/"><span class="cards">M03</span><span><h2>Motion</h2><p>Animated logo and loader, 14 s, with a live loader.</p></span><span class="go"><span>Watch it</span><i aria-hidden="true">→</i></span></a>
+  </nav>
+</main>
+<footer>Design concept · Terac Studios 01 hackathon · not a live Terac product. 3D models: <a href="/3d/">drag to orbit</a>.</footer>
+</body></html>

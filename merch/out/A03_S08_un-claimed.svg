@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300"><title>Terac Drop 01 — S08_un-claimed</title>
+  <g transform="rotate(-4 450 150)">
+    <rect x="20" y="40" width="860" height="220" rx="26" fill="#FFFFFF"/>
+    <rect x="38" y="58" width="824" height="184" rx="14" fill="#F7F6F2"/>
+    <rect x="56" y="76" width="788" height="148" rx="8" fill="none" stroke="#0A06F7" stroke-width="7"/>
+    
+    <text x="256" y="186" text-anchor="end" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-weight="800" font-size="112" letter-spacing="8" fill="#0A06F7" >UN</text>
+    <text x="256" y="186" text-anchor="start" font-family="Geist, Inter, Helvetica, Arial, sans-serif" font-weight="800" font-size="112" letter-spacing="8" fill="#0A06F7" >CLAIMED</text>
+    <rect x="80" y="120" width="168" height="22" fill="#111111" transform="rotate(-8 164 131)"/>
+  </g></svg>

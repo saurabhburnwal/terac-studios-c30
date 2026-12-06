@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terac — Human Signal · M03 Animated logo and loader</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --blue: #0A06F7; --ink: #111111; --cream: #F7F6F2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: Geist, system-ui, sans-serif; }
+  .stage { width: 100%; aspect-ratio: 16 / 9; max-height: 100vh; display: block; margin: 0 auto; background: var(--cream); }
+  .render .stage { width: 1920px; height: 1080px; max-height: none; }
+  .render .ui { display: none; }
+  .ui { max-width: 1100px; margin: 0 auto; padding: 56px 24px 96px; }
+  h1 { font-size: 44px; letter-spacing: -1px; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 56px 0 12px; }
+  p { font-size: 18px; line-height: 1.55; max-width: 720px; margin: 0 0 12px; }
+  .row { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .tile { background: #fff; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; align-items: center; min-width: 220px; }
+  .tile small { font-size: 14px; opacity: .7; }
+  button.cta { font: 600 16px Geist, sans-serif; border: 0; border-radius: 999px; padding: 14px 22px; background: var(--blue); color: #fff; cursor: pointer;
+    transition: transform 240ms cubic-bezier(.2,.8,.2,1), background 240ms; display: inline-flex; gap: 10px; align-items: center; }
+  button.cta:hover { transform: translateY(-2px); }
+  button.cta:active { transform: translateY(0) scale(.98); }
+  button.cta:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .spec { font-size: 15px; border-collapse: collapse; margin-top: 8px; }
+  .spec td { padding: 8px 18px 8px 0; border-bottom: 1px solid #0001; }
+  a { color: var(--blue); }
+  @media (prefers-reduced-motion: reduce) { button.cta { transition: none; } }
+</style>
+</head>
+<body>
+<canvas class="stage" id="stage" width="1920" height="1080" aria-label="Terac logo animation: dots gather into the Terac mark"></canvas>
+
+<div class="ui">
+  <h1>Human Signal</h1>
+  <p>Every dot is an expert. 420K+ of them, scattered across fields and countries, gather into one mark: the signal Terac gives AI labs. Same idea, three sizes: a logo reveal, a loader and a button state.</p>
+
+  <h2>Loader · one beat every 240 ms</h2>
+  <div class="row">
+    <div class="tile"><canvas id="loader" width="160" height="168" aria-label="Loading"></canvas><small>Loader, 48–160 px</small></div>
+    <div class="tile"><canvas id="loaderSm" width="48" height="50" aria-label="Loading"></canvas><small>Inline, 24–48 px</small></div>
+    <div class="tile"><button class="cta" id="cta"><canvas id="btnLoader" width="20" height="21" style="display:none"></canvas><span>Claim your profile</span></button><small>Press it: button loading state</small></div>
+  </div>
+
+  <h2>Spec</h2>
+  <table class="spec">
+    <tr><td>Logo reveal</td><td>14 s · 1920×1080 · 30 fps MP4 · <a href="terac-human-signal.mp4">download</a></td></tr>
+    <tr><td>UI moments</td><td>240 ms, cubic-bezier(.2,.8,.2,1), inside the brief's 200–320 ms range</td></tr>
+    <tr><td>Colour</td><td>Terac Blue #0A06F7 on cream. The mark is the official file, scaled evenly, never stretched or glowing</td></tr>
+    <tr><td>Type</td><td>Captions in Geist SemiBold 60 px, sentence case</td></tr>
+    <tr><td>In product</td><td>The dot sampler exports point lists, so it can be rebuilt in Lottie or Rive</td></tr>
+    <tr><td>Reduced motion</td><td>Shows the solid mark straight away, with no particle travel</td></tr>
+  </table>
+</div>
+
+<script>
+const BLUE = "#0A06F7", INK = "#111111", CREAM = "#F7F6F2";
+const RENDER = new URLSearchParams(location.search).has("render");
+if (RENDER) document.body.classList.add("render");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+function rng(seed) { return () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296); }
+
+let MARK, WORD = [];          // Path2D: mark (139x146) and wordmark parts (175x56)
+let dots = [];                // particles for the hero
+const W = 1920, H = 1080;
+const MARK_H = 560, MCX = W / 2, MCY = 470;
+
+async function loadBrand() {
+  const logo = await (await fetch("logo.svg")).text();
+  MARK = new Path2D(logo.match(/ d="([^"]+)"/)[1]);
+  const wm = await (await fetch("wordmark-light.svg")).text();
+  WORD = [...wm.matchAll(/ d="([^"]+)"/g)].map((m) => new Path2D(m[1]));
+}
+
+// Sample points inside the official mark shape
+function sampleMark(h, step) {
+  const s = h / 146, c = document.createElement("canvas");
+  c.width = Math.ceil(139 * s); c.height = Math.ceil(h);
+  const g = c.getContext("2d"); g.scale(s, s); g.fillStyle = "#000"; g.fill(MARK, "evenodd");
+  const data = g.getImageData(0, 0, c.width, c.height).data, pts = [];
+  for (let y = step / 2; y < c.height; y += step)
+    for (let x = step / 2; x < c.width; x += step)
+      if (data[(Math.floor(y) * c.width + Math.floor(x)) * 4 + 3] > 128) pts.push([x - c.width / 2, y - c.height / 2]);
+  return pts;
+}
+
+function buildDots() {
+  const r = rng(7), pts = sampleMark(MARK_H, 9);
+  dots = pts.map(([x, y]) => {
+    // start in a loose cloud around the centre (not the screen edge), so the dots emerge where the mark will form
+    const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 360;
+    return { tx: MCX + x, ty: MCY + y, sx: MCX + Math.cos(a) * d * 1.3, sy: MCY + Math.sin(a) * d * .78,
+             delay: r() * .35, size: 2.2 + r() * 1.6, ph: r() * 6.28, born: r() * 1.0 };
+  });
+}
+
+function drawMark(g, cx, cy, h, color, alpha = 1) {
+  const s = h / 146; g.save(); g.globalAlpha = alpha; g.translate(cx - 69.5 * s, cy - 73 * s); g.scale(s, s);
+  g.fillStyle = color; g.fill(MARK, "evenodd"); g.restore();
+}
+// Wordmark lockup (official file, uniform scale). reveal 0..1 wipes the letters in from the left.
+function drawLockup(g, cx, cy, h, color, reveal = 1) {
+  const s = h / 56, w = 175 * s; g.save(); g.translate(cx - w / 2, cy - h / 2); g.scale(s, s); g.fillStyle = color;
+  g.save(); g.beginPath(); g.rect(0, 0, 56 + (175 - 56) * reveal, 56); g.clip();
+  WORD.forEach((p) => g.fill(p, "evenodd")); g.restore(); g.restore();
+}
+function caption(g, text, alpha) {
+  if (!text || alpha <= 0) return;
+  g.save(); g.globalAlpha = alpha; g.fillStyle = INK; g.font = "600 60px Geist"; g.textAlign = "center";
+  g.fillText(text, W / 2, H - 96); g.restore();
+}
+
+// Loader: dot-matrix mark, a wave passes through every 240 ms beat
+let loaderPts = {};
+function drawLoader(g, cx, cy, h, t, color = BLUE) {
+  const key = h | 0;
+  if (!loaderPts[key]) loaderPts[key] = sampleMark(h, Math.max(2.5, h / 17));
+  const pts = loaderPts[key], beat = t / .24, span = h * 1.2;
+  for (const [x, y] of pts) {
+    const d = (x + y + h) / span;                      // diagonal sweep 0..~1
+    const phase = ((beat / 4) - d) % 1;                // one sweep = 4 beats
+    const k = Math.max(0, Math.cos((phase < 0 ? phase + 1 : phase) * Math.PI * 2));
+    g.globalAlpha = .18 + .82 * Math.pow(k, 3);
+    g.fillStyle = color; g.beginPath(); g.arc(cx + x, cy + y, Math.max(.9, h / 46), 0, 6.283); g.fill();
+  }
+  g.globalAlpha = 1;
+}
+
+// ---- Hero timeline (14 s) ----
+const DUR = 14;
+function renderAt(g, t) {
+  g.fillStyle = CREAM; g.fillRect(0, 0, W, H);
+
+  if (t < 5.2) {
+    for (const d of dots) {
+      const k = reduce ? 1 : ease(seg(t, 1.2 + d.delay * 2.2, 3.6 + d.delay * 1.6));
+      const born = reduce ? 1 : easeOut(seg(t, .1 + d.born, .7 + d.born));   // each dot emerges in place, staggered over ~1 s
+      const drift = (1 - k) * 14;
+      const x = d.sx + (d.tx - d.sx) * k + Math.cos(t * 1.3 + d.ph) * drift;
+      const y = d.sy + (d.ty - d.sy) * k + Math.sin(t * 1.1 + d.ph) * drift;
+      const r = d.size * (1 - .35 * k) * born;
+      if (r <= 0) continue;
+      g.globalAlpha = born * (1 - seg(t, 4.6, 5.0));
+      g.fillStyle = BLUE; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill();
+    }
+    g.globalAlpha = 1;
+    drawMark(g, MCX, MCY, MARK_H, BLUE, easeOut(seg(t, 4.6, 4.84)));   // 240 ms dot -> solid
+  } else if (t < 9.6) {
+    // mark shrinks into the wordmark lockup, letters wipe in
+    const k = ease(seg(t, 5.2, 6.4));
+    const lockH = 220, s = lockH / 56, lockW = 175 * s;
+    const markH_end = (55.2 / 56) * lockH;                              // mark bbox inside the wordmark file: x 0-49.5, y 0-55.2
+    const endCx = MCX - lockW / 2 + 24.75 * s, endCy = MCY - lockH / 2 + 27.6 * s;
+    const h = MARK_H + (markH_end - MARK_H) * k;
+    const x = seg(t, 6.2, 6.44);                                        // 240 ms hand-off from mark to lockup
+    if (x < 1) drawMark(g, MCX + (endCx - MCX) * k, MCY + (endCy - MCY) * k, h, BLUE, 1 - x);
+    if (x > 0) { g.save(); g.globalAlpha = x; drawLockup(g, MCX, MCY, lockH, BLUE, ease(seg(t, 6.4, 7.4))); g.restore(); }
+    g.globalAlpha = seg(t, 9.2, 9.6); g.fillStyle = CREAM; g.fillRect(0, 0, W, H); g.globalAlpha = 1;   // fade out
+  } else if (t < 12.6) {
+    const a = easeOut(seg(t, 9.6, 10.0)) * (1 - seg(t, 12.3, 12.6));
+    g.globalAlpha = a; drawLoader(g, MCX, MCY, 300, t - 9.6); g.globalAlpha = 1;
+  } else {
+    const k = easeOut(seg(t, 12.6, 13.0));
+    g.fillStyle = BLUE; g.globalAlpha = k; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+    drawLockup(g, MCX, H / 2, 200, CREAM, 1);
+  }
+  g.globalAlpha = 1;
+
+  const cap = t < 4.4 ? ["Everyone is an expert in something.", seg(t, .4, 1.0) * (1 - seg(t, 4.0, 4.4))]
+            : t < 9.4 ? ["420K+ experts. One signal.", seg(t, 5.0, 5.6) * (1 - seg(t, 9.0, 9.4))]
+            : t < 12.4 ? ["Loading: one beat every 240 ms.", seg(t, 9.8, 10.3) * (1 - seg(t, 12.0, 12.4))]
+            : [null, 0];
+  caption(g, cap[0], cap[1]);
+}
+
+(async () => {
+  await loadBrand();
+  await document.fonts.load("600 60px Geist"); await document.fonts.ready;
+  buildDots();
+  const g = document.getElementById("stage").getContext("2d");
+  window.renderFrame = (t) => renderAt(g, t);   // used by the MP4 exporter
+  window.ready = true;
+  if (RENDER) return;
+
+  const t0 = performance.now();
+  const loaders = [["loader", 150], ["loaderSm", 44]].map(([id, h]) => [document.getElementById(id), h]);
+  const btn = document.getElementById("cta"), btnL = document.getElementById("btnLoader");
+  let btnUntil = 0;
+  btn.onclick = () => { btnUntil = performance.now() + 2400; btnL.style.display = "block"; btn.querySelector("span").textContent = "Claiming…"; };
+  function loop(now) {
+    const t = (now - t0) / 1000;
+    renderAt(g, reduce ? 8 : t % DUR);
+    for (const [c, h] of loaders) { const x = c.getContext("2d"); x.clearRect(0, 0, c.width, c.height); drawLoader(x, c.width / 2, c.height / 2, h, t); }
+    if (btnUntil) {
+      const x = btnL.getContext("2d"); x.clearRect(0, 0, 20, 21); drawLoader(x, 10, 10.5, 18, t, "#fff");
+      if (now > btnUntil) { btnUntil = 0; btnL.style.display = "none"; btn.querySelector("span").textContent = "Claimed ✓"; }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+<div style="position:fixed;z-index:99;left:50%;transform:translateX(-50%);bottom:10px;background:#111;color:#fff;font:500 12px/1 system-ui,sans-serif;padding:8px 12px;border-radius:99px;opacity:.85;pointer-events:none">Design concept · Terac Studios 01 hackathon · SAURABH C30 · not a live Terac product</div>
+</body>
+</html>

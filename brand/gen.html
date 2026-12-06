@@ -1,0 +1,473 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Terac — Human Signal brand generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#888;font-family:Geist,sans-serif} .item{margin:0 0 40px} .item svg{display:block}</style>
+</head><body><div id="root"></div>
+<script>
+const BLUE = "#0A06F7", INK = "#111111", CREAM = "#F7F6F2", FIELD = "#BFBBB2", GHOST = "#969289", BG = "#E7E6E1";
+const FONT = "Geist, Inter, Helvetica, Arial, sans-serif";
+const FALLBACK_MARK_D = "M5.53348 65.4042C3.36044 53.0064 2.0487 34.5662 17.9077 26.2951C22.4161 24.1148 27.2708 23.1743 31.9787 22.9553C32.478 21.9549 33.0157 20.97 33.5885 20.0035C39.938 8.88495 52.6415 -0.31285 66.7506 0.00815585C67.8966 0.0140971 69.0212 0.0695814 70.1661 0.171481C87.2427 1.895 98.2421 12.3131 106.24 25.3329C113.126 21.6464 123.373 24.0024 128.524 30.1428C128.863 30.5151 129.184 30.8894 129.506 31.2837C138.591 44.5143 133.863 58.2754 129.372 69.4754C128.914 70.4909 128.431 71.4863 127.907 72.4704C127.801 72.6664 127.665 72.8461 127.505 73C127.665 73.1539 127.801 73.3337 127.907 73.5296C128.431 74.5137 128.914 75.5091 129.372 76.5247C133.863 87.7246 138.591 101.486 129.506 114.716C129.184 115.111 128.863 115.485 128.524 115.857C123.373 121.998 113.126 124.354 106.24 120.667C98.2421 133.687 87.2427 144.105 70.1661 145.829C69.0212 145.93 67.8966 145.986 66.7506 145.992C52.6415 146.313 39.938 137.115 33.5885 125.997C33.0157 125.03 32.478 124.045 31.9787 123.045C27.2708 122.826 22.4161 121.885 17.9077 119.705C2.0487 111.434 3.36044 92.9936 5.53348 80.5958C6.01419 78.0256 6.60687 75.4889 7.28076 73C6.60687 70.5111 6.01419 67.9744 5.53348 65.4042ZM21.424 33.8537C24.958 32.2978 28.9902 31.6079 33.157 31.4999C63.149 32.6426 95.278 51.6119 120.243 70.3985H10.7695C10.6758 69.1992 10.4483 66.0246 10.3924 64.8302C9.74099 52.3663 11.555 37.8145 21.424 33.8537ZM33.157 114.5C63.4382 113.346 95.1351 94.802 120.243 75.8006H10.7695C10.605 77.5925 10.4759 79.3855 10.3924 81.1698C9.74099 93.6337 11.555 108.186 21.424 112.146C24.958 113.702 28.9902 114.392 33.157 114.5ZM66.7074 8.65958C67.6079 8.66426 68.4971 8.70401 69.4095 8.78207C95.0139 10.2437 105.805 38.7555 117.736 62.1761C95.1268 42.7573 68.9406 26.0941 37.5393 23.2374C45.306 14.4105 55.8677 8.45784 66.7074 8.65958ZM66.7074 137.34C67.6079 137.336 68.4971 137.296 69.4095 137.218C95.0139 135.756 105.805 107.245 117.736 83.8239C95.1268 103.243 68.9406 119.906 37.5393 122.763C45.306 131.59 55.8677 137.542 66.7074 137.34ZM122.863 36.7551C128.378 43.7338 127.275 56.9293 125.15 68.0943C120.263 56.833 115.602 42.0376 108.44 29.1089C114.274 29.3807 118.631 32.0535 122.159 35.9457C122.398 36.2076 122.628 36.4726 122.863 36.7551ZM122.863 109.245C128.378 102.266 127.275 89.0707 125.15 77.9057C120.263 89.167 115.602 103.962 108.44 116.891C114.274 116.619 118.631 113.946 122.159 110.054C122.398 109.792 122.628 109.527 122.863 109.245Z";
+const FALLBACK_WM = [
+  "M144.202 32.8464V32.0154L136.626 32.5045C133.081 32.7484 131.72 34.1656 131.72 36.6088C131.72 39.4918 133.566 40.8115 136.48 40.8115C140.899 40.8115 144.202 37.7817 144.202 32.8464ZM127.447 36.8046C127.447 32.5045 130.409 29.8169 136.091 29.4257L142.308 28.986C143.473 28.8881 144.056 28.3994 144.056 26.7872C144.056 23.3176 141.482 21.9983 138.325 21.9983C134.732 21.9983 132.595 23.7088 132.206 26.7872H128.127C128.855 21.2167 132.546 18.3823 138.422 18.3823C144.494 18.3823 148.33 21.4117 148.33 28.3018V39.932H150.273V43.6455H148.476C146.048 43.6455 144.639 42.1308 144.639 39.3457V39.0035C143.182 42.4241 140.074 44.3785 135.897 44.3785C130.555 44.3785 127.447 41.1537 127.447 36.8046Z",
+  "M152.174 31.3804C152.174 23.5131 156.883 18.3823 163.851 18.3823C169.762 18.3823 173.991 22.0959 174.759 28.302H170.627C170.098 24.5391 167.359 22.0958 163.803 22.0958C159.43 22.0958 156.451 25.7609 156.451 31.3804C156.451 36.9999 159.478 40.665 163.851 40.665C167.407 40.665 170.386 38.1728 170.915 34.3124H175C174.327 40.5671 169.81 44.3785 163.851 44.3785C156.883 44.3785 152.174 39.2478 152.174 31.3804Z",
+  "M65.9388 10.7728V14.8315H76.7592V43.7437H81.1146V18.9265C81.1146 17.2718 80.2948 15.73 78.9371 14.8315H81.1146H91.935V10.7728H65.9388Z",
+  "M92.52 29.2303C93.0068 24.7348 95.7325 21.9493 99.6747 21.9493C104.348 21.9493 106.781 25.2721 106.635 29.2303H92.52ZM99.8694 18.3823C92.6663 18.3823 88.1393 23.6109 88.1393 31.4296C88.1393 39.2968 92.7147 44.3785 99.9669 44.3785C105.856 44.3785 109.409 41.0069 110.529 36.7067H106.343C105.759 38.5148 103.812 40.7625 99.9669 40.7625C96.605 40.7625 94.2507 39.0922 93.1408 36.1918C92.5736 34.7109 91.5274 33.4632 90.1999 32.602H92.4225H110.821C111.843 24.0507 107.365 18.3823 99.8694 18.3823Z",
+  "M118.832 19.0155C115.851 19.0155 114.133 20.6901 114.133 23.7443V43.7437H118.478V26.8912C118.478 25.2214 117.609 23.6656 116.17 22.759H118.478H126.814V19.0155H118.832Z",
+  "M44.7073 41.5817C43.3693 43.0522 41.7179 44.062 39.5058 44.1648C42.221 39.2799 43.9883 33.6898 45.8413 29.435C46.647 33.6535 47.065 38.639 44.9743 41.2758C44.8849 41.3826 44.7979 41.4827 44.7073 41.5817ZM44.7073 13.5812C43.3693 12.1106 41.7179 11.1009 39.5058 10.9984C42.221 15.883 43.9883 21.473 45.8413 25.7282C46.647 21.5097 47.065 16.5238 44.9743 13.887C44.8849 13.7806 44.7979 13.6805 44.7073 13.5812ZM12.6232 46.3831C24.5293 45.3039 34.4577 39.0079 43.0303 31.671C38.5063 40.5198 34.415 51.2925 24.7069 51.8451C24.3612 51.8742 24.0238 51.8892 23.6824 51.8912C19.5726 51.9672 15.5683 49.7183 12.6232 46.3831ZM12.6232 8.77979C24.5293 9.85933 34.4577 16.1549 43.0303 23.4918C38.5063 14.643 34.415 3.87036 24.7069 3.31817C24.3612 3.28861 24.0238 3.27365 23.6824 3.27208C19.5726 3.19562 15.5683 5.44497 12.6232 8.77979ZM6.51316 42.3723C2.77111 40.8758 2.08326 35.3775 2.33047 30.6683C2.36211 29.9939 2.41119 29.3168 2.47328 28.6397H43.9808C34.4609 35.8189 22.4429 42.8256 10.9616 43.2615C9.38188 43.2205 7.8532 42.96 6.51316 42.3723ZM2.33047 24.4949C2.35143 24.9462 2.43808 26.1456 2.47328 26.5988H43.9808C34.5151 19.5004 22.3333 12.3333 10.9616 11.9017C9.38188 11.9423 7.8532 12.2033 6.51316 12.7909C2.77111 14.2875 2.08326 19.7857 2.33047 24.4949ZM1.15065 27.5814C0.895146 28.5218 0.670469 29.4804 0.488132 30.4515C-0.335745 35.1355 -0.83329 42.1031 5.17986 45.2278C6.88932 46.0516 8.73004 46.4071 10.515 46.4899C10.7041 46.8679 10.9082 47.2399 11.1254 47.6049C13.5329 51.806 18.3492 55.2811 23.6991 55.1598C24.1333 55.1574 24.5597 55.1365 24.994 55.0983C31.4687 54.4468 35.6391 50.5105 38.6712 45.5916C41.2825 46.9845 45.1677 46.0942 47.1204 43.7743C47.2494 43.6335 47.3708 43.4921 47.493 43.3431C50.9376 38.3442 49.1447 33.1451 47.442 28.9132C47.2684 28.5293 47.0852 28.1533 46.8867 27.7817C46.8463 27.7076 46.7949 27.6398 46.734 27.5814C46.7949 27.5235 46.8463 27.4553 46.8867 27.3816C47.0852 27.0095 47.2684 26.6335 47.442 26.25C49.1447 22.0181 50.9376 16.8187 47.493 11.8202C47.3708 11.6708 47.2494 11.5297 47.1204 11.389C45.1677 9.06908 41.2825 8.17871 38.6712 9.5716C35.6391 4.65234 31.4687 0.716076 24.994 0.0649567C24.5597 0.026329 24.1333 0.00544739 23.6991 0.00308228C18.3492 -0.117916 13.5329 3.3572 11.1254 7.55794C10.9082 7.92331 10.7041 8.29538 10.515 8.67336C8.73004 8.75613 6.88932 9.11124 5.17986 9.93499C-0.83329 13.0601 -0.335745 20.0273 0.488132 24.7117C0.670469 25.6829 0.895146 26.6414 1.15065 27.5814Z"
+];
+
+let MARK_D = FALLBACK_MARK_D, MARK, WM = FALLBACK_WM;
+const cx2d = document.createElement("canvas").getContext("2d");
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+function rng(seed) { return () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296); }
+
+// ---------- primitives ----------
+const T = (x, y, s, { size, fill = INK, weight = 600, anchor = "start", ls = 0, op = 1 }) =>
+  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${FONT}" font-weight="${weight}" font-size="${size}" letter-spacing="${ls}" fill="${fill}" opacity="${op}">${esc(s)}</text>`;
+const lockup = (x, y, h, color) => { const s = h / 56; return `<g transform="translate(${x} ${y}) scale(${s.toFixed(4)})" fill="${color}">${WM.map((d) => `<path fill-rule="evenodd" d="${d}"/>`).join("")}</g>`; };
+function inMark(x, y, cx, cy, h, pad) {
+  const s = h / 146, ox = cx - 69.5 * s, oy = cy - 73 * s;
+  for (const [dx, dy] of [[0, 0], [pad, 0], [-pad, 0], [0, pad], [0, -pad]])
+    if (cx2d.isPointInPath(MARK, (x + dx - ox) / s, (y + dy - oy) / s, "evenodd")) return true;
+  return false;
+}
+
+// Symmetric dot grid centered inside [x, x+w] x [y, y+h] so edge dots never clip.
+function field({ x, y, w, h, sp, level, seed = 3, noise = 0, sigColor = BLUE, fieldColor = FIELD }) {
+  const r = rng(seed);
+  const cols = Math.max(1, Math.floor((w - sp * 0.4) / sp));
+  const rows = Math.max(1, Math.floor((h - sp * 0.4) / sp));
+  const ox = x + (w - (cols - 1) * sp) / 2;
+  const oy = y + (h - (rows - 1) * sp) / 2;
+  let out = "";
+  for (let row = 0; row < rows; row++) {
+    const py = oy + row * sp;
+    for (let col = 0; col < cols; col++) {
+      const px = ox + col * sp;
+      let l = level(px, py, col, row, cols, rows);
+      if (noise && r() < noise * (1 - l)) l = Math.max(l, 0.62 + r() * 0.34);
+      if (l > 0.5) out += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(sp * (0.18 + 0.1 * l)).toFixed(2)}" fill="${sigColor}"/>`;
+      else out += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(sp * 0.105).toFixed(2)}" fill="${fieldColor}"/>`;
+    }
+  }
+  return out;
+}
+
+// Signal shapes (returning 0..1 level)
+const emerge = (cx, cy, mh, sp) => (px, py) => (inMark(px, py, cx, cy, mh, sp * 0.36) ? 1 : 0);
+const converge = (cx, cy, r1, r2, sp) => (px, py) => {
+  const d = Math.hypot(px - cx, py - cy);
+  if ((d > r1 && d < r2) || d < r1 * 0.24) return 1;
+  if (d > r1 * 0.52 && d < r1 * 0.52 + sp * 0.95) return 0.62;
+  return 0;
+};
+const pulse = (y0, amp, f, band) => (px, py) => {
+  const slope = amp * f * Math.cos(px * f);
+  const perp = Math.abs(py - (y0 + amp * Math.sin(px * f))) / Math.sqrt(1 + slope * slope);
+  if (perp < band * 0.65) return 1;
+  if (perp < band * 1.15) return 0.62;
+  return 0;
+};
+const svg = (w, h, body, title) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><title>${esc(title)}</title>${body}</svg>`;
+
+function graphic(kind, gx, gy, gw, gh, sp, seed, sigColor = BLUE) {
+  const cx = gx + gw / 2, cy = gy + gh / 2;
+  const level = kind === "emerge" ? emerge(cx, cy, gh * 0.72, sp)
+              : kind === "converge" ? converge(cx, cy, gh * 0.31, gh * 0.31 + sp * 2.1, sp)
+              : pulse(cy, gh * 0.18, 6.283 / (gw * 0.64), sp * 1.2);
+  return field({ x: gx, y: gy, w: gw, h: gh, sp, level, seed, noise: 0.025, sigColor });
+}
+
+// ---------- B03 blog covers ----------
+const POSTS = [
+  { cat: "RESEARCH", title: ["Why human signal still", "beats synthetic data"], kind: "emerge" },
+  { cat: "INSIDE A STUDY", title: ["From brief to", "ground truth"], kind: "converge" },
+  { cat: "PRODUCT", title: ["Recruit experts", "without leaving", "the conversation"], kind: "pulse" },
+];
+
+function emptySignalSlot(gx, gy, gw, gh, sp, pad, kind = "emerge") {
+  let b = graphic(kind, gx, gy, gw, gh, sp, 11, GHOST);
+  const m = pad;
+  b += `<rect x="${gx + m}" y="${gy + m}" width="${gw - m * 2}" height="${gh - m * 2}" rx="18" fill="none" stroke="${BLUE}" stroke-width="${Math.max(1.5, Math.round(sp / 10))}" stroke-dasharray="${Math.round(sp * 0.5)} ${Math.round(sp * 0.4)}"/>`;
+  const bw = Math.round(sp * 18.5), bh = Math.round(sp * 1.9);
+  const bx = Math.round(gx + (gw - bw) / 2), by = Math.round(gy + m + sp * 0.7);
+  b += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="${Math.round(bh / 2)}" fill="${CREAM}" stroke="${BLUE}" stroke-width="1.5"/>`;
+  b += T(bx + bw / 2, by + Math.round(bh * 0.65), "SIGNAL SLOT · EMERGE / CONVERGE / PULSE", { size: Math.round(sp * 0.58), fill: BLUE, weight: 700, anchor: "middle", ls: Math.round(sp * 0.07) });
+  return b;
+}
+
+function cover(W, H, post, empty) {
+  const k = W / 1920, M = Math.round(88 * k);
+  const sp = Math.round(24 * k), gx = Math.round(W * 0.50), gw = W - gx;
+  let b = `<rect width="${W}" height="${H}" fill="${CREAM}"/>`;
+  b += empty ? emptySignalSlot(gx, 0, gw, H, sp, Math.round(44 * k), "emerge") : graphic(post.kind, gx, 0, gw, H, sp, 11);
+  b += lockup(M, M, Math.round(44 * k), BLUE);
+  const ty = Math.round(H * 0.44);
+  if (!empty) {
+    b += T(M, ty - Math.round(118 * k), post.cat, { size: Math.round(22 * k), fill: BLUE, weight: 700, ls: Math.round(4 * k) });
+    post.title.forEach((l, i) => (b += T(M, ty + i * Math.round(96 * k), l, { size: Math.round(84 * k), weight: 600, ls: -Math.round(2.5 * k) })));
+  } else {
+    b += `<rect x="${M}" y="${ty - Math.round(140 * k)}" width="${Math.round(210 * k)}" height="${Math.round(28 * k)}" rx="6" fill="none" stroke="${BLUE}" stroke-width="${Math.max(1.5, Math.round(2 * k))}"/>`;
+    b += T(M + Math.round(14 * k), ty - Math.round(120 * k), "CATEGORY · BOLD", { size: Math.round(14 * k), fill: BLUE, weight: 700, ls: Math.round(2.5 * k) });
+    for (let i = 0; i < 3; i++) {
+      const yBar = ty - Math.round(64 * k) + i * Math.round(96 * k);
+      const wBar = Math.round((i === 2 ? 500 : 760) * k);
+      b += `<rect x="${M}" y="${yBar}" width="${wBar}" height="${Math.round(68 * k)}" rx="8" fill="${BG}" stroke="#D0CCC2" stroke-width="1"/>`;
+    }
+    b += T(M, ty + Math.round(290 * k), "Category in ALL CAPS · Geist Bold 22 px (+4 ls)", { size: Math.round(18 * k), op: 0.65, weight: 500 });
+    b += T(M, ty + Math.round(320 * k), "Title in sentence case · Geist SemiBold 84 px · max 3 lines on left half", { size: Math.round(18 * k), op: 0.65, weight: 500 });
+  }
+  b += T(M, H - M + Math.round(6 * k), empty ? "terac.com/blog · Date" : "terac.com/blog", { size: Math.round(20 * k), weight: 500, op: 0.7 });
+  return b;
+}
+
+function coverSquare(post, empty = false) {
+  const W = 1080, H = 1080, M = 80, sp = 16; // B06 rule: 16 px pitch on social
+  let b = `<rect width="${W}" height="${H}" fill="${CREAM}"/>`;
+  const fy = 556, fh = H - fy;
+  if (!empty) {
+    b += field({ x: 0, y: fy, w: W, h: fh, sp, level: pulse(828, 104, 6.283 / 680, sp * 1.2), seed: 19, noise: 0.02 });
+    b += lockup(M, M, 40, BLUE) + T(M, 206, post.cat, { size: 20, fill: BLUE, weight: 700, ls: 4 });
+    post.title.forEach((l, i) => (b += T(M, 278 + i * 74, l, { size: 64, weight: 600, ls: -2 })));
+    b += T(M, 492, "terac.com/blog", { size: 19, weight: 500, op: 0.7 });
+  } else {
+    b += emptySignalSlot(0, fy, W, fh, sp, 34, "pulse");
+    b += lockup(M, M, 40, BLUE);
+    b += `<rect x="${M}" y="184" width="190" height="26" rx="6" fill="none" stroke="${BLUE}" stroke-width="1.5"/>`;
+    b += T(M + 12, 202, "CATEGORY · BOLD", { size: 13, fill: BLUE, weight: 700, ls: 2.2 });
+    for (let i = 0; i < 3; i++) {
+      b += `<rect x="${M}" y="${234 + i * 72}" width="${i === 2 ? 540 : 880}" height="52" rx="8" fill="${BG}" stroke="#D0CCC2" stroke-width="1"/>`;
+    }
+    b += T(M, 488, "terac.com/blog · Date  ·  Geist SemiBold 64 px, max 3 lines", { size: 17, weight: 500, op: 0.65 });
+  }
+  return b;
+}
+
+// ---------- B05 deck templates ----------
+function slide1Title() {
+  const W = 1920, H = 1080, M = 88, sp = 24;
+  let b = `<rect width="${W}" height="${H}" fill="${CREAM}"/>`;
+  b += graphic("emerge", 960, 0, 960, H, sp, 21);
+  b += lockup(M, M, 44, BLUE);
+  b += T(M, 354, "TERAC RESEARCH BRIEFING · DECK 01", { size: 20, fill: BLUE, weight: 700, ls: 4 });
+  b += T(M, 456, "Human signal at", { size: 84, weight: 600, ls: -2.5 });
+  b += T(M, 552, "420K+ expert scale", { size: 84, weight: 600, ls: -2.5 });
+  b += T(M, 636, "Every dot is a vetted domain expert matched to a live study.", { size: 26, weight: 500, op: 0.75 });
+  b += T(M, H - M, "terac.com · Slide 01 · Title master", { size: 20, weight: 500, op: 0.68 });
+  return b;
+}
+
+function slide2Dense() {
+  const W = 1920, H = 1080, M = 88;
+  let b = `<rect width="${W}" height="${H}" fill="${CREAM}"/>`;
+  b += lockup(M, 68, 36, BLUE);
+  b += T(W - M, 94, "02 / DENSE INSIGHT · DEMO BENCHMARK", { size: 17, weight: 700, ls: 3.5, anchor: "end", op: 0.65 });
+  b += T(M, 196, "Expert signal closes blind spots synthetic data misses", { size: 54, weight: 600, ls: -1.6 });
+
+  // 3 KPI cards (left column)
+  const kpis = [
+    ["420K+", "Vetted experts", "Global field pool"],
+    ["94%", "First-pass fit", "Matched via screener"],
+    ["48 hr", "Brief to signal", "Median turnaround"]
+  ];
+  kpis.forEach(([num, label, sub], i) => {
+    const x = M + i * 284, y = 248, cw = 264, ch = 176;
+    b += `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="16" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.5"/>`;
+    b += T(x + 24, y + 72, num, { size: 50, fill: BLUE, weight: 600, ls: -1.5 });
+    b += T(x + 24, y + 114, label, { size: 21, weight: 600 });
+    b += T(x + 24, y + 144, sub, { size: 16, weight: 500, op: 0.65 });
+  });
+
+  // Key findings list (left bottom)
+  b += T(M, 492, "KEY FINDINGS", { size: 17, fill: BLUE, weight: 700, ls: 4 });
+  const points = [
+    ["Domain vetting before matching", "Credentials and past study quality verified prior to outreach."],
+    ["Direct follow-up removes ambiguity", "AI screener plus live interview surfaces real edge cases."],
+    ["Every response stamped with lineage", "Audit-ready provenance without exposing expert identity."]
+  ];
+  points.forEach(([head, desc], i) => {
+    const py = 544 + i * 124;
+    b += `<circle cx="${M + 8}" cy="${py - 7}" r="7" fill="${BLUE}"/>`;
+    b += T(M + 30, py, head, { size: 25, weight: 600, ls: -0.4 });
+    b += T(M + 30, py + 36, desc, { size: 20, weight: 500, op: 0.72 });
+    if (i < 2) b += `<line x1="${M}" y1="${py + 72}" x2="920" y2="${py + 72}" stroke="#DEDAD0" stroke-width="1"/>`;
+  });
+
+  // Right column: dot-matrix cohort chart (16 px pitch proof)
+  const px0 = 980, py0 = 248, pw = 852, ph = 664;
+  b += `<rect x="${px0}" y="${py0}" width="${pw}" height="${ph}" rx="18" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.5"/>`;
+  b += T(px0 + 36, py0 + 54, "SIGNAL DENSITY BY DOMAIN", { size: 17, weight: 700, ls: 4 });
+  b += T(px0 + pw - 36, py0 + 54, "16 px grid · Demo distribution", { size: 16, weight: 500, anchor: "end", op: 0.65 });
+
+  const bands = [
+    ["Clinical Trials", 0.86, "Medical writing & clinician workflows", 31],
+    ["Enterprise Legal", 0.74, "Contract review & compliance edge cases", 33],
+    ["Financial Ops", 0.91, "Audit verification & ledger reconciliation", 35]
+  ];
+  bands.forEach(([name, pct, sub, sd], i) => {
+    const by = py0 + 116 + i * 164;
+    b += T(px0 + 36, by, name, { size: 23, weight: 600 });
+    b += T(px0 + 36, by + 28, sub, { size: 16, weight: 500, op: 0.65 });
+    b += T(px0 + pw - 36, by + 16, Math.round(pct * 100) + "%", { size: 32, fill: BLUE, weight: 600, anchor: "end", ls: -1 });
+    b += field({
+      x: px0 + 36, y: by + 44, w: pw - 72, h: 78, sp: 16, seed: sd, noise: 0,
+      level: (_x, _y, col, _row, cols) => {
+        const cutoff = cols * pct;
+        if (col < cutoff - 2) return 1;
+        if (col < cutoff) return 0.65;
+        return 0;
+      }
+    });
+  });
+  b += T(px0 + 36, py0 + ph - 30, "Grey dots = neutral field pool · Blue dots = active matched cohort for study", { size: 16, weight: 500, op: 0.65 });
+
+  b += T(M, H - 56, "terac.com · Slide 02 · Demo benchmark data only", { size: 18, weight: 500, op: 0.65 });
+  b += T(W - M, H - 56, "16 px & 24 px dot rules · Geist only", { size: 18, weight: 500, anchor: "end", op: 0.65 });
+  return b;
+}
+
+function slide3Story() {
+  const W = 1920, H = 1080, M = 88, sp = 24;
+  let b = `<rect width="${W}" height="${H}" fill="${CREAM}"/>`;
+  b += graphic("converge", 960, 0, 960, H, sp, 41);
+  b += lockup(M, 68, 36, BLUE);
+  b += T(M, 240, "03 / STUDY CASE · CONVERGE", { size: 18, fill: BLUE, weight: 700, ls: 4 });
+  b += `<rect x="${M}" y="276" width="56" height="5" rx="2.5" fill="${BLUE}"/>`;
+  const quote = [
+    "“Two days of clinician",
+    "interviews caught three",
+    "failures that six weeks of",
+    "synthetic tests missed.”"
+  ];
+  quote.forEach((l, i) => (b += T(M, 356 + i * 68, l, { size: 54, weight: 600, ls: -1.6 })));
+  b += T(M, 668, "Principal Researcher · Clinical AI Lab", { size: 24, weight: 600 });
+  b += T(M, 702, "Anonymized demo case summary", { size: 18, weight: 500, op: 0.65 });
+
+  const meta = [["DOMAIN", "Clinical trials"], ["COHORT", "18 vetted experts"], ["OUTCOME", "3 workflow fixes"]];
+  meta.forEach(([k, v], i) => {
+    const mx = M + i * 265, my = 768;
+    b += `<rect x="${mx}" y="${my}" width="245" height="96" rx="14" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.5"/>`;
+    b += T(mx + 20, my + 36, k, { size: 14, fill: BLUE, weight: 700, ls: 3.5 });
+    b += T(mx + 20, my + 70, v, { size: 22, weight: 600 });
+  });
+  b += T(M, H - 56, "terac.com · Slide 03 · Expert quote layout", { size: 18, weight: 500, op: 0.65 });
+  return b;
+}
+
+function slide4Dark() {
+  const W = 1920, H = 1080, M = 88, sp = 24;
+  let b = `<rect width="${W}" height="${H}" fill="${INK}"/>`;
+  b += lockup(M, M, 44, CREAM);
+  b += T(M, 344, "04 / DARK SURFACE · CLOSING", { size: 18, fill: CREAM, weight: 700, ls: 4, op: 0.7 });
+  b += T(M, 444, "Ready for real", { size: 84, fill: CREAM, weight: 600, ls: -2.5 });
+  b += T(M, 540, "human signal?", { size: 84, fill: CREAM, weight: 600, ls: -2.5 });
+  b += T(M, 620, "Cream lockups and cards isolate Blue signal dots from Ink.", { size: 24, fill: CREAM, weight: 500, op: 0.78 });
+  b += `<rect x="${M}" y="692" width="356" height="68" rx="34" fill="${CREAM}"/>`;
+  b += T(M + 178, 735, "Start a study on terac.com →", { size: 21, fill: BLUE, weight: 600, anchor: "middle" });
+  b += T(M, H - M, "terac.com · Slide 04 · B06 dark-surface compliance", { size: 19, fill: CREAM, weight: 500, op: 0.6 });
+
+  // Cream inset panel keeps Terac Blue signal strictly off Ink
+  const cx = 960, cy = 72, cw = 872, ch = 936;
+  b += `<clipPath id="s4clip"><rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="24"/></clipPath>`;
+  b += `<rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="24" fill="${CREAM}"/>`;
+  b += `<g clip-path="url(#s4clip)">${graphic("emerge", cx, cy, cw, ch, sp, 53)}</g>`;
+  return b;
+}
+
+function deckBoard(slides) {
+  const W = 2400, H = 1850;
+  let b = `<rect width="${W}" height="${H}" fill="${BG}"/>`;
+  b += lockup(100, 70, 44, BLUE) + T(W - 100, 104, "B05 · Deck templates — Human Signal", { size: 24, weight: 500, anchor: "end" });
+  b += T(100, 210, "One system from title slide to dense data.", { size: 56, weight: 600, ls: -1.5 });
+  b += T(100, 262, "Four 1920 × 1080 masters testing B06 rules under editorial, quantitative, quote, and dark-surface layouts.", { size: 24, weight: 500, op: 0.8 });
+  const put = (inner, x, y, cap) =>
+    `<g transform="translate(${x} ${y}) scale(0.56)"><rect width="1920" height="1080" fill="${CREAM}"/>${inner}</g>` +
+    T(x, y + 605 + 34, cap, { size: 18, weight: 600 });
+  b += put(slides[0], 100, 320, "Slide 01 · Title master (Cream + Emerge)");
+  b += put(slides[1], 1225, 320, "Slide 02 · Dense insight + 16 px dot-matrix cohort chart");
+  b += put(slides[2], 100, 1015, "Slide 03 · Study case quote + metadata (Converge)");
+  b += put(slides[3], 1225, 1015, "Slide 04 · Dark Ink closing (Cream lockup + isolated Cream signal panel)");
+
+  b += `<rect x="100" y="1700" width="2200" height="90" rx="16" fill="${CREAM}"/>`;
+  b += T(136, 1752, "STRESS-TEST PROOF: Dense tables/charts lock to the 16 px dot grid; dark Ink slides swap lockup/type to Cream and isolate Blue dots inside a Cream panel.", { size: 20, weight: 500 });
+  return svg(W, H, b, "B05 Deck templates — Human Signal");
+}
+
+// ---------- B06 style kit ----------
+function tile(x, y, s, kind, label, sub, sd) {
+  const sp = 16; let lv;
+  if (kind === "field") lv = () => 0;
+  if (kind === "emerge") lv = emerge(x + s / 2, y + s / 2, s * 0.78, sp);
+  if (kind === "converge") lv = converge(x + s / 2, y + s / 2, s * 0.3, s * 0.3 + sp * 2.1, sp);
+  if (kind === "pulse") lv = pulse(y + s / 2, s * 0.16, 6.283 / (s * 0.7), sp * 1.15);
+  return `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="18" fill="${CREAM}"/>` +
+    `<g>${field({ x: x + 12, y: y + 12, w: s - 24, h: s - 24, sp, level: lv, seed: sd, noise: kind === "field" ? 0 : 0.015 })}</g>` +
+    T(x, y + s + 40, label, { size: 26, weight: 700 }) + T(x, y + s + 70, sub, { size: 17, weight: 500, op: 0.75 });
+}
+
+function styleKit(denseSlideInner) {
+  const W = 2400, H = 1900; let b = `<rect width="${W}" height="${H}" fill="${BG}"/>`;
+  b += lockup(100, 70, 44, BLUE) + T(W - 100, 104, "B06 · Graphic style kit — Human Signal", { size: 24, weight: 500, anchor: "end" });
+  b += T(100, 220, "Every dot is an expert.", { size: 72, weight: 600, ls: -2 });
+  b += T(100, 300, "Grey dots are the field. Terac Blue dots are the signal: the experts that matter for this answer.", { size: 28, weight: 500, op: 0.8 });
+
+  const kinds = [
+    ["field", "Field", "Base layer, 420K+ experts, neutral #BFBBB2", 11],
+    ["emerge", "Emerge", "Signal takes the shape of the mark", 23],
+    ["converge", "Converge", "Experts matched into one study core", 37],
+    ["pulse", "Pulse", "Live velocity: product, launches, data", 51]
+  ];
+  kinds.forEach(([k, l, s, sd], i) => (b += tile(100 + i * 560, 376, 520, k, l, s, sd)));
+
+  const py = 1040;
+  b += `<rect x="100" y="${py}" width="2200" height="760" rx="18" fill="${CREAM}"/>`;
+
+  // Column 1: GRID + COLOUR
+  b += T(140, py + 60, "GRID & DOT SCALE", { size: 18, weight: 700, ls: 4 });
+  b += T(140, py + 104, "24 px pitch at 1920 wide (covers & slides)", { size: 21, weight: 500 });
+  b += T(140, py + 138, "16 px pitch on social squares, tiles & charts", { size: 21, weight: 500 });
+  // Mini grid specimen
+  b += `<rect x="140" y="${py + 168}" width="620" height="96" rx="12" fill="${BG}"/>`;
+  b += field({ x: 156, y: py + 178, w: 180, h: 76, sp: 16, seed: 7, level: (_x, _y, col) => (col >= 4 && col <= 6 ? 1 : 0) });
+  b += T(360, py + 208, "Field dot: 0.105 × pitch (#BFBBB2)", { size: 18, weight: 600 });
+  b += T(360, py + 238, "Signal dot: 0.18–0.28 × pitch (#0A06F7)", { size: 18, weight: 600, fill: BLUE });
+
+  b += T(140, py + 336, "COLOUR PALETTE", { size: 18, weight: 700, ls: 4 });
+  [
+    [BLUE, "Terac Blue #0A06F7", "signal + lockup, locked", "none"],
+    [FIELD, "Field #BFBBB2", "neutral field dots", "#A6A299"],
+    [CREAM, "Cream #F7F6F2", "primary ground", "#CFCBC2"],
+    [INK, "Ink #111111", "primary type & dark", "none"]
+  ].forEach(([c, n, s, st], i) => {
+    const sx = 140 + i * 160;
+    b += `<rect x="${sx}" y="${py + 366}" width="144" height="84" rx="10" fill="${c}" stroke="${st}" stroke-width="1.5"/>`;
+    b += T(sx, py + 478, n, { size: 15, weight: 700 }) + T(sx, py + 500, s, { size: 14, weight: 500, op: 0.7 });
+  });
+  b += T(140, py + 566, "CONTRAST RULE", { size: 16, weight: 700, ls: 3.5 });
+  b += T(140, py + 598, "Blue signal dots sit on Cream only. Dark Ink surfaces use Cream", { size: 18, weight: 500 });
+  b += T(140, py + 626, "type/lockups and isolate Blue signals inside a Cream container.", { size: 18, weight: 500 });
+
+  // Column 2: TYPE + LOCKUP
+  b += T(840, py + 60, "TYPE SCALE (GEIST ONLY)", { size: 18, weight: 700, ls: 4 });
+  b += T(840, py + 132, "Geist SemiBold — titles", { size: 48, weight: 600, ls: -1.5 });
+  b += T(840, py + 172, "Display 84 px (-2.5 ls) · Square 64 px (-2 ls) · Slide 54 px (-1.6 ls)", { size: 17, weight: 500, op: 0.72 });
+  b += T(840, py + 224, "Geist Medium — body & UI", { size: 24, weight: 500 });
+  b += T(840, py + 254, "Body 20–28 px · Captions 16–18 px · Sentence case", { size: 17, weight: 500, op: 0.72 });
+  b += T(840, py + 300, "LABELS · GEIST BOLD · +4 LS", { size: 18, weight: 700, ls: 4, fill: BLUE });
+  b += T(840, py + 332, "No Geist Mono, in any form.", { size: 18, weight: 600 });
+
+  b += T(840, py + 412, "LOCKUP & SURFACES", { size: 18, weight: 700, ls: 4 });
+  b += `<rect x="840" y="${py + 436}" width="204" height="72" rx="10" fill="${CREAM}" stroke="#CFCBC2" stroke-width="1.5"/>` + lockup(868, py + 452, 38, BLUE);
+  b += `<rect x="1062" y="${py + 436}" width="204" height="72" rx="10" fill="${BLUE}"/>` + lockup(1090, py + 452, 38, CREAM);
+  b += `<rect x="1284" y="${py + 436}" width="204" height="72" rx="10" fill="${INK}"/>` + lockup(1312, py + 452, 38, CREAM);
+  b += T(840, py + 536, "Cream ground · Blue surface · Dark Ink surface (Cream mark)", { size: 17, weight: 500, op: 0.72 });
+  b += T(840, py + 576, "Edge margin 72–96 px · clearspace ≥ 1× mark height", { size: 18, weight: 500 });
+  b += T(840, py + 606, "Merch floor: ≥ 30 mm mark · ≥ 50 mm lockup · max 3 spot inks", { size: 18, weight: 500 });
+
+  // Column 3: NEVER + APPLIED PROOF
+  b += T(1580, py + 60, "NEVER", { size: 18, weight: 700, ls: 4 });
+  [
+    "Signal dots in any colour other than #0A06F7",
+    "Blue signal or Blue lockup on Dark Ink #111111",
+    "Washed-out opacity scrims over Terac Blue dots",
+    "Gradients, glows, drop shadows or stretched marks",
+    "More than one signal shape per layout"
+  ].forEach((t, i) => (b += T(1580, py + 104 + i * 38, "×  " + t, { size: 18, weight: 500 })));
+
+  b += T(1580, py + 336, "APPLIED PROOF · DENSE SLIDE (B05)", { size: 18, weight: 700, ls: 4 });
+  b += `<rect x="1580" y="${py + 362}" width="660" height="372" rx="12" fill="#FFFFFF" stroke="#CFCBC2" stroke-width="1.5"/>`;
+  b += `<g transform="translate(1586 ${py + 368}) scale(0.3375)">${denseSlideInner}</g>`;
+  return svg(W, H, b, "B06 Graphic style kit — Human Signal");
+}
+
+// ---------- B03 board ----------
+function coverBoard(covers) {
+  const W = 2400, H = 2080; let b = `<rect width="${W}" height="${H}" fill="${BG}"/>`;
+  b += lockup(100, 70, 44, BLUE) + T(W - 100, 104, "B03 · Blog cover system — Human Signal", { size: 24, weight: 500, anchor: "end" });
+  b += T(100, 210, "One field, three signals, one title slot.", { size: 56, weight: 600, ls: -1.5 });
+  b += T(100, 262, "Pick one signal shape per category: Emerge for research, Converge for studies, Pulse for product. Title stays on the left.", { size: 24, weight: 500, op: 0.8 });
+
+  const put = (inner, w, h, x, y, s, cap) =>
+    `<g transform="translate(${x} ${y}) scale(${s})"><rect width="${w}" height="${h}" fill="${CREAM}"/>${inner}</g>` +
+    T(x, y + h * s + 32, cap, { size: 18, weight: 600 });
+
+  b += put(covers[0], 1920, 1080, 100, 320, 0.56, "Blog cover · 1920 × 1080 · Research / Emerge");
+  b += put(covers[1], 1920, 1080, 1225, 320, 0.56, "Blog cover · 1920 × 1080 · Inside a study / Converge");
+  b += put(covers[2], 1920, 1080, 100, 1000, 0.56, "Blog cover · 1920 × 1080 · Product / Pulse");
+  b += put(covers[3], 1920, 1080, 1225, 1000, 0.56, "Empty template · 1920 × 1080");
+
+  // Uniform 252 px height row at y = 1700
+  b += put(covers[4], 1200, 630, 100, 1700, 0.4, "Open Graph · 1200 × 630");
+  b += put(covers[5], 1200, 630, 610, 1700, 0.4, "Open Graph empty · 1200 × 630");
+  b += put(covers[6], 1080, 1080, 1120, 1700, 0.2333, "Social square · 1080 × 1080");
+  b += put(covers[7], 1080, 1080, 1402, 1700, 0.2333, "Social empty · 1080 × 1080");
+
+  b += `<rect x="1700" y="1700" width="600" height="252" rx="14" fill="${CREAM}"/>`;
+  b += T(1728, 1740, "SYSTEM RULES", { size: 16, fill: BLUE, weight: 700, ls: 3.5 });
+  [
+    "Lockup 88 px from edge (72–96 px rule)",
+    "Title always on left/top in Geist SemiBold",
+    "16 px pitch on social · 24 px on 1920 wide",
+    "Terac Blue #0A06F7 locked to signal & lockup",
+    "Empty template ships for every format"
+  ].forEach((t, i) => (b += T(1728, 1778 + i * 35, t, { size: 19, weight: 500 })));
+  b += T(1700, 1984, "Every format matches B06 grid & colour tokens", { size: 18, weight: 600 });
+
+  return svg(W, H, b, "B03 Blog cover system — Human Signal");
+}
+
+(async () => {
+  try {
+    const logo = await (await fetch("/motion/logo.svg")).text();
+    const m = logo.match(/ d="([^"]+)"/); if (m) MARK_D = m[1];
+  } catch {}
+  try {
+    const wm = await (await fetch("/motion/wordmark-light.svg")).text();
+    const w = [...wm.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]); if (w.length) WM = w;
+  } catch {}
+  MARK = new Path2D(MARK_D);
+  await document.fonts.load("600 40px Geist"); await document.fonts.ready;
+
+  const files = {};
+  const b03Inner = [];
+  POSTS.forEach((p, i) => {
+    const b = cover(1920, 1080, p, false);
+    b03Inner.push(b);
+    files[`B03_cover_${i + 1}_${p.kind}_1920x1080.svg`] = svg(1920, 1080, b, `B03 cover — ${p.title.join(" ")}`);
+  });
+  const ce = cover(1920, 1080, null, true); b03Inner.push(ce);
+  files["B03_cover_empty_1920x1080.svg"] = svg(1920, 1080, ce, "B03 cover — empty template");
+
+  const og = cover(1200, 630, POSTS[0], false), oge = cover(1200, 630, null, true);
+  const sq = coverSquare(POSTS[2], false), sqe = coverSquare(null, true);
+  b03Inner.push(og, oge, sq, sqe);
+
+  files["B03_og_1_emerge_1200x630.svg"] = svg(1200, 630, og, "B03 Open Graph");
+  files["B03_og_empty_1200x630.svg"] = svg(1200, 630, oge, "B03 Open Graph — empty");
+  files["B03_social_square_1080x1080.svg"] = svg(1080, 1080, sq, "B03 social square");
+  files["B03_social_square_empty_1080x1080.svg"] = svg(1080, 1080, sqe, "B03 social square — empty");
+  files["B03_board_blog-cover-system.svg"] = coverBoard(b03Inner);
+
+  const s1 = slide1Title(), s2 = slide2Dense(), s3 = slide3Story(), s4 = slide4Dark();
+  files["B05_slide_1_title_1920x1080.svg"] = svg(1920, 1080, s1, "B05 slide 1 — Title master");
+  files["B05_slide_2_dense_1920x1080.svg"] = svg(1920, 1080, s2, "B05 slide 2 — Dense insight");
+  files["B05_slide_3_story_1920x1080.svg"] = svg(1920, 1080, s3, "B05 slide 3 — Study quote");
+  files["B05_slide_4_dark_1920x1080.svg"] = svg(1920, 1080, s4, "B05 slide 4 — Dark closing");
+  files["B05_board_deck-templates.svg"] = deckBoard([s1, s2, s3, s4]);
+
+  files["B06_board_graphic-style-kit.svg"] = styleKit(s2);
+
+  const root = document.getElementById("root");
+  for (const [name, s] of Object.entries(files)) {
+    const d = document.createElement("div"); d.className = "item"; d.id = name.replace(/\W/g, "_"); d.innerHTML = s; root.appendChild(d);
+  }
+  if (location.search.includes("dump")) {
+    const pre = document.createElement("script");
+    pre.id = "bundle"; pre.type = "application/json";
+    pre.textContent = JSON.stringify(files);
+    document.body.appendChild(pre);
+  }
+  if (location.search.includes("save")) for (const [name, s] of Object.entries(files)) await fetch("/save?name=" + name, { method: "POST", body: s });
+  window.FILES = Object.keys(files); document.title = "ready";
+})();
+</script></body></html>

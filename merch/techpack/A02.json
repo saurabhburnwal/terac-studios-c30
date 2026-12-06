@@ -1,0 +1,95 @@
+{
+  "code": "SAURABH_C30_A02",
+  "item": "Hoodie — CLAIMED",
+  "drop": "Terac Drop 01 — CLAIMED",
+  "owner": "Terac Studios 01 · SAURABH · C30",
+  "version": "v1 for quote",
+  "date": "06 Dec 2026",
+  "logo": "../brand/logo.svg",
+  "concept": "The certificate you wear: the CLAIMED stamp on the chest, the CLAIMED seal on the back, your serial down the sleeve. Same stamp language as the cap, tote and sticker pack.",
+  "garment": {
+    "Style": "Pullover hoodie, lined hood with flat drawcords, kangaroo pocket, rib cuffs and hem",
+    "Fabric": "400 gsm brushed-back fleece, cotton-rich (supplier to confirm composition)",
+    "Colour": "Ecru (natural, undyed look)",
+    "Colour ref": "#ECE5D3",
+    "Fit": "Boxy, dropped shoulder",
+    "Sizes": "XS, S, M, L, XL, XXL",
+    "Pre-treatment": "Pre-shrunk / garment washed before decoration"
+  },
+  "colours": [
+    { "name": "Terac Blue", "pantone": "Blue 072 C", "hex": "#0A06F7", "type": "Spot ink + thread", "use": "Back seal, CLAIMED, sleeve serial, chest embroidery" },
+    { "name": "Ink", "pantone": "Black 6 C", "hex": "#111111", "type": "Spot ink", "use": "Back print small type" },
+    { "name": "Ecru", "pantone": "Garment colour", "hex": "#ECE5D3", "type": "No ink", "use": "Knock-outs inside the seal show the garment" }
+  ],
+  "inkCount": 3,
+  "inkNote": "This item uses 2 inks + 1 thread colour. Terac Blue must match Pantone Blue 072 C exactly; never substitute a nearby blue.",
+  "views": [
+    { "label": "Design board: flats, placements, on a person", "img": "../out/A02_board_preview.png" },
+    { "label": "On-person mockup", "img": "../out/A02_mockup_on-person.png" },
+    { "label": "3D front", "img": "../out/A02_3d_hoodie_front.png" },
+    { "label": "3D back", "img": "../out/A02_3d_hoodie_back.png" }
+  ],
+  "placements": [
+    {
+      "name": "Front · left chest",
+      "art": "../out/A02_hoodie_chest_embroidery.svg",
+      "method": "Flat embroidery (satin frame + fill), cut-away backing",
+      "size": "80 × 28 mm (lockup ≥ 50 mm brand rule)",
+      "position": "Wearer's left chest; centre 180 mm below high point of shoulder, 130 mm from centre front",
+      "colours": ["Terac Blue thread, matched to Pantone Blue 072 C (supplier to submit thread card)"],
+      "notes": [
+        "Use the official Terac mark only; scale uniformly, never stretch or redraw.",
+        "Frame line 1.6 mm satin. If any line of the mark falls under 0.8 mm at this size, flag it before sew-out; fallback is the same lockup at 90 mm.",
+        "Sew-out on ecru fleece required for approval; check pucker on the brushed back."
+      ]
+    },
+    {
+      "name": "Back · CLAIMED seal",
+      "art": "../out/A02_hoodie_back_print.svg",
+      "method": "Screen print, 2 spot colours",
+      "size": "280 × 360 mm print area (size M); see grading",
+      "position": "Centred on back; top edge 260 mm below the back neck seam, so it clears the hood",
+      "colours": ["Terac Blue (Pantone Blue 072 C)", "Ink (Black 6 C) for the small type", "Ecru knock-outs = no ink"],
+      "notes": [
+        "Seal interior and mark are knock-outs: garment shows through. No white underbase on ecru.",
+        "Water-based or low-cure plastisol matched to 072 C; supplier to confirm hand-feel and wash test on this fleece.",
+        "Arc text 'VERIFIED EXPERT · TR-0001 · CLAIMED' must stay crisp: 156 mesh or finer for the blue screen."
+      ],
+      "extra": { "Screens": "2 (Blue, Ink)", "Registration": "Butt registration, no trap needed (colours don't touch)" }
+    },
+    {
+      "name": "Sleeve · serial",
+      "art": "../out/A02_hoodie_sleeve_print.svg",
+      "method": "Screen print, 1 spot colour (sleeve platen)",
+      "size": "320 × 30 mm",
+      "position": "Wearer's left sleeve, outer centre line; starts 80 mm below the shoulder seam; reads shoulder → cuff",
+      "colours": ["Terac Blue (Pantone Blue 072 C)"],
+      "notes": [
+        "Serial TR-0001 is the drop's sample number. For a numbered run, each piece gets its own TR- serial (digital transfer or numbered screens: quote both).",
+        "Keep 25 mm clear of the cuff rib on XS."
+      ]
+    }
+  ],
+  "sizeRun": [
+    { "size": "XS", "Chest ½ (mm)": 540, "Back print (mm)": "250 × 320", "Sleeve print (mm)": "280 × 26" },
+    { "size": "S",  "Chest ½ (mm)": 565, "Back print (mm)": "260 × 335", "Sleeve print (mm)": "300 × 28" },
+    { "size": "M",  "Chest ½ (mm)": 585, "Back print (mm)": "280 × 360", "Sleeve print (mm)": "320 × 30" },
+    { "size": "L",  "Chest ½ (mm)": 600, "Back print (mm)": "280 × 360", "Sleeve print (mm)": "320 × 30" },
+    { "size": "XL", "Chest ½ (mm)": 625, "Back print (mm)": "300 × 385", "Sleeve print (mm)": "340 × 32" },
+    { "size": "XXL","Chest ½ (mm)": 650, "Back print (mm)": "300 × 385", "Sleeve print (mm)": "340 × 32" }
+  ],
+  "packaging": [
+    "Inside neck: printed tagless label, 1 ink Ink: size + care; neck tape printed 'Everyone is an expert in something.'",
+    "Folded with tissue, in a recycled kraft mailer stamped UNCLAIMED in Terac Blue (the drop's unboxing moment)",
+    "Swing tag: TR- serial card, 85 × 55 mm, Terac Blue on cream board",
+    "No other companies' logos on any label or trim"
+  ],
+  "qc": [
+    "Blue matches Pantone Blue 072 C on print and thread (D65 light booth)",
+    "Placement within ±5 mm of spec; back print square to centre back",
+    "Logo mark proportions unchanged (no stretch), no halo, shadow or outline added",
+    "Wash test: 5 × 30 °C, no cracking, fading or pucker",
+    "Embroidery: no loose threads, backing trimmed, no show-through on the inside"
+  ],
+  "quantities": "Quote at 100 / 250 / 500 units, size ratio 1 : 2 : 3 : 3 : 2 : 1 (XS–XXL)."
+}
