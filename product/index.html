@@ -317,48 +317,50 @@
   .desk .pp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .desk #s-passport .pp-next { max-width: 720px; } .desk .pp-top { max-width: 720px; margin-left: 0; }
   .desk .sts { max-width: 560px; } .desk .pubpass { max-width: 420px; } .desk #s-profile .btn, .desk #s-profile .ghost { max-width: 420px; }
   .desk .fi { max-width: 440px; }
-  /* ---------- landing (public entry screen; the claim flow follows it) ---------- */
+  /* ---------- landing v2 (public entry screen; the claim flow follows it) ---------- */
   #s-landing { overflow-x: clip; }
   .landing .top, .landing nav { display: none; } .landing .scroll { padding: 12px 16px 96px; }
   .desk .device.landing { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
-  .desk .landing .scroll { grid-column: 1; grid-row: 1; padding: 28px 56px 110px; }
-  .desk .landing .screen { max-width: 1272px; }
-  .lp-nav { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 8px 0 18px; background: #ffffffdb; border: 1px solid #1111111c; border-radius: 999px; }
+  .desk .landing .scroll { grid-column: 1; grid-row: 1; padding: 26px 56px 110px; }
+  .desk .landing .screen { max-width: 1296px; }
+  .lp-nav { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 8px 0 18px; background: #ffffffdb; border: 1px solid #1111111c; border-radius: 999px; position: relative; z-index: 2; }
   .lp-nav img { height: 22px; display: block; } .lp-links { display: flex; align-items: center; gap: 2px; }
   .lp-links button { height: 40px; padding: 0 14px; border: 0; background: none; font-size: 14px; font-weight: 600; border-radius: 999px; transition: background var(--t); } .lp-links button:hover { background: var(--sand); }
-  .lp-hero { display: grid; gap: 30px; margin-top: 30px; }
-  .lp-eyebrow { display: inline-flex; align-items: center; gap: 8px; height: 31px; padding: 0 12px 0 11px; border-radius: 6px; background: #0A06F713; color: var(--blue); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; }
-  .lp-eyebrow i { width: 6px; height: 6px; border-radius: 3px; background: var(--blue); }
-  h1.lp-h { margin: 14px 0 0; font-family: "Sofia Sans Extra Condensed", "Arial Narrow", Geist, sans-serif; font-size: 64px; line-height: .9; letter-spacing: -.015em; font-weight: 500; }
-  .lp-h b { display: block; font-weight: 800; } .lp-h span { display: block; }
-  .lp-lede { margin: 18px 0 0; font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 470px; }
-  .lp-cta { margin-top: 24px; height: 56px; font-size: 16px; padding: 0 22px; width: auto; }
-  .lp-study { margin-top: 28px; display: flex; align-items: stretch; background: var(--card); border: 1px solid #1111111f; border-radius: 14px; max-width: 543px; }
-  .lp-study .l { flex: 1; padding: 16px 18px 16px 20px; min-width: 0; } .lp-study .r { padding: 16px 20px; border-left: 1px solid #1111111f; text-align: right; display: flex; flex-direction: column; justify-content: center; }
-  .lp-lab { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: var(--ink-3); } .lp-study b.t { display: block; font-size: 17px; letter-spacing: -.3px; margin: 8px 0 10px; line-height: 1.25; }
-  .lp-tags { display: flex; gap: 8px; flex-wrap: wrap; } .lp-tags span { background: #E7E6E1; border-radius: 5px; padding: 4px 9px; font-size: 12px; font-weight: 600; }
-  .lp-study .r b { font-size: 28px; letter-spacing: -1px; font-weight: 700; } .lp-study .r b small { font-size: 14px; letter-spacing: 0; font-weight: 500; color: var(--ink-2); } .lp-study .r span { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
-  .lp-passwrap { position: relative; padding: 30px 8px 6px; }
-  .lp-passwrap::before { content: ""; position: absolute; inset: 0 -6% 0 -2%; background-image: var(--dots); background-size: 15px 15px; -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 72%); mask-image: radial-gradient(ellipse at center, #000 30%, transparent 72%); pointer-events: none; }
-  .lp-sheet { position: absolute; left: 4%; right: 2%; top: 38px; bottom: 26px; background: var(--bg); border: 1px solid #11111129; border-radius: 22px; transform: rotate(4deg); }
-  .lp-pass { position: relative; background: #fff; border: 1px solid #11111121; border-radius: 22px; overflow: hidden; transform: rotate(-4deg); box-shadow: 0 21px 40px #1111111f, 0 3px 4px #1111111a; }
-  .lpb { display: flex; justify-content: space-between; background: var(--blue); color: #fff; padding: 12px 20px; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; }
-  .lpbody { position: relative; padding: 20px 20px 22px; } .lpbody small { font-size: 14px; font-weight: 500; color: var(--ink-2); display: block; }
-  .lp-name { display: block; font-family: "Sofia Sans Extra Condensed", "Arial Narrow", Geist, sans-serif; font-size: 66px; line-height: .95; font-weight: 800; margin-top: 8px; letter-spacing: -.01em; }
-  .lp-role { display: block; font-size: 17px; font-weight: 500; margin: 4px 0 20px; }
-  .lp-stamp { position: absolute; right: 16px; top: 40px; transform: rotate(-8deg); border: 2.5px solid var(--blue); color: var(--blue); border-radius: 7px; padding: 5px 12px; font-size: 15px; font-weight: 800; letter-spacing: 3.2px; background: #fff; animation: slam 420ms var(--ease) 500ms both; }
-  .lp-bar { height: 6px; border-radius: 3px; background: #E7E6E1; overflow: hidden; } .lp-bar i { display: block; height: 100%; width: 25%; background: var(--blue); border-radius: 3px; }
-  .lp-prow { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 14px; } .lp-prow b { font-weight: 650; } .lp-prow span { color: var(--blue); font-weight: 600; text-align: right; }
-  .lp-cap { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 28px; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: var(--ink-2); position: relative; } .lp-cap i { width: 32px; height: 1px; background: #11111140; }
-  .lp-steps { margin-top: 40px; padding-top: 24px; border-top: 1px solid #11111130; display: grid; gap: 16px; } .lp-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: s; }
-  .lp-steps li { font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 12px; counter-increment: s; } .lp-steps li::before { content: counter(s, decimal-leading-zero); color: var(--blue); font-size: 13px; font-weight: 700; width: 24px; }
-  .desk .lp-nav { height: 64px; padding: 0 12px 0 24px; } .desk .lp-nav img { height: 26px; }
-  .desk .lp-hero { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 32px; }
-  .desk h1.lp-h { font-size: 112px; margin-top: 26px; } .desk .lp-lede { font-size: 20px; margin-top: 26px; } .desk .lp-cta { margin-top: 32px; height: 58px; padding: 0 26px; }
-  .desk .lp-study { margin-top: 36px; } .desk .lp-name { font-size: 84px; } .desk .lpbody { padding: 24px 28px 26px; } .desk .lpb { padding: 14px 28px; } .desk .lp-stamp { right: 30px; top: 74px; border-width: 3px; padding: 8px 18px; font-size: 19px; }
-  .desk .lp-steps { grid-template-columns: 210px minmax(0, 1fr); align-items: center; margin-top: 40px; }
-  .desk .lp-steps ol { grid-auto-flow: column; grid-auto-columns: max-content; gap: 0; } .desk .lp-steps li + li::after { content: none; }
-  .desk .lp-steps li { padding-right: 18px; } .desk .lp-steps li:not(:last-child)::after { content: "→"; color: var(--blue); margin-left: 6px; margin-right: 12px; font-weight: 600; }
+  .lp-links .mid { display: none; } .lp-links .quiet { border: 1px solid #1111111c; color: var(--blue); display: inline-flex; align-items: center; gap: 8px; }
+  .lp-hero { text-align: center; display: flex; flex-direction: column; align-items: center; margin-top: -4px; }
+  .lp-lanyard { position: relative; width: min(100%, 410px); margin-top: 0; padding-top: 44px; }
+  .lp-lanyard::before { content: ""; position: absolute; left: -22%; right: -22%; top: 14px; bottom: -30px; background-image: var(--dots); background-size: 15px 15px; -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 70%); mask-image: radial-gradient(ellipse at center, #000 25%, transparent 70%); pointer-events: none; }
+  .lp-straps { position: absolute; left: 50%; top: 0; width: 120px; height: 56px; transform: translateX(-50%); }
+  .lp-pass { position: relative; background: #fff; border: 1px solid #11111121; border-radius: 18px; overflow: hidden; transform: rotate(-4deg); box-shadow: 0 21px 40px #1111111f, 0 3px 4px #1111111a; text-align: left; }
+  .lpb { display: flex; justify-content: space-between; background: var(--blue); color: #fff; padding: 11px 18px; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; }
+  .lpbody { position: relative; padding: 16px 18px 16px; } .lp-id { display: flex; align-items: center; gap: 12px; }
+  .lp-av { width: 46px; height: 46px; border-radius: 23px; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 700; flex: none; }
+  .lp-name { display: block; font-size: 28px; line-height: 1; font-weight: 700; letter-spacing: -.8px; } .lp-role { display: block; font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
+  .lp-stamp { position: absolute; right: 18px; top: 12px; transform: rotate(-8deg); border: 2.5px solid var(--blue); color: var(--blue); border-radius: 6px; padding: 4px 12px; font-size: 14px; font-weight: 800; letter-spacing: 2.4px; background: #fff; animation: slam 420ms var(--ease) 500ms both; }
+  .lp-bar { height: 5px; border-radius: 3px; background: #E7E6E1; overflow: hidden; margin-top: 16px; } .lp-bar i { display: block; height: 100%; width: 25%; background: var(--blue); border-radius: 3px; }
+  .lp-prow { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 12px; } .lp-prow b { font-weight: 650; } .lp-prow span { color: var(--blue); font-weight: 600; text-align: right; }
+  h1.lp-h { margin: 22px 0 0; font-family: "Sofia Sans Extra Condensed", "Arial Narrow", Geist, sans-serif; font-size: 58px; line-height: .92; letter-spacing: -.015em; font-weight: 500; text-align: center; }
+  .lp-h b { font-weight: 800; }
+  .lp-lede { margin: 14px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); max-width: 430px; }
+  .lp-cta { margin-top: 22px; height: 54px; font-size: 16px; padding: 0 26px; width: auto; border-radius: 999px; }
+  .lp-pill { margin-top: 22px; display: flex; flex-direction: column; background: #ffffffb8; border: 1px solid #11111120; border-radius: 22px; overflow: hidden; width: min(100%, 360px); }
+  .lp-pill > div { padding: 10px 18px; font-size: 13px; color: var(--ink-2); display: flex; gap: 8px; justify-content: center; align-items: baseline; } .lp-pill > div + div { border-top: 1px solid #11111120; } .lp-pill b { color: var(--ink); font-size: 15px; font-weight: 650; }
+  .lp-sec { margin-top: 40px; padding-top: 28px; border-top: 1px solid #11111120; text-align: left; }
+  .lp-sech { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; } .lp-sech h2 { margin: 0; font-size: 28px; letter-spacing: -1px; font-weight: 700; }
+  .lp-sech button { border: 0; background: none; color: var(--blue); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; }
+  .lp-cards { display: grid; gap: 12px; margin-top: 16px; }
+  .lp-card { text-align: left; background: var(--card); border: 1px solid #1111111f; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; transition: transform var(--t) var(--ease), box-shadow var(--t); } .lp-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px #0000000f; }
+  .lp-card .top2 { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .lp-card .for { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--ink-2); text-transform: uppercase; }
+  .lp-card .tt { font-size: 19px; font-weight: 650; letter-spacing: -.4px; line-height: 1.2; }
+  .lp-card .bot { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid #1111111a; padding-top: 12px; margin-top: auto; } .lp-card .rate { font-size: 24px; font-weight: 700; letter-spacing: -.8px; } .lp-card .rate small { font-size: 13px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; } .lp-card .meta2 { font-size: 12.5px; color: var(--ink-2); display: inline-flex; gap: 8px; align-items: center; }
+  .lp-steps { margin-top: 36px; padding-top: 22px; border-top: 1px solid #11111120; display: grid; gap: 14px; text-align: left; } .lp-lab { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: var(--ink-3); }
+  .lp-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: s; } .lp-steps li { font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 12px; counter-increment: s; } .lp-steps li::before { content: counter(s, decimal-leading-zero); color: var(--blue); font-size: 13px; font-weight: 700; width: 24px; }
+  .desk .lp-nav { height: 60px; padding: 0 12px 0 24px; } .desk .lp-nav img { height: 25px; } .desk .lp-links .mid { display: inline-block; } .desk .lp-nav .lp-links { flex: 1; justify-content: center; } .desk .lp-nav .lp-links .quiet { position: absolute; right: 12px; top: 10px; }
+  .desk .lp-lanyard { width: 410px; } .desk h1.lp-h { font-size: 104px; margin-top: 26px; } .desk .lp-lede { font-size: 18px; margin-top: 18px; max-width: 520px; } .desk .lp-cta { margin-top: 26px; height: 54px; }
+  .desk .lp-pill { flex-direction: row; border-radius: 999px; width: auto; } .desk .lp-pill > div { padding: 12px 22px; } .desk .lp-pill > div + div { border-top: 0; border-left: 1px solid #11111120; }
+  .desk .lp-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .desk .lp-sech h2 { font-size: 34px; }
+  .desk .lp-steps { grid-template-columns: 210px minmax(0, 1fr); align-items: center; }
+  .desk .lp-steps ol { grid-auto-flow: column; grid-auto-columns: max-content; gap: 0; } .desk .lp-steps li { padding-right: 18px; } .desk .lp-steps li:not(:last-child)::after { content: "→"; color: var(--blue); margin-left: 6px; margin-right: 12px; font-weight: 600; }
   /* ---------- correctness pass ---------- */
   .notif-dot.read { background: transparent; border: 1.5px solid #CFCCC4; }
   .sheet { max-height: calc(100% - 32px); overflow-y: auto; } .thread { max-height: 32vh; }
@@ -367,6 +369,26 @@
   .pubpass .pb { position: relative; } .pstamp { position: absolute; right: 16px; top: 16px; transform: rotate(-8deg); border: 2px solid var(--blue); color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: 2px; padding: 2px 7px; border-radius: 5px; }
   .dots8 i { width: 24px; height: 24px; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-size: 9px; font-weight: 700; color: var(--ink-3); border: 1px dashed #CFCCC4; background: transparent; } .dots8 i.on { color: #fff; border: 0; background: var(--blue); }
   :root:not(.desk) .earngrid { display: flex; flex-direction: column; } :root:not(.desk) .earngrid > div { display: contents; } :root:not(.desk) .eg-chart { order: 5; }
+  /* ---------- motion: load pop-out, scroll reveal, parallax, sticky nav ---------- */
+  @keyframes pop { 0% { opacity: 0; transform: translateY(26px) scale(.94); } 62% { opacity: 1; transform: translateY(-5px) scale(1.02); } 100% { opacity: 1; transform: none; } }
+  @keyframes swing { 0% { opacity: 0; transform: translateY(-46px) rotate(-16deg); } 45% { opacity: 1; transform: translateY(6px) rotate(3deg); } 68% { transform: rotate(-7deg); } 84% { transform: rotate(-3deg); } 100% { opacity: 1; transform: rotate(-4deg); } }
+  @keyframes drop { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  #s-landing { --lpt: 12px; } .desk #s-landing { --lpt: 26px; }
+  #s-landing .lp-nav { position: sticky; top: calc(8px - var(--lpt)); z-index: 5; animation: drop 560ms var(--ease) backwards; transition: box-shadow var(--t), background var(--t); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); } #s-landing .lp-nav.stuck { box-shadow: 0 10px 30px #1111111a; background: #fffffff2; }
+  .lp-prog { position: sticky; top: calc(0px - var(--lpt)); height: 3px; margin: 0 0 -3px; background: var(--blue); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); z-index: 6; border-radius: 0 2px 2px 0; }
+  .lp-lanyard { transform: translateY(calc(var(--sy, 0) * .14px)); will-change: transform; }
+  .lp-straps { animation: drop 700ms var(--ease) 120ms backwards; }
+  .lp-pass { transform-origin: 50% -56px; animation: swing 1250ms var(--ease) 180ms backwards; }
+  .lp-stamp { animation-delay: 1250ms; }
+  h1.lp-h { animation: pop 760ms var(--ease) 520ms backwards; } .lp-lede { animation: pop 700ms var(--ease) 650ms backwards; } .lp-cta { animation: pop 700ms var(--ease) 780ms backwards; } .lp-pill { animation: pop 700ms var(--ease) 900ms backwards; }
+  .rv { opacity: 0; transform: translateY(30px) scale(.97); transition: opacity 620ms var(--ease), transform 620ms var(--ease); transition-delay: var(--d, 0ms); } .rv.in { opacity: 1; transform: none; }
+  .lp-steps li.rv { transform: translateX(-16px); } .lp-steps li.rv.in { transform: none; }
+  .screen.on:not(#s-landing) > * { animation: rise 460ms var(--ease) backwards; } .screen.on:not(#s-landing) > *:nth-child(2) { animation-delay: 60ms; } .screen.on:not(#s-landing) > *:nth-child(3) { animation-delay: 120ms; } .screen.on:not(#s-landing) > *:nth-child(4) { animation-delay: 180ms; } .screen.on:not(#s-landing) > *:nth-child(n+5) { animation-delay: 240ms; }
+  .lp-card.rv { transition: opacity 620ms var(--ease), transform 620ms var(--ease), box-shadow var(--t); transition-delay: var(--d, 0ms); } .lp-card.rv.in:hover { transform: translateY(-2px); box-shadow: 0 10px 24px #0000000f; transition-delay: 0ms; }
+  .lp-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 24px #0a06f740; }
+  .shot .rv { opacity: 1 !important; transform: none !important; } .shot #s-landing *, .shot .screen.on > * { animation: none !important; } .shot .lp-prog { display: none; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -385,24 +407,22 @@
 
     <!-- 0 · LANDING (entry) -->
     <section class="screen" id="s-landing" aria-label="Terac for experts">
-      <div class="lp-nav"><img src="wordmark-light.svg" alt="Terac"><div class="lp-links"><button id="lpHow">How it works</button><button id="lpEx">Example study</button></div></div>
+      <div class="lp-prog" id="lpProg"></div>
+      <div class="lp-nav" id="lpNav"><img src="wordmark-light.svg" alt="Terac"><div class="lp-links"><button class="mid" id="lpHow">How it works</button><button class="mid" id="lpOpp">Opportunities</button><button class="quiet" id="lpNavClaim">Claim profile <svg width="14" height="12" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 8h15m-6-6 6 6-6 6"/></svg></button></div></div>
       <div class="lp-hero">
-        <div>
-          <span class="lp-eyebrow"><i></i>PAID RESEARCH STUDIES</span>
-          <h1 class="lp-h"><b>Claim your profile.</b><span>Find work that fits.</span></h1>
-          <p class="lp-lede">Get matched to paid research studies based on what you know and how much time you have.</p>
-          <button class="btn lp-cta" id="lpClaim">Claim my profile <svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 8h15m-6-6 6 6-6 6"/></svg></button>
-          <div class="lp-study" id="lpStudy"><div class="l"><span class="lp-lab">EXAMPLE STUDY</span><b class="t">Patient-journey interview: clinical trials</b><div class="lp-tags"><span>Healthcare</span><span>45 min</span></div></div><div class="r"><b>$55<small>/hr</small></b><span>Demo rate</span></div></div>
+        <div class="lp-lanyard">
+          <svg class="lp-straps" viewBox="0 0 120 56" fill="none" aria-hidden="true"><path d="M22 0 55 50M98 0 65 50" stroke="#111" stroke-width="2"/><rect x="48" y="46" width="24" height="9" rx="4.5" fill="#fff" stroke="#111" stroke-opacity=".35"/><rect x="54" y="49" width="12" height="3" rx="1.5" fill="#111"/></svg>
+          <div class="lp-pass"><div class="lpb"><span>DEMO EXPERT PASS</span><span>TR-A47C-9183</span></div>
+            <div class="lpbody"><div class="lp-id"><span class="lp-av">AV</span><div><span class="lp-name">Avery</span><span class="lp-role">Medical writing · Tier 1</span></div></div><div class="lp-stamp">CLAIMED</div>
+              <div class="lp-bar"><i></i></div><div class="lp-prow"><b>2 of 8 stamps</b><span>Next · Onboarding call</span></div></div></div>
         </div>
-        <div>
-          <div class="lp-passwrap"><div class="lp-sheet"></div>
-            <div class="lp-pass"><div class="lpb"><span>EXPERT · TIER 1</span><span>TR-A47C-9183</span></div>
-              <div class="lpbody"><small>Expert pass</small><span class="lp-name">Avery</span><span class="lp-role">Medical writing · Tier 1</span><div class="lp-stamp">CLAIMED</div>
-                <div class="lp-bar"><i></i></div><div class="lp-prow"><b>2 of 8 stamps</b><span>Next: Onboarding call</span></div></div></div>
-            <div class="lp-cap"><i></i>DEMO EXPERT PASS<i></i></div></div>
-        </div>
+        <h1 class="lp-h"><b>Put your expertise</b> to work.</h1>
+        <p class="lp-lede">Claim your expert pass to find paid research studies that fit your skills and schedule.</p>
+        <button class="btn lp-cta" id="lpClaim">Claim your profile <svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 8h15m-6-6 6 6-6 6"/></svg></button>
+        <div class="lp-pill" id="lpPill"></div>
       </div>
-      <div class="lp-steps" id="lpSteps"><span class="lp-lab">HOW IT WORKS</span><ol><li>Claim your profile</li><li>Find a study</li><li>Take a short screener</li><li>Get paid</li></ol></div>
+      <div class="lp-sec" id="lpOpps"><div class="lp-sech rv"><h2>Sample opportunities</h2><button id="lpAll"></button></div><div class="lp-cards" id="lpCards"></div></div>
+      <div class="lp-steps rv" id="lpSteps"><span class="lp-lab">HOW IT WORKS</span><ol><li class="rv" style="--d:120ms">Claim your profile</li><li class="rv" style="--d:240ms">Find a study</li><li class="rv" style="--d:360ms">Take a short screener</li><li class="rv" style="--d:480ms">Get paid</li></ol></div>
     </section>
 
     <!-- 1 · CLAIM -->
@@ -691,8 +711,16 @@ $$("nav a").forEach((a) => (a.onclick = (e) => { e.preventDefault(); go(a.datase
 $("#avatarBtn").onclick = () => go("profile"); $("#sophiaBtn").onclick = () => openSophia(); $("#bellBtn").onclick = () => openNotifs();
 $("#seePass").onclick = () => go("passport"); $("#backPass").onclick = () => go("home"); $("#backOpps").onclick = () => go("opps"); $("#backAssess").onclick = () => (S.a && S.a.study ? openStudy(S.a.study) : go("home"));
 $("#replay").onclick = () => { resetClaim(); go("welcome"); };
-$("#lpClaim").onclick = () => { resetClaim(); go("welcome"); };
-$("#lpHow").onclick = () => $("#lpSteps").scrollIntoView({ behavior: "smooth", block: "center" }); $("#lpEx").onclick = () => $("#lpStudy").scrollIntoView({ behavior: "smooth", block: "center" });
+const lpClaim = () => { resetClaim(); go("welcome"); };
+$("#lpClaim").onclick = lpClaim; $("#lpNavClaim").onclick = lpClaim;
+$("#lpHow").onclick = () => $("#lpSteps").scrollIntoView({ behavior: "smooth", block: "center" }); $("#lpOpp").onclick = () => $("#lpOpps").scrollIntoView({ behavior: "smooth", block: "start" });
+function renderLanding() {
+  const mins = STUDIES.map((x) => x.min), pays = STUDIES.map((x) => x.pay), who = { med: "Medical writers", ux: "UX researchers", sheet: "Spreadsheet modelers" }, tag = { New: "New", Quick: "Quick task", "Top pay": "Top demo rate" }, arrow = '<svg width="14" height="12" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 8h15m-6-6 6 6-6 6"/></svg>';
+  $("#lpPill").innerHTML = `<div><b>${STUDIES.length}</b> demo studies</div><div><b>${Math.min(...mins)}–${Math.max(...mins)} min</b> per study</div><div><b>$${Math.min(...pays)}–$${Math.max(...pays)}/hr</b> sample rates</div>`;
+  $("#lpAll").innerHTML = `Browse all ${STUDIES.length} demo studies ${arrow}`; $("#lpAll").onclick = () => go("opps");
+  $("#lpCards").innerHTML = [1, 3, 5].map((id) => { const x = STUDIES.find((y) => y.id === id); return `<button class="lp-card rv" style="--d:${[1, 3, 5].indexOf(id) * 110}ms" data-id="${id}"><div class="top2"><span class="for">For ${who[x.k]}</span>${x.tag ? `<span class="chip">${tag[x.tag] || x.tag}</span>` : ""}</div><b class="tt">${x.t}</b><div class="bot"><span class="rate">$${x.pay}<small>/hr</small></span><span class="meta2">${x.min} min · ${/video/i.test(x.fmt) ? "Interview" : x.fmt}${arrow}</span></div></button>`; }).join("");
+  $$("#lpCards .lp-card").forEach((b) => (b.onclick = () => openStudy(+b.dataset.id)));
+}
 const passGo = () => go("passport"); $("#passCard").onclick = passGo; $("#passCard").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); passGo(); } };
 
 /* ---------- claim ---------- */
@@ -923,7 +951,11 @@ document.addEventListener("click", (e) => { const t = e.target.closest && e.targ
 /* ---------- boot: ?screen=welcome|home|passport|opps|study|assess|earn|profile &state=… (used for the board screenshots) ---------- */
 const hs = location.hash.slice(1), st = q.get("state"), scr = q.get("screen") || (["home", "opps", "earn", "profile"].includes(hs) ? hs : "landing");
 if (q.has("w")) S.w = +q.get("w");
-renderWelcome();
+renderLanding(); renderWelcome();
+{ const els = $$("#s-landing .rv"), io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: main, threshold: .12, rootMargin: "0px 0px -5% 0px" }) : null;
+  els.forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
+  const lan = $(".lp-lanyard"), nav = $("#lpNav"), prog = $("#lpProg"); let tick = false;
+  main.addEventListener("scroll", () => { if (tick || cur !== "landing") return; tick = true; requestAnimationFrame(() => { tick = false; const t = main.scrollTop, m = main.scrollHeight - main.clientHeight; lan.style.setProperty("--sy", Math.min(t, 700)); nav.classList.toggle("stuck", t > 12); prog.style.setProperty("--p", m > 0 ? t / m : 0); }); }, { passive: true }); }
 if (scr === "welcome") { go("welcome"); if (st === "claimed") { setW(3); $("#w3").click(); $("#toast").classList.remove("show"); } else if (S.w > 1) setW(S.w); }
 else if (scr === "home") { if (st === "stamp") { S.stamps.call = 1; S.issued.call = dfmt(TODAY); S.stamps.assess = 1; S.issued.assess = dfmt(TODAY); S.newest = "assess"; } go("home"); if (st === "stamp") toast("New stamp: <b>First assessment</b> · 4 of 8", true); if (st === "sophia") { openSophia(); ask("best", "Which study is best for me?"); } }
 else if (scr === "passport") { if (st === "more") { S.stamps.call = 1; S.issued.call = dfmt(TODAY); S.stamps.assess = 1; S.issued.assess = dfmt(TODAY); } go("passport"); }
