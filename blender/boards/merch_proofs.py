@@ -18,6 +18,7 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--source-pdf',type=Path,required=True)
 parser.add_argument('--output',type=Path,required=True)
 parser.add_argument('--font',type=Path)
+parser.add_argument('--tech-dir',type=Path)
 args=parser.parse_args()
 dst=args.output;dst.mkdir(parents=True,exist_ok=True)
 if args.font:
@@ -31,6 +32,7 @@ assets={
     'front':STUDIO/'hoodie_front.png','back':STUDIO/'hoodie_back.png',
     'fit':STUDIO/'lookbook_full.png','stitch':STUDIO/'hoodie_chest_detail.png',
     'tote':STUDIO/'tote_front.png','reverse':STUDIO/'tote_back.png','carry':STUDIO/'carry_full.png',
+    'A02board':ROOT/'merch/out/A02_board_preview.png','A04board':ROOT/'merch/out/A04_board_preview.png',
     'volume':RENDER/'passport/three.png','cap':RENDER/'cap_three.png',
     'capface':RENDER/'cap_front.png','capdetail':RENDER/'cap_detail.png'}
 @functools.lru_cache
@@ -124,3 +126,23 @@ argslist=['mutool','merge','-o',str(dst/'SAURABH_C30_Merch.pdf'),'-O','compress,
 for i in range(1,17):
     argslist.extend([str(dst/f'page-{i:02}.pdf'),'1'] if i in pages else [str(args.source_pdf),str(i)])
 subprocess.run(argslist,check=True)
+
+# The supplier measurements occupy the left column of page one. Replace only the
+# visual reference panel, preserving the vector production pages and their text.
+if args.tech_dir:
+    for code,photos in {
+        'A02':[('A02board','Design board and placements'),('fit','Full-length fit visualization'),('front','Front and left sleeve'),('back','Back seal')],
+        'A04':[('A04board','Design board and placements'),('reverse','Reverse print'),('tote','Expert passport front'),('cap','Cap embroidery')]
+    }.items():
+        plate=dst/(code+'-plate.pdf')
+        pdf=cairo.PDFSurface(str(plate),841.91998,594.95996)
+        c=cairo.Context(pdf)
+        rect(c,430,72,379,385,(247/255,246/255,242/255))
+        for index,(key,name) in enumerate(photos):
+            x=435+(index%2)*189;y=77+(index//2)*192
+            rect(c,x,y,177,164,(.91,.905,.89))
+            image(c,key,x,y,177,164,'contain')
+            label(c,name,x,y+176,7.6,False,muted)
+        c.show_page();pdf.finish()
+        subprocess.run(['mutool','run',str(Path(__file__).with_name('replace_tech_views.js')),
+            str(args.tech_dir/(code+'.pdf')),str(plate),str(dst/('SAURABH_C30_'+code+'_techpack.pdf'))],check=True)

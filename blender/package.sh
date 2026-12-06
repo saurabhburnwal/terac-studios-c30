@@ -1,18 +1,50 @@
-#!/bin/bash
-# Package the Blender tote + cap renders into submissions/SAURABH_C30_Merch (replaces only the A04 three.js *_3d_* tote/cap files).
-set -e
-T=/home/krypton/MCA/Terac; R=$T/blender/renders; BD=$T/blender/boards; M=$T/submissions/SAURABH_C30_Merch; N=SAURABH_C30
-mkdir -p $BD
-crop() { timeout 60 ffmpeg -nostdin -loglevel error -y -i "$1" -vf "crop=$2:$3:$4:$5" -frames:v 1 "$6"; }
-crop $R/tote_front.png 1100 1250 250 330 $BD/tote_front_c.png
-crop $R/tote_back.png  1100 1250 250 330 $BD/tote_back_c.png
-crop $R/tote_three.png 1100 1250 250 330 $BD/tote_three_c.png
-cp $R/cap_three.png $BD/cap_three_c.png; cp $R/cap_front.png $BD/cap_front_c.png; cp $R/cap_detail.png $BD/cap_detail_c.png
-cp $BD/tote_front_c.png $M/${N}_A04_3d_tote_front.png
-cp $BD/tote_back_c.png  $M/${N}_A04_3d_tote_back.png
-cp $BD/cap_three_c.png  $M/${N}_A04_3d_cap.png
-cp $BD/tote_three_c.png $M/${N}_A04_blender_tote_three.png
-cp $BD/cap_front_c.png  $M/${N}_A04_blender_cap_front.png
-cp $BD/cap_detail_c.png $M/${N}_A04_blender_cap_detail.png
-cp $BD/board_pair.png   $M/${N}_A04_3d_tote-and-cap.png
-echo "files swapped"
+#!/usr/bin/env bash
+# Rebuild the eight Merch presentation pages and the two supplier reference panels.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root"
+merch="submissions/SAURABH_C30_Merch"
+name="SAURABH_C30"
+deck="$merch/${name}_Merch.pdf"
+stage="$(mktemp -d)"
+trap 'rm -rf "$stage"' EXIT
+pages="$(pdfinfo "$deck" | awk '/^Pages:/{print $2}')"
+if [[ "$pages" != 16 ]]; then
+  echo "The source deck has $pages pages. Check the page map before rebuilding." >&2
+  exit 1
+fi
+font_args=()
+if [[ -n "${GEIST_FONT:-}" ]]; then font_args=(--font "$GEIST_FONT"); fi
+/usr/bin/python3 blender/boards/merch_proofs.py --source-pdf "$deck" --output "$stage" --tech-dir merch/techpack "${font_args[@]}"
+for target in Merch A02_techpack A04_techpack; do
+  pdfinfo "$stage/${name}_${target}.pdf" >/dev/null
+done
+# Keep the established names used by the gallery, the vendor references and the submission.
+copy_view() {
+  local source="$1" output="$2" submission="$3"
+  install -m 664 "$source" "merch/out/$output"
+  install -m 664 "$source" "terac-studios-c30/merch/out/$output"
+  install -m 664 "$source" "$merch/${name}_$submission"
+}
+studio=blender/renders/studio
+copy_view "$stage/page-02.png" A01_3d_lineup.png A01_3d_lineup.png
+copy_view "$studio/hoodie_front.png" A02_3d_hoodie_front.png A02_3d_front.png
+copy_view "$studio/hoodie_back.png" A02_3d_hoodie_back.png A02_3d_back.png
+copy_view "$studio/lookbook_full.png" A02_studio_on_body.png A02_studio_on_body.png
+copy_view "$studio/hoodie_chest_detail.png" A02_embroidery_detail.png A02_embroidery_detail.png
+copy_view "$studio/tote_front.png" A04_3d_tote_front.png A04_3d_tote_front.png
+copy_view "$studio/tote_back.png" A04_3d_tote_back.png A04_3d_tote_back.png
+copy_view "$studio/carry_full.png" A04_studio_carry.png A04_studio_carry.png
+copy_view blender/renders/passport/three.png A04_3d_tote_three.png A04_3d_tote_three.png
+copy_view blender/renders/cap_three.png A04_3d_cap.png A04_3d_cap.png
+copy_view blender/renders/cap_detail.png A04_cap_detail.png A04_cap_detail.png
+copy_view blender/renders/cap_front.png A04_cap_front.png A04_cap_front.png
+copy_view "$stage/page-10.png" A04_3d_tote-and-cap.png A04_3d_tote-and-cap.png
+for id in A02 A04; do
+  for target in "$merch/${name}_${id}_techpack.pdf" "merch/submit/${name}_${id}_techpack.pdf" "merch/techpack/$id.pdf"; do
+    install -m 664 "$stage/${name}_${id}_techpack.pdf" "$target"
+  done
+done
+# Use a same-directory rename for the combined file a participant may be viewing.
+install -m 664 "$stage/${name}_Merch.pdf" "$deck.new"
+mv -f "$deck.new" "$deck"
