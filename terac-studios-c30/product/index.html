@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Terac · Expert pass · claim → find work → screener → get paid</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Sofia+Sans+Extra+Condensed:wght@500;800&display=swap" rel="stylesheet">
 <style>
   /* References taken (see NOTES): dotted ground (Invisible, Maze), calm type + hairlines (Linear, Attio),
      colour structure (Listen Labs), playful stamp moment + sound (Warp), dot-matrix fun (Mistral). Avoided: mono type (Exa). */
@@ -317,6 +317,56 @@
   .desk .pp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .desk #s-passport .pp-next { max-width: 720px; } .desk .pp-top { max-width: 720px; margin-left: 0; }
   .desk .sts { max-width: 560px; } .desk .pubpass { max-width: 420px; } .desk #s-profile .btn, .desk #s-profile .ghost { max-width: 420px; }
   .desk .fi { max-width: 440px; }
+  /* ---------- landing (public entry screen; the claim flow follows it) ---------- */
+  #s-landing { overflow-x: clip; }
+  .landing .top, .landing nav { display: none; } .landing .scroll { padding: 12px 16px 96px; }
+  .desk .device.landing { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .desk .landing .scroll { grid-column: 1; grid-row: 1; padding: 28px 56px 110px; }
+  .desk .landing .screen { max-width: 1272px; }
+  .lp-nav { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 8px 0 18px; background: #ffffffdb; border: 1px solid #1111111c; border-radius: 999px; }
+  .lp-nav img { height: 22px; display: block; } .lp-links { display: flex; align-items: center; gap: 2px; }
+  .lp-links button { height: 40px; padding: 0 14px; border: 0; background: none; font-size: 14px; font-weight: 600; border-radius: 999px; transition: background var(--t); } .lp-links button:hover { background: var(--sand); }
+  .lp-hero { display: grid; gap: 30px; margin-top: 30px; }
+  .lp-eyebrow { display: inline-flex; align-items: center; gap: 8px; height: 31px; padding: 0 12px 0 11px; border-radius: 6px; background: #0A06F713; color: var(--blue); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; }
+  .lp-eyebrow i { width: 6px; height: 6px; border-radius: 3px; background: var(--blue); }
+  h1.lp-h { margin: 14px 0 0; font-family: "Sofia Sans Extra Condensed", "Arial Narrow", Geist, sans-serif; font-size: 64px; line-height: .9; letter-spacing: -.015em; font-weight: 500; }
+  .lp-h b { display: block; font-weight: 800; } .lp-h span { display: block; }
+  .lp-lede { margin: 18px 0 0; font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 470px; }
+  .lp-cta { margin-top: 24px; height: 56px; font-size: 16px; padding: 0 22px; width: auto; }
+  .lp-study { margin-top: 28px; display: flex; align-items: stretch; background: var(--card); border: 1px solid #1111111f; border-radius: 14px; max-width: 543px; }
+  .lp-study .l { flex: 1; padding: 16px 18px 16px 20px; min-width: 0; } .lp-study .r { padding: 16px 20px; border-left: 1px solid #1111111f; text-align: right; display: flex; flex-direction: column; justify-content: center; }
+  .lp-lab { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: var(--ink-3); } .lp-study b.t { display: block; font-size: 17px; letter-spacing: -.3px; margin: 8px 0 10px; line-height: 1.25; }
+  .lp-tags { display: flex; gap: 8px; flex-wrap: wrap; } .lp-tags span { background: #E7E6E1; border-radius: 5px; padding: 4px 9px; font-size: 12px; font-weight: 600; }
+  .lp-study .r b { font-size: 28px; letter-spacing: -1px; font-weight: 700; } .lp-study .r b small { font-size: 14px; letter-spacing: 0; font-weight: 500; color: var(--ink-2); } .lp-study .r span { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+  .lp-passwrap { position: relative; padding: 30px 8px 6px; }
+  .lp-passwrap::before { content: ""; position: absolute; inset: 0 -6% 0 -2%; background-image: var(--dots); background-size: 15px 15px; -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 72%); mask-image: radial-gradient(ellipse at center, #000 30%, transparent 72%); pointer-events: none; }
+  .lp-sheet { position: absolute; left: 4%; right: 2%; top: 38px; bottom: 26px; background: var(--bg); border: 1px solid #11111129; border-radius: 22px; transform: rotate(4deg); }
+  .lp-pass { position: relative; background: #fff; border: 1px solid #11111121; border-radius: 22px; overflow: hidden; transform: rotate(-4deg); box-shadow: 0 21px 40px #1111111f, 0 3px 4px #1111111a; }
+  .lpb { display: flex; justify-content: space-between; background: var(--blue); color: #fff; padding: 12px 20px; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; }
+  .lpbody { position: relative; padding: 20px 20px 22px; } .lpbody small { font-size: 14px; font-weight: 500; color: var(--ink-2); display: block; }
+  .lp-name { display: block; font-family: "Sofia Sans Extra Condensed", "Arial Narrow", Geist, sans-serif; font-size: 66px; line-height: .95; font-weight: 800; margin-top: 8px; letter-spacing: -.01em; }
+  .lp-role { display: block; font-size: 17px; font-weight: 500; margin: 4px 0 20px; }
+  .lp-stamp { position: absolute; right: 16px; top: 40px; transform: rotate(-8deg); border: 2.5px solid var(--blue); color: var(--blue); border-radius: 7px; padding: 5px 12px; font-size: 15px; font-weight: 800; letter-spacing: 3.2px; background: #fff; animation: slam 420ms var(--ease) 500ms both; }
+  .lp-bar { height: 6px; border-radius: 3px; background: #E7E6E1; overflow: hidden; } .lp-bar i { display: block; height: 100%; width: 25%; background: var(--blue); border-radius: 3px; }
+  .lp-prow { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 14px; } .lp-prow b { font-weight: 650; } .lp-prow span { color: var(--blue); font-weight: 600; text-align: right; }
+  .lp-cap { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 28px; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: var(--ink-2); position: relative; } .lp-cap i { width: 32px; height: 1px; background: #11111140; }
+  .lp-steps { margin-top: 40px; padding-top: 24px; border-top: 1px solid #11111130; display: grid; gap: 16px; } .lp-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: s; }
+  .lp-steps li { font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 12px; counter-increment: s; } .lp-steps li::before { content: counter(s, decimal-leading-zero); color: var(--blue); font-size: 13px; font-weight: 700; width: 24px; }
+  .desk .lp-nav { height: 64px; padding: 0 12px 0 24px; } .desk .lp-nav img { height: 26px; }
+  .desk .lp-hero { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 32px; }
+  .desk h1.lp-h { font-size: 112px; margin-top: 26px; } .desk .lp-lede { font-size: 20px; margin-top: 26px; } .desk .lp-cta { margin-top: 32px; height: 58px; padding: 0 26px; }
+  .desk .lp-study { margin-top: 36px; } .desk .lp-name { font-size: 84px; } .desk .lpbody { padding: 24px 28px 26px; } .desk .lpb { padding: 14px 28px; } .desk .lp-stamp { right: 30px; top: 74px; border-width: 3px; padding: 8px 18px; font-size: 19px; }
+  .desk .lp-steps { grid-template-columns: 210px minmax(0, 1fr); align-items: center; margin-top: 40px; }
+  .desk .lp-steps ol { grid-auto-flow: column; grid-auto-columns: max-content; gap: 0; } .desk .lp-steps li + li::after { content: none; }
+  .desk .lp-steps li { padding-right: 18px; } .desk .lp-steps li:not(:last-child)::after { content: "→"; color: var(--blue); margin-left: 6px; margin-right: 12px; font-weight: 600; }
+  /* ---------- correctness pass ---------- */
+  .notif-dot.read { background: transparent; border: 1.5px solid #CFCCC4; }
+  .sheet { max-height: calc(100% - 32px); overflow-y: auto; } .thread { max-height: 32vh; }
+  .ans .lab { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--blue); } .ans b { display: block; font-size: 16px; margin: 4px 0 2px; letter-spacing: -.2px; } .ans p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.45; }
+  .chips2 { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; } .chips2 span { background: var(--sand); border-radius: 6px; padding: 3px 8px; font-size: 12px; font-weight: 600; }
+  .pubpass .pb { position: relative; } .pstamp { position: absolute; right: 16px; top: 16px; transform: rotate(-8deg); border: 2px solid var(--blue); color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: 2px; padding: 2px 7px; border-radius: 5px; }
+  .dots8 i { width: 24px; height: 24px; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-size: 9px; font-weight: 700; color: var(--ink-3); border: 1px dashed #CFCCC4; background: transparent; } .dots8 i.on { color: #fff; border: 0; background: var(--blue); }
+  :root:not(.desk) .earngrid { display: flex; flex-direction: column; } :root:not(.desk) .earngrid > div { display: contents; } :root:not(.desk) .eg-chart { order: 5; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -332,6 +382,28 @@
   </header>
 
   <main class="scroll" id="main">
+
+    <!-- 0 · LANDING (entry) -->
+    <section class="screen" id="s-landing" aria-label="Terac for experts">
+      <div class="lp-nav"><img src="wordmark-light.svg" alt="Terac"><div class="lp-links"><button id="lpHow">How it works</button><button id="lpEx">Example study</button></div></div>
+      <div class="lp-hero">
+        <div>
+          <span class="lp-eyebrow"><i></i>PAID RESEARCH STUDIES</span>
+          <h1 class="lp-h"><b>Claim your profile.</b><span>Find work that fits.</span></h1>
+          <p class="lp-lede">Get matched to paid research studies based on what you know and how much time you have.</p>
+          <button class="btn lp-cta" id="lpClaim">Claim my profile <svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 8h15m-6-6 6 6-6 6"/></svg></button>
+          <div class="lp-study" id="lpStudy"><div class="l"><span class="lp-lab">EXAMPLE STUDY</span><b class="t">Patient-journey interview: clinical trials</b><div class="lp-tags"><span>Healthcare</span><span>45 min</span></div></div><div class="r"><b>$55<small>/hr</small></b><span>Demo rate</span></div></div>
+        </div>
+        <div>
+          <div class="lp-passwrap"><div class="lp-sheet"></div>
+            <div class="lp-pass"><div class="lpb"><span>EXPERT · TIER 1</span><span>TR-A47C-9183</span></div>
+              <div class="lpbody"><small>Expert pass</small><span class="lp-name">Avery</span><span class="lp-role">Medical writing · Tier 1</span><div class="lp-stamp">CLAIMED</div>
+                <div class="lp-bar"><i></i></div><div class="lp-prow"><b>2 of 8 stamps</b><span>Next: Onboarding call</span></div></div></div>
+            <div class="lp-cap"><i></i>DEMO EXPERT PASS<i></i></div></div>
+        </div>
+      </div>
+      <div class="lp-steps" id="lpSteps"><span class="lp-lab">HOW IT WORKS</span><ol><li>Claim your profile</li><li>Find a study</li><li>Take a short screener</li><li>Get paid</li></ol></div>
+    </section>
 
     <!-- 1 · CLAIM -->
     <section class="screen" id="s-welcome" aria-label="Claim your profile">
@@ -460,8 +532,8 @@
           </section></div>
           <div class="sts" id="sts"></div>
           <p class="privacy" style="margin:10px 4px 0">Pending is waiting for the client to approve. Approved work moves to Available.</p>
-          <div class="sec"><h2>Last 6 weeks</h2><span>Week ending · demo data</span></div>
-          <div class="chartcard"><div class="hd"><b id="chartTotal">$662.50</b><span>earned</span></div><div id="chart"></div></div>
+          <div class="sec eg-chart"><h2>Last 6 weeks</h2><span>Week ending · demo data</span></div>
+          <div class="chartcard eg-chart"><div class="hd"><b id="chartTotal">$662.50</b><span>earned</span></div><div id="chart"></div></div>
         </div>
         <div>
           <div class="sec"><h2>Payments</h2><button id="exportCsv">Export CSV</button></div>
@@ -562,8 +634,8 @@ const WEEKS = [["Nov 1", 157.5], ["Nov 8", 0], ["Nov 15", 92.5], ["Nov 22", 0], 
 const PAYS = [["Cardiology Q&A, batch 2", "Submitted Dec 5 · Client is reviewing", 35, "pending"], ["Patient-journey interview", "Dec 5 · Available", 225, "available"], ["AI answer rating batch", "Nov 30 · Available", 160, "available"], ["UX critique session", "Nov 24 · Available", 27.5, "available"],
   ["Device label review, batch 1", "Nov 10 · Paid out Nov 12", 92.5, "paid"], ["Onboarding study", "Oct 29 · Paid out Nov 3", 157.5, "paid"]];
 
-const S = { stamps: { claimed: 1, study: 1 }, issued: { claimed: dfmt(TODAY), study: "29 Oct" }, bal: 412.5, cashed: false, tab: "your", filter: "all", study: null, assessed: {}, applied: { 2: 1 }, saved: {}, a: null,
-  exp: new Set(["Medical writing"]), av: 1, years: 2, name: "Avery", claimed: false, w: 1, edit: false, newest: null, sound: shot ? false : (() => { try { return localStorage.getItem("snd") !== "off"; } catch (e) { return true; } })() };
+const S = { stamps: { claimed: 1, study: 1 }, issued: { claimed: "22 Oct", study: "29 Oct" }, bal: 412.5, cashed: false, tab: "your", filter: "all", study: null, assessed: {}, applied: { 2: 1 }, saved: {}, a: null,
+  read: {}, exp: new Set(["Medical writing"]), av: 1, years: 2, name: "Avery", claimed: false, w: 1, edit: false, newest: null, sound: shot ? false : (() => { try { return localStorage.getItem("snd") !== "off"; } catch (e) { return true; } })() };
 
 /* ---------- derived ---------- */
 const has = (s) => S.exp.has(SKILLS[s.k]);
@@ -605,10 +677,10 @@ let mctx; const tw = (t, size, wt, ls) => { try { mctx = mctx || document.create
 
 /* ---------- router ---------- */
 const FLOW = new Set(["welcome", "assess"]), NAVOF = { home: "home", passport: "home", opps: "opps", study: "opps", earn: "earn", profile: "profile" };
-const DOCK = [["Claim", ["welcome"]], ["Pass", ["home", "passport"]], ["Find work", ["opps", "study"]], ["Screener", ["assess"]], ["Get paid", ["earn"]]];
+const DOCK = [["Claim", ["landing", "welcome"]], ["Pass", ["home", "passport"]], ["Find work", ["opps", "study"]], ["Screener", ["assess"]], ["Get paid", ["earn"]]];
 let cur;
 function go(name) {
-  cur = name; $$(".screen").forEach((s) => s.classList.toggle("on", s.id === "s-" + name)); dev.classList.toggle("flow", FLOW.has(name));
+  cur = name; $$(".screen").forEach((s) => s.classList.toggle("on", s.id === "s-" + name)); dev.classList.toggle("flow", FLOW.has(name)); dev.classList.toggle("landing", name === "landing");
   $$("nav a").forEach((a) => (a.dataset.go === NAVOF[name] ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   if (!shot && ["home", "opps", "earn", "profile"].includes(name)) history.replaceState(null, "", location.search + "#" + name);
   main.scrollTop = 0; scrollTo(0, 0); applyName();
@@ -619,6 +691,8 @@ $$("nav a").forEach((a) => (a.onclick = (e) => { e.preventDefault(); go(a.datase
 $("#avatarBtn").onclick = () => go("profile"); $("#sophiaBtn").onclick = () => openSophia(); $("#bellBtn").onclick = () => openNotifs();
 $("#seePass").onclick = () => go("passport"); $("#backPass").onclick = () => go("home"); $("#backOpps").onclick = () => go("opps"); $("#backAssess").onclick = () => (S.a && S.a.study ? openStudy(S.a.study) : go("home"));
 $("#replay").onclick = () => { resetClaim(); go("welcome"); };
+$("#lpClaim").onclick = () => { resetClaim(); go("welcome"); };
+$("#lpHow").onclick = () => $("#lpSteps").scrollIntoView({ behavior: "smooth", block: "center" }); $("#lpEx").onclick = () => $("#lpStudy").scrollIntoView({ behavior: "smooth", block: "center" });
 const passGo = () => go("passport"); $("#passCard").onclick = passGo; $("#passCard").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); passGo(); } };
 
 /* ---------- claim ---------- */
@@ -715,9 +789,9 @@ function openStudy(id) {
     <p class="prose" style="margin-top:10px;color:var(--ink-3);font-size:14px">${s.fmt} · ${s.closes}</p>
     <div class="sec"><h2>Why this fits you</h2><span>${matchOf(s)}% match</span></div><ul class="reqs">${rs}</ul>
     <p class="privacy">Demo match: based on the expertise and time you chose. The client confirms eligibility after screening.</p></div>
-    <div class="side">${on ? "" : `<div class="need"><span>This study needs <b>${sk}</b>.</span><button class="btn" id="addSkill">Add to profile</button></div>`}
+    <div class="side">${on ? "" : `<div class="need"><span>This study needs <b>${sk}</b>. Add it to your profile to apply.</span></div>`}
     <div class="sec" style="margin:0 4px 6px"><h2>Before you start</h2></div><ul class="reqs"><li><span class="ck">${on ? "✓" : "○"}</span>${sk} on your profile</li><li><span class="ck">✓</span>${s.min} minutes free in the next 7 days</li><li><span class="ck">${ap ? "✓" : "○"}</span>${ap ? "Screener complete" : "3-question screener (about 2 min)"}</li></ul>
-    <div class="sticky" style="display:flex;gap:10px"><button class="btn" id="startQ" ${ap || !on ? "disabled" : ""}>${ap ? "Applied · reply in ~1 day" : on ? "Start the 3-question screener" : "Add expertise to apply"}</button>
+    <div class="sticky" style="display:flex;gap:10px"><button class="btn" id="${ap || on ? "startQ" : "addSkill"}" ${ap ? "disabled" : ""}>${ap ? "Applied · reply in ~1 day" : on ? "Start the 3-question screener" : `Add ${sk} to apply`}</button>
       <button class="bm" id="bmBtn" aria-pressed="${!!sv}" aria-label="${sv ? "Remove from saved" : "Save study"}"><svg width="20" height="20" viewBox="0 0 24 24" fill="${sv ? "#0A06F7" : "none"}" stroke="${sv ? "#0A06F7" : "#111"}" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg></button></div></div></div>`;
   go("study"); const b = $("#startQ"); if (b && !ap && on) b.onclick = () => startAssess(s.k, id);
   $("#bmBtn").onclick = () => { S.saved[id] = !S.saved[id]; toast(S.saved[id] ? "Saved to your list" : "Removed from saved"); openStudy(id); };
@@ -765,15 +839,15 @@ function chartSvg() {
       return `<rect x="${x}" y="${base - h}" width="${bw}" height="${h}" rx="6" fill="${last ? "#0A06F7" : v ? "#CFCCC4" : "#ECEAE4"}"/><text x="${x + bw / 2}" y="${base + 18}" text-anchor="middle" font-size="11" fill="#8A8A86">${d}</text>` +
         (v ? `<text x="${x + bw / 2}" y="${base - h - 6}" text-anchor="middle" font-size="11" font-weight="600" fill="${last ? "#0A06F7" : "#4A4A4A"}">$${v % 1 ? v.toFixed(2) : v}</text>` : ""); }).join("") + `</svg>`;
 }
-const payRows = () => (S.cashed ? [["Cash-out to bank ····0000", `Today · Expected ${bizDay(1)} to ${bizDay(2)}`, -412.5, "transit"]] : []).concat(PAYS.map((p) => (S.cashed && p[3] === "available" ? [p[0], p[1].replace("Available", "Included in your cash-out"), p[2], "paid"] : p)));
+const payRows = () => (S.cashed ? [["Cash-out to bank ····0000", `Today · Expected ${bizDay(1)} to ${bizDay(2)}`, -412.5, "transit"]] : []).concat(PAYS.map((p) => (S.cashed && p[3] === "available" ? [p[0], p[1].replace("Available", "Included in your cash-out"), p[2], "cashout"] : p)));
 function renderEarn() {
-  $("#bal2").textContent = money(S.bal); const b = $("#cashout2"); b.disabled = S.cashed || !S.bal; b.textContent = S.cashed ? "All cashed out" : "Cash out"; $("#balSub").textContent = S.cashed ? `In transit · expected ${bizDay(1)} to ${bizDay(2)}` : `Arrives ${bizDay(1)} to ${bizDay(2)}`;
+  $("#bal2").textContent = money(S.bal); const b = $("#cashout2"); b.disabled = S.cashed || !S.bal; b.textContent = S.cashed ? "All cashed out" : "Cash out"; $("#balSub").textContent = S.cashed ? `${money(412.5)} in transit · expected ${bizDay(1)} to ${bizDay(2)}` : `Arrives ${bizDay(1)} to ${bizDay(2)}`;
   $("#sts").innerHTML = `<div class="p"><span>Pending</span><b>${money(35)}</b></div><div class="a"><span>${S.cashed ? "In transit" : "Available"}</span><b>${money(S.cashed ? 412.5 : S.bal)}</b></div><div><span>Paid out</span><b>${money(250)}</b></div>`;
   $("#chart").innerHTML = chartSvg(); const rows = payRows();
-  $("#pays").innerHTML = rows.map(([t, s, a, c], i) => `<button class="pay-row ${c === "transit" ? "new" : ""}" data-i="${i}"><div class="t"><b>${t}</b><small>${s}</small></div><span class="chip ${c === "pending" ? "pend" : c === "available" ? "ok" : "grey"}">${c === "pending" ? "Pending" : c === "available" ? "Available" : c === "transit" ? "In transit" : "Paid out"}</span><span class="amt">${a < 0 ? "−" : "+"}${money(Math.abs(a))}</span></button>`).join("");
+  $("#pays").innerHTML = rows.map(([t, s, a, c], i) => `<button class="pay-row ${c === "transit" ? "new" : ""}" data-i="${i}"><div class="t"><b>${t}</b><small>${s}</small></div><span class="chip ${c === "pending" ? "pend" : c === "available" ? "ok" : "grey"}">${c === "pending" ? "Pending" : c === "available" ? "Available" : c === "transit" ? "In transit" : c === "cashout" ? "In cash-out" : "Paid out"}</span><span class="amt">${a < 0 ? "−" : "+"}${money(Math.abs(a))}</span></button>`).join("");
   $$("#pays .pay-row").forEach((r) => (r.onclick = () => receipt(+r.dataset.i)));
 }
-function receipt(i) { const r = payRows()[i], lab = { pending: "Pending approval", available: "Available", paid: "Paid out", transit: "In transit" }[r[3]];
+function receipt(i) { const r = payRows()[i], lab = { pending: "Pending approval", available: "Available", paid: "Paid out", transit: "In transit", cashout: "In cash-out" }[r[3]];
   sheet2("Receipt", `<div class="row"><span>Item</span><b>${r[0]}</b></div><div class="row"><span>Status</span><b>${lab}</b></div><div class="row"><span>Detail</span><b>${r[1]}</b></div><div class="row"><span>Amount</span><b>${r[2] < 0 ? "−" : ""}${money(Math.abs(r[2]))}</b></div><div class="row"><span>Reference</span><b>RC-${1040 + i}</b></div><p class="privacy">Demo receipt for this prototype. It is not a real payment record.</p>`); }
 $("#exportCsv").onclick = () => { download("terac-earnings-demo.csv", "text/csv;charset=utf-8", "\uFEFFitem,status,detail,amount\n" + payRows().map((r) => `"${r[0]}",${r[3]},"${r[1]}",${r[2].toFixed(2)}`).join("\n") + "\n"); toast("Exported demo earnings as CSV"); };
 const openCash = () => { $("#shGet").textContent = money(S.bal); $("#shEta").textContent = `${bizDay(1)} to ${bizDay(2)}`; $("#sh-t").textContent = "Cash out " + money(S.bal); dev.classList.remove("open2"); dev.classList.add("open"); }, close = () => { dev.classList.remove("open"); dev.classList.remove("open2"); };
@@ -795,7 +869,7 @@ ${on.map((o, i) => `<circle cx="${52 + i * 74}" cy="272" r="26" fill="${o ? "#0A
 function dlPass() { download(`${TRID}-expert-pass.svg`, "image/svg+xml", passSvg()); toast("Pass downloaded. It shows your name, expertise and stamps only."); }
 function renderProfile() {
   applyName(); const n = stampCount(); $("#profStamps").textContent = `${n} of 8 stamps`; $("#profExp").textContent = [...S.exp].join(", ") || "-"; $("#profYrs").textContent = YEARS[S.years]; $("#profAv").textContent = AVAIL[S.av][0]; $("#profSub").textContent = ([...S.exp][0] || "Expert") + " · Tier 1";
-  $("#pubpass").innerHTML = `<div class="band"><span>EXPERT · TIER 1</span><span>${TRID}</span></div><div class="pb"><b>${esc(S.name)}</b><small>${roleLine()}</small><div class="dots8">${STAMPS.map((s) => `<i class="${S.stamps[s[0]] ? "on" : ""}"></i>`).join("")}</div><small style="display:block;margin-top:8px">${n} of 8 stamps</small></div>`;
+  $("#pubpass").innerHTML = `<div class="band"><span>EXPERT · TIER 1</span><span>${TRID}</span></div><div class="pb"><span class="pstamp">CLAIMED</span><b>${esc(S.name)}</b><small>${roleLine()}</small><div class="dots8">${STAMPS.map((s, i) => `<i class="${S.stamps[s[0]] ? "on" : ""}">${String(i + 1).padStart(2, "0")}</i>`).join("")}</div><small style="display:block;margin-top:8px">${n} of 8 stamps</small></div>`;
 }
 $("#pfPass").onclick = (e) => { e.preventDefault(); go("passport"); };
 const editClaim = (n) => { S.edit = true; S.claimedNow = false; $("#idcard").classList.add("claimed"); $("#idTier").textContent = "EXPERT · TIER 1"; $("#w3").style.display = ""; $("#w4").style.display = "none"; $("#w5").style.display = "none"; go("welcome"); setW(n); };
@@ -807,10 +881,10 @@ addEventListener("hashchange", () => { const h = location.hash.slice(1); if (NAV
 function sheet2(title, html) { $("#sh2-t").textContent = title; $("#sh2-b").innerHTML = html; dev.classList.remove("open"); dev.classList.add("open2"); }
 function openNotifs() {
   $(".ping")?.remove(); const top = ranked()[0];
-  sheet2("Notifications", `<button class="task" data-n="study"><span class="notif-dot"></span><div class="t"><b>New match: ${top.t}</b><i>${matchOf(top)}% match · $${top.pay}/hr</i></div><span class="chev">›</span></button>
-    <button class="task" data-n="wait"><span class="notif-dot"></span><div class="t"><b>Medical device label review is under review</b><i>The client usually replies in about a day</i></div><span class="chev">›</span></button>
-    <button class="task" data-n="pay"><span class="notif-dot"></span><div class="t"><b>${money(S.cashed ? 0 : 412.5)} is available to cash out</b><i>Expected ${bizDay(1)} to ${bizDay(2)}</i></div><span class="chev">›</span></button>`);
-  $$("#sh2-b [data-n]").forEach((b) => (b.onclick = () => { close(); const n = b.dataset.n; if (n === "study") openStudy(top.id); else if (n === "wait") { S.tab = "wait"; go("home"); } else go("earn"); }));
+  const N = [["study", `New match: ${top.t}`, `${matchOf(top)}% match · $${top.pay}/hr`], ["wait", "Medical device label review is under review", "The client usually replies in about a day"],
+    ["pay", S.cashed ? `${money(412.5)} cash-out is in transit` : `${money(S.bal)} is available to cash out`, `Expected ${bizDay(1)} to ${bizDay(2)}`]];
+  sheet2("Notifications", N.map(([id, t, d]) => `<button class="task" data-n="${id}"><span class="notif-dot ${S.read[id] ? "read" : ""}"></span><div class="t"><b>${t}</b><i>${d}</i></div><span class="chev">›</span></button>`).join(""));
+  $$("#sh2-b [data-n]").forEach((b) => (b.onclick = () => { close(); const n = b.dataset.n; S.read[n] = 1; if (n === "study") openStudy(top.id); else if (n === "wait") { S.tab = "wait"; go("home"); } else go("earn"); }));
 }
 function openSophia() {
   const f = fits().length, nx = nextStamp(), sk = [...S.exp][0] || "your";
@@ -820,15 +894,16 @@ function openSophia() {
   $$("#sugg [data-s]").forEach((b) => (b.onclick = () => ask(b.dataset.s, b.textContent.replace("›", "").trim())));
 }
 function answer(k) {
-  const top = ranked()[0], nx = nextStamp(), eta = `${bizDay(1)} to ${bizDay(2)}`;
-  if (k === "best") return { t: `“${top.t}” is your best fit: ${reasons(top).slice(0, 2).join("; ").toLowerCase()}. It pays $${top.pay}/hr for ${top.min} min, about ${money(estOf(top))}.`, a: ["View study", () => openStudy(top.id)] };
-  if (k === "why") return { t: `You match “${top.t}” because ${reasons(top).slice(0, 2).join(" and ").toLowerCase()}. This is a demo estimate from the expertise and time you chose; the client confirms eligibility after screening.`, a: ["View study", () => openStudy(top.id)] };
-  if (k === "stamp") return nx ? { t: `Your next stamp is No. ${String(STAMPS.indexOf(nx) + 1).padStart(2, "0")}, “${nx[1]}”. ${nx[2]}`, a: ["Open passport", () => go("passport")] } : { t: "You have every stamp. Your passport is complete.", a: ["Open passport", () => go("passport")] };
-  return { t: S.cashed ? `Your cash-out is in transit, expected ${eta}. $35.00 is still pending client approval.` : `${money(S.bal)} is available now. If you cash out, expect it ${eta}. $35.00 more is pending client approval.`, a: ["Go to earnings", () => go("earn")] };
+  const top = ranked()[0], nx = nextStamp(), eta = `${bizDay(1)} to ${bizDay(2)}`, chips = [`${top.min} min`, `$${top.pay}/hr`, `Est. ${money(estOf(top))}`];
+  const fit = `${has(top) ? "your " + SKILLS[top.k].toLowerCase() + " profile" : "part of your profile"} and the time you have: ${AVAIL[S.av][0].toLowerCase()}`;
+  if (k === "best") return { lab: "BEST MATCH FOR YOU", h: top.t, t: `It matches ${fit}.`, chips, a: ["View study", () => openStudy(top.id)] };
+  if (k === "why") return { lab: "WHY YOU MATCHED", h: top.t, t: `You match through ${fit}. This is a demo estimate; the client confirms eligibility after screening.`, chips, a: ["View study", () => openStudy(top.id)] };
+  if (k === "stamp") return nx ? { lab: "YOUR NEXT STAMP", h: `No. ${String(STAMPS.indexOf(nx) + 1).padStart(2, "0")} · ${nx[1]}`, t: nx[2], a: ["Open passport", () => go("passport")] } : { lab: "YOUR PASSPORT", h: "Every stamp earned", t: "Your passport is complete.", a: ["Open passport", () => go("passport")] };
+  return { lab: "YOUR PAYMENT", h: S.cashed ? `${money(412.5)} in transit` : `${money(S.bal)} available now`, t: S.cashed ? `Your cash-out is expected ${eta}. $35.00 is still pending client approval.` : `If you cash out, expect it ${eta}. $35.00 more is pending client approval.`, a: ["Go to earnings", () => go("earn")] };
 }
 function ask(k, label) {
-  const thr = $("#thr"); thr.insertAdjacentHTML("beforeend", `<div class="bubble me">${label}</div>`); const typing = document.createElement("div"); typing.className = "sophia"; typing.innerHTML = '<span class="dot">S</span><div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div>'; thr.appendChild(typing); thr.scrollTop = thr.scrollHeight;
-  setTimeout(() => { const r = answer(k); typing.querySelector(".bubble").innerHTML = `${r.t}<div class="acts"><button class="btn">${r.a[0]}</button></div>`; typing.querySelector(".btn").onclick = () => { close(); r.a[1](); }; thr.scrollTop = thr.scrollHeight; }, shot ? 0 : 520);
+  const thr = $("#thr"); thr.insertAdjacentHTML("beforeend", `<div class="bubble me">${esc(label)}</div>`); $(`#sugg [data-s="${k}"]`)?.remove(); const typing = document.createElement("div"); typing.className = "sophia"; typing.innerHTML = '<span class="dot">S</span><div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div>'; thr.appendChild(typing); thr.scrollTop = thr.scrollHeight;
+  setTimeout(() => { const r = answer(k); typing.querySelector(".bubble").innerHTML = `<div class="ans"><span class="lab">${r.lab}</span><b>${r.h}</b><p>${r.t}</p>${r.chips ? `<div class="chips2">${r.chips.map((c) => `<span>${c}</span>`).join("")}</div>` : ""}</div><div class="acts"><button class="btn">${r.a[0]}</button></div>`; typing.querySelector(".btn").onclick = () => { close(); r.a[1](); }; thr.scrollTop = thr.scrollHeight; }, shot ? 0 : 520);
 }
 $("#sophiaBtn").onclick = () => openSophia(); $("#bellBtn").onclick = () => openNotifs();
 
@@ -846,7 +921,7 @@ paintSnd(); $("#snd").onclick = () => { S.sound = !S.sound; try { localStorage.s
 document.addEventListener("click", (e) => { const t = e.target.closest && e.target.closest("button, a, [role=radio]"); if (t && t.id !== "snd" && !t.closest(".dock")) sfx("tick"); }, true);
 
 /* ---------- boot: ?screen=welcome|home|passport|opps|study|assess|earn|profile &state=… (used for the board screenshots) ---------- */
-const hs = location.hash.slice(1), st = q.get("state"), scr = q.get("screen") || (["home", "opps", "earn", "profile"].includes(hs) ? hs : "welcome");
+const hs = location.hash.slice(1), st = q.get("state"), scr = q.get("screen") || (["home", "opps", "earn", "profile"].includes(hs) ? hs : "landing");
 if (q.has("w")) S.w = +q.get("w");
 renderWelcome();
 if (scr === "welcome") { go("welcome"); if (st === "claimed") { setW(3); $("#w3").click(); $("#toast").classList.remove("show"); } else if (S.w > 1) setW(S.w); }
