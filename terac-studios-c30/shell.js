@@ -19,7 +19,7 @@
   var css = ".ts-bar{position:sticky;top:0;z-index:1000;background:rgba(247,246,242,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #1111111a;font:500 15px Geist,system-ui,sans-serif;color:#111}" +
     ".ts-in{max-width:1500px;margin:0 auto;height:" + (isProduct ? 52 : 64) + "px;padding:0 24px;display:flex;align-items:center;gap:24px}" +
     ".ts-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}.ts-brand img{height:" + (isProduct ? 22 : 26) + "px;display:block}" +
-    ".ts-pill{font-size:12px;font-weight:600;color:#55544F;border-left:1px solid #1111112e;padding-left:10px}" +
+    ".ts-pill{white-space:nowrap;font-size:12px;font-weight:600;color:#55544F;border-left:1px solid #1111112e;padding-left:10px}" +
     ".ts-nav{display:flex;align-items:stretch;gap:4px;margin:0 auto;height:100%}" +
     ".ts-nav a{display:flex;align-items:center;padding:0 14px;text-decoration:none;color:#4A4A4A;font-weight:600;font-size:14.5px;position:relative;transition:color .2s}" +
     ".ts-nav a:hover{color:#111}.ts-nav a[aria-current=page]{color:#0A06F7}.ts-nav a[aria-current=page]::after{content:'';position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#0A06F7}" +
