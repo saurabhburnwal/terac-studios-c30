@@ -373,19 +373,18 @@
   @keyframes pop { 0% { opacity: 0; transform: translateY(26px) scale(.94); } 62% { opacity: 1; transform: translateY(-5px) scale(1.02); } 100% { opacity: 1; transform: none; } }
   @keyframes swing { 0% { opacity: 0; transform: translateY(-46px) rotate(-16deg); } 45% { opacity: 1; transform: translateY(6px) rotate(3deg); } 68% { transform: rotate(-7deg); } 84% { transform: rotate(-3deg); } 100% { opacity: 1; transform: rotate(-4deg); } }
   @keyframes drop { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
-  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   #s-landing { --lpt: 12px; } .desk #s-landing { --lpt: 26px; }
   #s-landing .lp-nav { position: sticky; top: calc(8px - var(--lpt)); z-index: 5; animation: drop 560ms var(--ease) backwards; transition: box-shadow var(--t), background var(--t); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); } #s-landing .lp-nav.stuck { box-shadow: 0 10px 30px #1111111a; background: #fffffff2; }
   .lp-prog { position: sticky; top: calc(0px - var(--lpt)); height: 3px; margin: 0 0 -3px; background: var(--blue); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); z-index: 6; border-radius: 0 2px 2px 0; }
-  .lp-lanyard { transform: translateY(calc(var(--sy, 0) * .14px)); will-change: transform; }
   .lp-straps { animation: drop 700ms var(--ease) 120ms backwards; }
-  .lp-pass { transform-origin: 50% -56px; animation: swing 1250ms var(--ease) 180ms backwards; }
+  .lp-pass { animation: swing 1250ms var(--ease) 180ms backwards; }
   .lp-stamp { animation-delay: 1250ms; }
   h1.lp-h { animation: pop 760ms var(--ease) 520ms backwards; } .lp-lede { animation: pop 700ms var(--ease) 650ms backwards; } .lp-cta { animation: pop 700ms var(--ease) 780ms backwards; } .lp-pill { animation: pop 700ms var(--ease) 900ms backwards; }
   .rv { opacity: 0; transform: translateY(30px) scale(.97); transition: opacity 620ms var(--ease), transform 620ms var(--ease); transition-delay: var(--d, 0ms); } .rv.in { opacity: 1; transform: none; }
   .lp-steps li.rv { transform: translateX(-16px); } .lp-steps li.rv.in { transform: none; }
-  .screen.on:not(#s-landing) > * { animation: rise 460ms var(--ease) backwards; } .screen.on:not(#s-landing) > *:nth-child(2) { animation-delay: 60ms; } .screen.on:not(#s-landing) > *:nth-child(3) { animation-delay: 120ms; } .screen.on:not(#s-landing) > *:nth-child(4) { animation-delay: 180ms; } .screen.on:not(#s-landing) > *:nth-child(n+5) { animation-delay: 240ms; }
+  .screen.on:not(#s-landing) > * { animation: rise 220ms var(--ease) backwards; } .screen.on:not(#s-landing) > *:nth-child(2) { animation-delay: 30ms; } .screen.on:not(#s-landing) > *:nth-child(3) { animation-delay: 60ms; } .screen.on:not(#s-landing) > *:nth-child(n+4) { animation-delay: 90ms; }
   .lp-card.rv { transition: opacity 620ms var(--ease), transform 620ms var(--ease), box-shadow var(--t); transition-delay: var(--d, 0ms); } .lp-card.rv.in:hover { transform: translateY(-2px); box-shadow: 0 10px 24px #0000000f; transition-delay: 0ms; }
   .lp-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 24px #0a06f740; }
   .shot .rv { opacity: 1 !important; transform: none !important; } .shot #s-landing *, .shot .screen.on > * { animation: none !important; } .shot .lp-prog { display: none; }
@@ -418,6 +417,17 @@
   .tile .btn.sec, .empty .btn.sec, .pp-done .btn.sec { margin: 0; align-items: center; justify-content: center; } .empty .btn.sec { margin: 14px auto 0; } .tile .trow { margin-top: auto; padding-top: 6px; }
   .result .btn, .result .ghost { align-items: center; justify-content: center; width: 100%; }
   .toast { pointer-events: none; } .toast.show { pointer-events: auto; } .toast .tlink { border: 0; background: #ffffff22; color: #fff; border-radius: 8px; padding: 6px 10px; font-weight: 600; font-size: 13px; white-space: nowrap; margin-left: auto; }
+  /* ---------- alive: physical objects ---------- */
+  .lp-field { position: absolute; left: 0; top: 0; width: 100%; height: 640px; pointer-events: none; z-index: 0; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .desk .lp-field { height: 820px; } .lp-nav, .lp-hero, .lp-sec, .lp-steps { position: relative; z-index: 1; }
+  .lp-lanyard { perspective: 900px; } .lp-pass { transform-origin: 50% -44px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; backface-visibility: hidden; } .lp-pass.grab { cursor: grabbing; }
+  .lp-pass * { pointer-events: none; }
+  .glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3; opacity: var(--go, 0); background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), #ffffff73, #ffffff00 58%); transition: opacity 200ms; }
+  .obj { will-change: transform; transform-style: preserve-3d; } .obj.pressing { cursor: pointer; }
+  .pass2, .idcard, .pubpass { position: relative; }
+  @media (hover: none) { .glare { display: none; } }
+  html.calm *, html.calm *::before, html.calm *::after { animation: none !important; transition: none !important; } html.calm .rv { opacity: 1 !important; transform: none !important; }
+  .pp-item.new, .st.new, .stampcard { background: linear-gradient(0deg, rgba(238,79,166,.08), rgba(238,79,166,.08)), var(--card); }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 <script src="/shell.js" defer></script>
@@ -437,13 +447,14 @@
     <div class="journey" id="journey" aria-label="Your journey"></div>
 
     <!-- 0 · LANDING (entry) -->
-    <section class="screen" id="s-landing" aria-label="Terac for experts">
+    <section class="screen" id="s-landing" aria-label="Terac for experts" style="position:relative">
       <div class="lp-prog" id="lpProg"></div>
       <div class="lp-nav" id="lpNav"><img src="wordmark-light.svg" alt="Terac"><div class="lp-links"><button class="mid" id="lpHow">How it works</button><button class="mid" id="lpOpp">Opportunities</button><button class="quiet" id="lpNavClaim">Claim profile <svg width="14" height="12" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 8h15m-6-6 6 6-6 6"/></svg></button></div></div>
+      <canvas class="lp-field" id="lpField" aria-hidden="true"></canvas>
       <div class="lp-hero">
         <div class="lp-lanyard">
-          <svg class="lp-straps" viewBox="0 0 120 56" fill="none" aria-hidden="true"><path d="M22 0 55 50M98 0 65 50" stroke="#111" stroke-width="2"/><rect x="48" y="46" width="24" height="9" rx="4.5" fill="#fff" stroke="#111" stroke-opacity=".35"/><rect x="54" y="49" width="12" height="3" rx="1.5" fill="#111"/></svg>
-          <div class="lp-pass"><div class="lpb"><span>DEMO EXPERT PASS</span><span>TR-A47C-9183</span></div>
+          <svg class="lp-straps" id="lsSvg" viewBox="0 0 120 56" fill="none" aria-hidden="true"><path id="lsA" d="M22 0 55 46" stroke="#111" stroke-width="2"/><path id="lsB" d="M98 0 65 46" stroke="#111" stroke-width="2"/><g id="lsClip"><rect x="-12" y="-4.5" width="24" height="9" rx="4.5" fill="#fff" stroke="#111" stroke-opacity=".35"/><rect x="-6" y="-1.5" width="12" height="3" rx="1.5" fill="#111"/></g></svg>
+          <div class="lp-pass" id="lpPass" role="button" tabindex="0" aria-label="Flick demo pass"><i class="glare"></i><div class="lpb"><span>DEMO EXPERT PASS</span><span>TR-A47C-9183</span></div>
             <div class="lpbody"><div class="lp-id"><span class="lp-av">AV</span><div><span class="lp-name">Avery</span><span class="lp-role">Medical writing · Tier 1</span></div></div><div class="lp-stamp">CLAIMED</div>
               <div class="lp-bar"><i></i></div><div class="lp-prow"><b>2 of 8 stamps</b><span>Next · Onboarding call</span></div></div></div>
         </div>
@@ -641,7 +652,7 @@
 <div class="dock" role="group" aria-label="Prototype controls">
   <div class="grp" id="steps"></div><div class="sep"></div>
   <div class="grp"><button id="vMobile" aria-pressed="false">Mobile</button><button id="vDesk" aria-pressed="false">Desktop</button></div><div class="sep"></div>
-  <div class="grp"><button id="snd" aria-pressed="true" title="Stamp sound">Sound</button></div>
+  <div class="grp"><button id="mot" aria-pressed="true" title="Motion full or reduced">Motion full</button><button id="snd" aria-pressed="true" title="Stamp sound">Sound</button></div>
 </div>
 
 <script>
@@ -716,6 +727,7 @@ function sfx(kind) { if (!S.sound) return;
   else if (kind === "win") { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, f, .32, "sine", .16, .12 + i * .09)); }
   else if (kind === "coin") { tone(988, 988, .09, "square", .07); tone(1319, 1319, .35, "square", .07, .09); }
   else if (kind === "bad") { tone(240, 160, .22, "triangle", .2); }
+  else if (kind === "flick") { hiss(.12, .1, 1200); tone(520, 230, .16, "triangle", .09); }
   else tone(880, 620, .045, "triangle", .1); }
 const thunk = () => sfx("stamp");
 
@@ -759,7 +771,7 @@ function go(name) {
   $$("nav a").forEach((a) => (a.dataset.go === NAVOF[name] ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   if (!shot && ["home", "opps", "earn", "profile"].includes(name)) history.replaceState(null, "", location.search + "#" + name);
   if (!shot && !popping && DRILL.has(name) && !(history.state && history.state.d === name)) history.pushState({ d: name }, "", location.href);
-  main.scrollTop = 0; scrollTo(0, 0); applyName(); renderJourney(); updateChips();
+  main.scrollTop = 0; scrollTo(0, 0); applyName(); renderJourney(); updateChips(); if (name === "landing" && typeof startLanding === "function") startLanding();
   ({ home: renderHome, passport: renderPassport, opps: renderOpps, earn: renderEarn, profile: renderProfile, welcome: renderWelcome })[name]?.();
   $$("#steps button").forEach((b, i) => (DOCK[i][1].includes(name) ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
 }
@@ -777,7 +789,7 @@ function renderLanding() {
   $("#lpCards").innerHTML = [1, 3, 5].map((id) => { const x = STUDIES.find((y) => y.id === id); return `<button class="lp-card rv" style="--d:${[1, 3, 5].indexOf(id) * 110}ms" data-id="${id}"><div class="top2"><span class="for">For ${who[x.k]}</span>${x.tag ? `<span class="chip">${tag[x.tag] || x.tag}</span>` : ""}</div><b class="tt">${x.t}</b><div class="bot"><span class="rate">$${x.pay}<small>/hr</small></span><span class="meta2">${x.min} min · ${/video/i.test(x.fmt) ? "Interview" : x.fmt}${arrow}</span></div></button>`; }).join("");
   $$("#lpCards .lp-card").forEach((b) => (b.onclick = () => openStudy(+b.dataset.id, { label: "Back to sample studies", fn: () => go("landing") })));
 }
-const passGo = () => openPassport(); $("#passCard").onclick = passGo; $("#passCard").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); passGo(); } };
+const passGo = () => { const o = objFor($("#passCard")); if (o && ALIVE) { o.vz += -60; o.vy += 80; reslam($("#passCard .stamp")); sfx("flick"); wake(o); setTimeout(() => openPassport(), 210); } else openPassport(); }; $("#passCard").onclick = passGo; $("#passCard").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); passGo(); } };
 
 /* ---------- claim ---------- */
 function resetClaim() { S.edit = false; S.claimed = false; S.w = 1; $("#idcard").classList.remove("claimed"); $("#idTier").textContent = "EXPERT · UNCLAIMED"; $("#w3").style.display = ""; $("#w4").style.display = "none"; $("#w5").style.display = "none"; setW(1); }
@@ -806,7 +818,7 @@ $("#w4").onclick = () => { S.claimedNow = false; go("home"); }; $("#w5").onclick
 function earnStamp(id, keep) {
   if (S.stamps[id]) return; const st = STAMPS.find((x) => x[0] === id); S.stamps[id] = 1; S.issued[id] = dfmt(new Date()); S.newest = id; thunk();
   if (cur === "home") { renderHome(); burst($(`#stamps [data-id="${id}"] .seal`)); } else if (cur === "passport") { renderPassport(); burst($(`.pp-item[data-id="${id}"] svg`)); }
-  toast(`New stamp: <b>${st[1]}</b> · ${stampCount()} of 8`, keep);
+  toast(`Stamp ${String(STAMPS.indexOf(st) + 1).padStart(2, "0")} earned · <b>${st[1]}</b> · ${stampCount()} of 8`, keep);
 }
 function doStamp(id) {
   if (id === "call" || id === "sophia" || id === "cal") earnStamp(id, q.get("state") === "stamp");
@@ -832,7 +844,7 @@ function approve(id) { const s = STUDIES.find((x) => x.id === id); if (!s || S.a
   toastAct(`Demo study approved. ${money(estOf(s))} is available.`, "View earnings", () => go("earn")); }
 function renderHome() {
   applyName(); renderStamps(); const n = stampCount(), nx = nextStamp(), top = ranked()[0], f = fits().length;
-  $("#hello").textContent = "Good morning, " + S.name; $("#hsub").textContent = f ? `${f} ${f === 1 ? "study fits" : "studies fit"} your profile and time this week.` : "Add an area of expertise to see matched studies.";
+  const na = newApps(), appT = na.length ? STUDIES.find((x) => x.id === +na[na.length - 1]) : null; $("#hello").textContent = `Good to see you, ${S.name}.`; $("#hsub").textContent = appT ? `Your “${appT.t}” application is in review.` : f ? `${f} ${f === 1 ? "study fits" : "studies fit"} your profile and time this week.` : "No studies match your profile yet. Update your expertise or browse the full list.";
   $("#prole").textContent = roleLine() + " · Tier 1"; $("#pbarfill").style.width = n / 8 * 100 + "%"; $("#pbarWrap").setAttribute("aria-valuenow", n); $("#pcount2").textContent = `${n} of 8 stamps`; $("#pnext").textContent = nx ? `Next: ${nx[1]} →` : "Passport complete";
   const why = reasons(top).slice(0, 2).map((r) => `<li><span class="ck">✓</span>${r}</li>`).join("");
   $("#rec").innerHTML = `<div class="sec" style="margin-top:22px"><h2>Your next step</h2><button id="seeAll">See all ${STUDIES.length}</button></div><div class="study rec"><div class="h"><div><b class="tt">${top.t}</b><div class="who">${top.who}</div></div><div class="pay">$${top.pay}<small>/hr</small></div></div>
@@ -872,7 +884,7 @@ function renderOpps() {
   let list = ranked(); if (S.filter === "quick") list = list.filter((s) => s.min < 30); if (S.filter === "pay") list = list.filter((s) => s.pay >= 48); if (S.filter === "saved") list = list.filter((s) => S.saved[s.id]);
   $("#studies").innerHTML = list.map((s) => { const m = matchOf(s), on = has(s); return `<button class="study" data-id="${s.id}"><div class="h"><div><b class="tt">${s.t}</b><div class="who">${s.who}</div></div><div class="pay">$${s.pay}<small>/hr</small></div></div>
     <div class="m"><span>${s.min} min</span><span>·</span><span class="dots5">${[1, 2, 3, 4, 5].map((i) => `<i class="${m >= 55 + i * 8 ? "on" : ""}"></i>`).join("")}</span><span>${m}% match</span><span class="sp"></span>${S.applied[s.id] ? '<span class="chip ok">Applied</span>' : !on ? `<span class="chip grey">Add ${SKILLS[s.k]}</span>` : S.saved[s.id] ? '<span class="chip">Saved</span>' : s.tag ? `<span class="chip">${s.tag}</span>` : ""}</div></button>`; }).join("")
-    || `<div class="empty">${S.filter === "saved" ? "No saved studies yet." : "No studies match these filters."}<br><button class="btn sec" id="emClear">${S.filter === "saved" ? "Browse studies" : "Clear filters"}</button></div>`;
+    || `<div class="empty">${S.filter === "saved" ? "No saved studies yet.<br><small>Save a study to pick it up later.</small>" : "No studies match these filters."}<br><button class="btn sec" id="emClear">${S.filter === "saved" ? "Browse studies" : "Clear filters"}</button></div>`;
   $("#emClear")?.addEventListener("click", () => { S.filter = "all"; renderOpps(); });
   $$("#studies .study").forEach((b) => (b.onclick = () => { const y = main.scrollTop, f = S.filter; openStudy(+b.dataset.id, { label: f === "saved" ? "Back to saved studies" : "Back to opportunities", fn: () => { go("opps"); main.scrollTop = y; } }); }));
 }
@@ -996,7 +1008,7 @@ function openSophia() {
 function answer(k) {
   const from = cur, top = ranked()[0], nx = nextStamp(), eta = `${bizDay(1)} to ${bizDay(2)}`, chips = [`${top.min} min`, `$${top.pay}/hr`, `Est. ${money(estOf(top))}`];
   const fit = `${has(top) ? "your " + SKILLS[top.k].toLowerCase() + " profile" : "part of your profile"} and the time you have: ${AVAIL[S.av][0].toLowerCase()}`;
-  if (k === "best") return { lab: "BEST MATCH FOR YOU", h: top.t, t: `It matches ${fit}.`, chips, a: ["View study", () => openStudy(top.id, { label: "Back to Sophia", fn: () => { go(from); openSophia(); } })] };
+  if (k === "best") return { lab: "BEST MATCH FOR YOU", h: top.t, t: `This looks like a fit for ${has(top) ? "your " + SKILLS[top.k].toLowerCase() + " experience" : "part of your profile"} and the time you have this week.`, chips, a: ["View study", () => openStudy(top.id, { label: "Back to Sophia", fn: () => { go(from); openSophia(); } })] };
   if (k === "why") return { lab: "WHY YOU MATCHED", h: top.t, t: `You match through ${fit}. This is a demo estimate; the client confirms eligibility after screening.`, chips, a: ["View study", () => openStudy(top.id, { label: "Back to Sophia", fn: () => { go(from); openSophia(); } })] };
   if (k === "stamp") return nx ? { lab: "YOUR NEXT STAMP", h: `No. ${String(STAMPS.indexOf(nx) + 1).padStart(2, "0")} · ${nx[1]}`, t: nx[2], a: ["Open passport", () => openPassport({ label: "Back to Sophia", fn: () => { go(from); openSophia(); } })] } : { lab: "YOUR PASSPORT", h: "Every stamp earned", t: "Your passport is complete.", a: ["Open passport", () => openPassport({ label: "Back to Sophia", fn: () => { go(from); openSophia(); } })] };
   return { lab: "YOUR PAYMENT", h: S.cashed ? `${money(xfer())} in transit` : `${money(S.bal)} available now`, t: S.cashed ? `Your cash-out is expected ${eta}. $35.00 is still pending client approval.` : `If you cash out, expect it ${eta}. $35.00 more is pending client approval.`, a: ["Go to earnings", () => go("earn")] };
@@ -1020,6 +1032,99 @@ const paintSnd = () => { $("#snd").setAttribute("aria-pressed", S.sound); $("#sn
 paintSnd(); $("#snd").onclick = () => { S.sound = !S.sound; try { localStorage.setItem("snd", S.sound ? "on" : "off"); } catch (e) {} paintSnd(); if (S.sound) { sfx("stamp"); toast("Sound on · stamps, claims and cash-outs make a sound"); } else toast("Sound off"); };
 document.addEventListener("click", (e) => { const t = e.target.closest && e.target.closest("button, a, [role=radio]"); if (t && t.id !== "snd" && !t.closest(".dock")) sfx("tick"); }, true);
 
+/* ---------- alive: physical objects (hover tilt, glare, drag, flick), lanyard pendulum, dot field ---------- */
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches, FINE = matchMedia("(hover: hover) and (pointer: fine)").matches, CAN = !shot; let ALIVE = CAN && !REDUCE && (() => { try { return localStorage.getItem("motion") !== "reduced"; } catch (e) { return true; } })();
+const live = new Set(); let raf = 0, lastT = 0; if (!ALIVE && CAN) root.classList.add("calm");
+function wake(o) { if (!ALIVE) return; live.add(o); if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(loop); } }
+function loop(t) { const dt = Math.min(.02, (t - lastT) / 1000); lastT = t; live.forEach((o) => { if (!o.step(dt, t / 1000)) live.delete(o); }); raf = live.size ? requestAnimationFrame(loop) : 0; }
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function reslam(el) { if (!el) return; el.style.animation = "none"; void el.offsetWidth; el.style.animation = "slam 420ms var(--ease) both"; }
+
+/* generic object: springs toward the pointer-driven tilt, press squish, click flick */
+class TiltObj {
+  constructor(el, o) { this.el = el; this.o = o; el.classList.add("obj"); el.style.transitionProperty = "box-shadow, border-color, background, opacity"; if (o.glare && !el.querySelector(":scope > .glare")) { const g = document.createElement("i"); g.className = "glare"; el.appendChild(g); }
+    this.rx = this.ry = this.rz = 0; this.vx = this.vy = this.vz = 0; this.s = 1; this.vs = 0; this.tx = this.ty = 0; this.hover = false; this.press = false; }
+  point(e) { const r = this.el.getBoundingClientRect(), x = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1), y = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1); return { x, y }; }
+  enter() { this.hover = true; wake(this); } leave() { this.hover = false; this.tx = this.ty = 0; this.el.style.setProperty("--go", 0); wake(this); }
+  move(e) { const { x, y } = this.point(e); this.tx = -y * this.o.max; this.ty = x * this.o.max; this.el.style.setProperty("--gx", (x + 1) * 50 + "%"); this.el.style.setProperty("--gy", (y + 1) * 50 + "%"); this.el.style.setProperty("--go", 1); wake(this); }
+  down() { this.press = true; wake(this); }
+  up(e) { this.press = false; const { x } = this.point(e), k = Math.min(1, this.o.max / 5); this.vz += (x >= 0 ? -1 : 1) * (50 + Math.abs(x) * 50) * k; this.vy += x * 110 * k; this.vs -= .6; wake(this); if (this.o.stamp) reslam(this.el.querySelector(this.o.stamp)); sfx("flick"); }
+  step(dt) { const K = 190, C = 20, tS = this.press ? 1 - this.o.press : this.hover ? 1 + this.o.lift : 1;
+    this.vx += ((this.tx - this.rx) * K - this.vx * C) * dt; this.rx += this.vx * dt; this.vy += ((this.ty - this.ry) * K - this.vy * C) * dt; this.ry += this.vy * dt;
+    this.vz += (-this.rz * 120 - this.vz * 9) * dt; this.rz += this.vz * dt; this.vs += ((tS - this.s) * 260 - this.vs * 19) * dt; this.s += this.vs * dt;
+    const rest = Math.abs(this.vx) + Math.abs(this.vy) + Math.abs(this.vz) + Math.abs(this.vs) < .02 && Math.abs(this.tx - this.rx) + Math.abs(this.ty - this.ry) + Math.abs(this.rz) + Math.abs(tS - this.s) < .01;
+    if (rest && !this.hover) { this.el.style.transform = ""; return false; }
+    this.el.style.transform = `perspective(900px) rotateX(${this.rx.toFixed(2)}deg) rotateY(${this.ry.toFixed(2)}deg) rotateZ(${this.rz.toFixed(2)}deg) scale(${this.s.toFixed(4)})`; return true; } }
+
+const OBJ_RULES = [[".pass2, .idcard, .pubpass", { max: 4.5, lift: .012, press: .015, glare: 1, stamp: ".stamp, .stampBox, .pstamp" }], [".lp-card", { max: 2.4, lift: .01, press: .015 }], [".tile", { max: 1.6, lift: .006, press: .01 }], [".study, .match", { max: 1.25, lift: .006, press: .01 }],
+  [".pp-item, .task, .pay-row, .chartcard", { max: .8, lift: .004, press: .01 }], [".st", { max: 5, lift: .04, press: .02 }], [".pp-next", { max: 2, lift: .006, press: .01, glare: 1 }], [".appcard, .stampcard", { max: 2, lift: .006, press: .01 }]];
+const objs = new WeakMap(); let hot = null, dragMoved = 0;
+function objFor(el) { if (!el) return null; let o = objs.get(el); if (o) return o; for (const [sel, cfg] of OBJ_RULES) if (el.matches(sel)) { o = new TiltObj(el, cfg); objs.set(el, o); return o; } return null; }
+const objTarget = (t) => { if (!t || !t.closest) return null; for (const [sel] of OBJ_RULES) { const el = t.closest(sel); if (el && !el.closest(".lp-pass")) return el; } return null; };
+if (CAN && FINE) {
+  document.addEventListener("pointermove", (e) => { if (!ALIVE || e.pointerType !== "mouse") return; const el = objTarget(e.target), o = objFor(el); if (hot && hot !== o) { hot.leave(); hot = null; } if (o) { if (hot !== o) { hot = o; o.enter(); } o.move(e); } }, { passive: true });
+  document.addEventListener("pointerleave", () => { if (hot) { hot.leave(); hot = null; } }, true);
+}
+if (CAN) {
+  document.addEventListener("pointerdown", (e) => { if (!ALIVE) return; const o = objFor(objTarget(e.target)); if (o) { o.down(); o._sx = e.clientX; o._sy = e.clientY; } }, true);
+  document.addEventListener("pointerup", (e) => { if (!ALIVE) return; const o = objFor(objTarget(e.target)); if (o && o.press) { if (Math.hypot(e.clientX - (o._sx || 0), e.clientY - (o._sy || 0)) < 8) o.up(e); else { o.press = false; wake(o); } } }, true);
+}
+
+/* lanyard pendulum: the landing pass hangs from a strap, swings, tilts toward the pointer, can be dragged and flicked */
+class Lanyard {
+  constructor() { this.t0 = performance.now(); this.wrap = $(".lp-lanyard"); this.pass = $("#lpPass"); this.A = $("#lsA"); this.B = $("#lsB"); this.clip = $("#lsClip"); this.rest = -4 * Math.PI / 180; this.th = this.rest; this.w = 0; this.rx = this.ry = this.vrx = this.vry = 0; this.tx = this.ty = 0; this.hover = false; this.drag = false; this.ready = false; this.px = 0; this.py = 0; this.t0 = 0;
+    this.pass.addEventListener("animationend", (e) => { if (e.animationName === "swing") { this.ready = true; wake(this); } });
+    if (getComputedStyle(this.pass).animationName === "none" || !CAN) this.ready = true;
+    const P = this.pass; if (!CAN) return;
+    P.addEventListener("pointerenter", (e) => { if (ALIVE && e.pointerType === "mouse") { this.hover = true; wake(this); } }); P.addEventListener("pointerleave", () => { if (!this.drag) this.out(); });
+    P.addEventListener("pointermove", (e) => { if (!ALIVE || this.drag || e.pointerType !== "mouse") return; const r = P.getBoundingClientRect(), x = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1), y = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1); this.tx = -y * 5; this.ty = x * 6; this.wind = x * .087; P.style.setProperty("--gx", (x + 1) * 50 + "%"); P.style.setProperty("--gy", (y + 1) * 50 + "%"); P.style.setProperty("--go", 1); wake(this); });
+    P.addEventListener("pointerdown", (e) => { if (!ALIVE || !this.ready || e.button) return; this.drag = true; this.moved = 0; this.sx = e.clientX; this.sy = e.clientY; this.tdown = performance.now(); this.lastTh = this.th; this.lastT = performance.now(); P.setPointerCapture(e.pointerId); P.classList.add("grab"); this.cx = e.clientX; this.cy = e.clientY; this.grabbed = false; wake(this); });
+    P.addEventListener("pointermove", (e) => { if (!this.drag) return; this.cx = e.clientX; this.cy = e.clientY; this.moved = Math.max(this.moved, Math.hypot(e.clientX - this.sx, e.clientY - this.sy)); });
+    const end = (e) => { if (!this.drag) return; this.drag = false; P.classList.remove("grab"); try { P.releasePointerCapture(e.pointerId); } catch (_) {}
+      if (this.moved < 7 && performance.now() - this.tdown < 400) this.flick(e); else { this.w = clamp(this.w, -9, 9); sfx("flick"); } wake(this); if (e.pointerType !== "mouse" || !P.matches(":hover")) this.out(); };
+    P.addEventListener("pointerup", end); P.addEventListener("pointercancel", end);
+    P.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && ALIVE) { e.preventDefault(); const r = P.getBoundingClientRect(); this.flick({ clientX: r.left + r.width * (Math.random() < .5 ? .75 : .25), clientY: r.top + r.height / 2 }); wake(this); } }); }
+  out() { this.hover = false; this.tx = this.ty = 0; this.wind = 0; this.pass.style.setProperty("--go", 0); wake(this); }
+  flick(e) { const r = this.pass.getBoundingClientRect(), x = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1); this.w += (x >= 0 ? -1 : 1) * (1.1 + Math.abs(x) * 1.0); this.vry += x * 150; this.vrx -= 45; reslam($(".lp-stamp")); sfx("flick"); if (field) field.ripple(r.left + r.width / 2 - field.box().left, r.top + r.height / 2 - field.box().top); }
+  pivot() { const r = this.wrap.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top }; }
+  step(dt, t) { if (cur !== "landing" || document.hidden) return false; if (!this.ready) return true;
+    const K = 34, C = 3.6, sway = this.hover || performance.now() - this.t0 < 1200 ? 0 : Math.sin(t * 1.3) * .0096;
+    if (this.drag && this.moved >= 7) { const pv = this.pivot(), ang = Math.atan2(this.cx - pv.x, Math.max(40, this.cy - pv.y)); if (!this.grabbed) { this.grabbed = true; this.off = this.th - ang; } const th = clamp(ang + this.off, -.75, .75), nt = performance.now(), d = Math.max(.008, (nt - this.lastT) / 1000); this.w = this.w * .6 + ((th - this.lastTh) / d) * .4; this.lastTh = th; this.lastT = nt; this.th = th; }
+    else { const tgt = this.rest + (this.wind || 0) + sway; this.w += (-(this.th - tgt) * K - this.w * C) * dt; this.th += this.w * dt; }
+    this.vrx += ((this.tx - this.rx) * 170 - this.vrx * 18) * dt; this.rx += this.vrx * dt; this.vry += ((this.ty - this.ry) * 170 - this.vry * 18) * dt; this.ry += this.vry * dt;
+    const deg = this.th * 180 / Math.PI, bob = Math.sin(t * 1.1) * (this.drag && this.moved >= 7 ? 0 : 1.2);
+    this.pass.style.transform = `translateY(${bob.toFixed(2)}px) rotate(${deg.toFixed(3)}deg) rotateX(${this.rx.toFixed(2)}deg) rotateY(${this.ry.toFixed(2)}deg)`;
+    const cxp = 60 + 44 * Math.sin(this.th), cyp = 44 * Math.cos(this.th) + 2 + bob; this.A.setAttribute("d", `M22 0 L${(cxp - 5).toFixed(2)} ${(cyp - 2).toFixed(2)}`); this.B.setAttribute("d", `M98 0 L${(cxp + 5).toFixed(2)} ${(cyp - 2).toFixed(2)}`); this.clip.setAttribute("transform", `translate(${cxp.toFixed(2)} ${cyp.toFixed(2)}) rotate(${deg.toFixed(2)})`);
+    return true; } }
+
+/* dot field: grey dots (420K+ experts) that light up Terac Blue near the pointer, and ripple on click */
+class DotField {
+  constructor(cv) { this.cv = cv; this.ctx = cv.getContext("2d"); this.gap = 18; this.px = -999; this.py = -999; this.ripples = []; this.lit = 0; this.size(); addEventListener("resize", () => this.size()); }
+  box() { return this.cv.getBoundingClientRect(); }
+  size() { const dpr = Math.min(2, devicePixelRatio || 1), w = this.cv.clientWidth, h = this.cv.clientHeight; this.w = w; this.h = h; this.cv.width = w * dpr; this.cv.height = h * dpr; this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); this.draw(0); }
+  ripple(x, y) { this.ripples.push({ x, y, t: 0 }); wake(this); }
+  at(x, y) { this.px = x; this.py = y; this.lit = 1; wake(this); }
+  step(dt) { if (cur !== "landing" || document.hidden) return false; this.lit = Math.max(0, this.lit - dt * 3.1); this.ripples.forEach((r) => (r.t += dt)); this.ripples = this.ripples.filter((r) => r.t < 1.4); this.draw(this.lit); return this.lit > 0 || this.ripples.length > 0; }
+  draw(lit) { const c = this.ctx, g = this.gap, R = 110; c.clearRect(0, 0, this.w, this.h); const cols = Math.ceil(this.w / g) + 1, rows = Math.ceil(this.h / g) + 1, off = g / 2;
+    c.fillStyle = "rgba(17,17,17,.14)"; c.beginPath(); const hot = [];
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const x = off + i * g, y = off + j * g; let f = 0, dx = 0, dy = 0;
+      if (lit > 0) { const ddx = x - this.px, ddy = y - this.py, d = Math.hypot(ddx, ddy); if (d < R) { f = Math.pow(1 - d / R, 2) * lit; dx = ddx / (d || 1) * f * 2.5; dy = ddy / (d || 1) * f * 2.5; } }
+      let rf = 0; for (const r of this.ripples) { const d = Math.hypot(x - r.x, y - r.y), rad = r.t * 520, e = Math.exp(-Math.pow((d - rad) / 34, 2)) * (1 - r.t / 1.4); if (e > rf) rf = e; }
+      if (f < .02 && rf < .04) { c.moveTo(x + 1.2, y); c.arc(x, y, 1.2, 0, 6.2832); } else hot.push([x + dx, y + dy, Math.max(f, rf), rf]); }
+    c.fill(); hot.forEach(([x, y, k, rf]) => { c.fillStyle = `rgba(10,6,247,${(.2 + k * .65).toFixed(2)})`; c.beginPath(); c.arc(x, y, 1.2 + k * 1.6 + rf * 1.2, 0, 6.2832); c.fill(); }); } }
+
+let lanyard = null, field = null;
+function startLanding() { if (!ALIVE) { if (field) field.draw(0); return; } if (lanyard) wake(lanyard); if (field) { field.size(); wake(field); } }
+if ($("#lpPass")) { lanyard = new Lanyard(); field = new DotField($("#lpField")); }
+if (CAN && FINE && field) {
+  addEventListener("pointermove", (e) => { if (cur !== "landing" || e.pointerType !== "mouse") return; const b = field.box(); if (e.clientY < b.bottom + 160 && e.clientY > b.top - 160) field.at(e.clientX - b.left, e.clientY - b.top); }, { passive: true });
+}
+if (CAN && field) addEventListener("pointerdown", (e) => { if (!ALIVE || cur !== "landing") return; const b = field.box(); if (e.clientY > b.top && e.clientY < b.bottom && !e.target.closest("#lpPass")) field.ripple(e.clientX - b.left, e.clientY - b.top); }, true);
+window.__alive = { get lanyard() { return lanyard; }, get field() { return field; } };
+const paintMot = () => { $("#mot").setAttribute("aria-pressed", ALIVE); $("#mot").textContent = ALIVE ? "Motion full" : "Motion reduced"; };
+$("#mot").onclick = () => { ALIVE = !ALIVE; try { localStorage.setItem("motion", ALIVE ? "full" : "reduced"); } catch (e) {} root.classList.toggle("calm", !ALIVE); if (!ALIVE) { live.clear(); $$(".obj").forEach((el) => (el.style.transform = "")); if (lanyard) { lanyard.th = lanyard.rest; lanyard.w = 0; lanyard.rx = lanyard.ry = 0; lanyard.step(0, 0); $("#lpPass").style.transform = ""; } if (field) field.draw(0); } else startLanding(); paintMot(); toast(ALIVE ? "Motion full" : "Motion reduced"); };
+paintMot();
+
 /* ---------- boot: ?screen=welcome|home|passport|opps|study|assess|earn|profile &state=… (used for the board screenshots) ---------- */
 const hs = location.hash.slice(1), st = q.get("state"), scr = q.get("screen") || (["home", "opps", "earn", "profile"].includes(hs) ? hs : "landing");
 if (q.has("w")) S.w = +q.get("w");
@@ -1027,7 +1132,7 @@ renderLanding(); renderWelcome();
 { const els = $$("#s-landing .rv"), io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: main, threshold: .12, rootMargin: "0px 0px -5% 0px" }) : null;
   els.forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
   const lan = $(".lp-lanyard"), nav = $("#lpNav"), prog = $("#lpProg"); let tick = false;
-  main.addEventListener("scroll", () => { if (tick || cur !== "landing") return; tick = true; requestAnimationFrame(() => { tick = false; const t = main.scrollTop, m = main.scrollHeight - main.clientHeight; lan.style.setProperty("--sy", Math.min(t, 700)); nav.classList.toggle("stuck", t > 12); prog.style.setProperty("--p", m > 0 ? t / m : 0); }); }, { passive: true }); }
+  main.addEventListener("scroll", () => { if (tick || cur !== "landing") return; tick = true; requestAnimationFrame(() => { tick = false; const t = main.scrollTop, m = main.scrollHeight - main.clientHeight; if (window.__alive && __alive.field) __alive.field.cv.style.transform = `translateY(${Math.min(8, t * .018).toFixed(2)}px)`; nav.classList.toggle("stuck", t > 12); prog.style.setProperty("--p", m > 0 ? t / m : 0); }); }, { passive: true }); }
 if (scr === "welcome") { go("welcome"); if (st === "claimed") { setW(3); $("#w3").click(); $("#toast").classList.remove("show"); } else if (S.w > 1) setW(S.w); }
 else if (scr === "home") { if (st === "stamp") { S.stamps.call = 1; S.issued.call = dfmt(TODAY); S.stamps.assess = 1; S.issued.assess = dfmt(TODAY); S.newest = "assess"; } go("home"); if (st === "stamp") toast("New stamp: <b>First assessment</b> · 4 of 8", true); if (st === "sophia") { openSophia(); ask("best", "Which study is best for me?"); } }
 else if (scr === "passport") { if (st === "more") { S.stamps.call = 1; S.issued.call = dfmt(TODAY); S.stamps.assess = 1; S.issued.assess = dfmt(TODAY); } go("passport"); }
