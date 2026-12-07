@@ -107,6 +107,8 @@ for sa in SEAMS:
         hs = [k / 60 for k in range(2, 56)]
         for h0, h1 in zip(hs[::2], hs[1::2]):
             if sa == 0 and 0.12 < h0 < 0.9: continue          # embroidery covers the front seam stitching
+            if VIEW == "back" and sa == math.pi and h0 * HZ < 0.019 and h1 * HZ > 0.011:
+                continue                                      # rear serial covers this row of stitches
             stitch(crown_point(sa + off * (1 - h0 * 0.8), h0), crown_point(sa + off * (1 - h1 * 0.8), h1))
 for t in (0.16, 0.31, 0.46, 0.61, 0.76, 0.9):
     pts = [bill_pt(-A0 * 0.97 + 2 * A0 * 0.97 * i / 120, t) + Vector((0, 0, 0.0028)) for i in range(121)]
@@ -136,7 +138,151 @@ elif VIEW == "side":
     camera((-1.05, -0.2, 0.24), (0, -0.03, 0.055), lens=85)
 elif VIEW == "detail":
     camera((-0.2, -0.36, 0.2), (0.0, -0.09, 0.075), lens=95)
+elif VIEW == "back":
+    # All rear trim uses millimetres, measured horizontally from the rear seam.
+    # Sample the evaluated outer panel so the thread follows even the seam groove.
+    def panel_point(u, z, relief=0):
+        hit, point, normal, _ = panel.ray_cast((-u / 1000, 0.15, z / 1000), (0, -1, 0))
+        if not hit:
+            raise ValueError(f"Rear panel missing at {u}, {z} mm")
+        return point + normal * (relief / 1000)
+
+    def thread_curves(name, material, radius):
+        data = bpy.data.curves.new(name, "CURVE")
+        data.dimensions = "3D"
+        data.bevel_depth = radius / 1000
+        data.bevel_resolution = 2
+        obj = bpy.data.objects.new(name, data)
+        bpy.context.collection.objects.link(obj)
+        obj.parent = crown
+        data.materials.append(material)
+        return data
+
+    def strand(data, points, closed=False):
+        spline = data.splines.new("POLY")
+        spline.points.add(len(points) - 1)
+        for vertex, point in zip(spline.points, points):
+            vertex.co = (*point, 1)
+        spline.use_cyclic_u = closed
+
+    # Use the font outlines as a satin-stitch pattern. Crossing pairs preserve
+    # counters in the R and zeros. Each strand arches slightly between needle holes.
+    bpy.ops.object.text_add()
+    template = bpy.context.object
+    template.data.body = "TR-0001"
+    font_path = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+    if os.path.isfile(font_path):
+        template.data.font = bpy.data.fonts.load(font_path)
+    template.data.space_character = 1.08
+    bpy.ops.object.convert(target="MESH")
+    glyphs = bmesh.new()
+    glyphs.from_mesh(template.data)
+    width, height, _ = template.dimensions
+    xmin, ymin, _ = template.bound_box[0]
+    slope = 0.65
+    def scan_coords(vertex):
+        u = ((vertex.co.x - xmin) / width - 0.5) * 45
+        z = ((vertex.co.y - ymin) / height - 0.5) * 6 + 12
+        return u, z - slope * u
+
+    outline = [tuple(scan_coords(v) for v in e.verts) for e in glyphs.edges if e.is_boundary]
+    glyphs.free()
+    bpy.data.objects.remove(template, do_unlink=True)
+    silk = bpy.data.materials.new("Terac Blue satin floss")
+    silk.use_nodes = True
+    yarn = silk.node_tree.nodes["Principled BSDF"]
+    yarn.inputs["Base Color"].default_value = srgb("#0A06F7")
+    yarn.inputs["Roughness"].default_value = 0.38
+    yarn.inputs["Sheen Weight"].default_value = 0.18
+    yarn.inputs["Anisotropic"].default_value = 0.42
+    satin = thread_curves("TR-0001 • satin stitches", silk, 0.108)
+    panel = crown.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    level = min(t for edge in outline for _, t in edge) + 0.085
+    end = max(t for edge in outline for _, t in edge)
+    while level < end:
+        cuts = sorted(u + (v - u) * (level - t) / (w - t)
+                      for (u, t), (v, w) in outline if min(t, w) <= level < max(t, w))
+        for left, right in zip(cuts[::2], cuts[1::2]):
+            points = []
+            for j in range(9):
+                fraction = j / 8
+                u = left + (right - left) * fraction
+                points.append(panel_point(u, level + slope * u, 0.025 + 0.13 * math.sin(math.pi * fraction)))
+            strand(satin, points)
+        level += 0.205
+
+    # A doubled twill tab passes through a low-profile brushed nickel slider.
+    # Keep the band taut over the centre seam, then taper it into the side panels.
+    def strap_point(u, z, relief):
+        y = RY * math.sqrt(1 - (u / (1000 * RX)) ** 2 - (z / (1000 * HZ)) ** 2)
+        normal = Vector((-u / (1000 * RX ** 2), y / RY ** 2, z / (1000 * HZ ** 2))).normalized()
+        return Vector((-u / 1000, y, z / 1000)) + normal * (relief / 1000)
+
+    def band_depth(u):
+        taper = min(1, (40 - abs(u)) / 4)
+        return 1.8 * taper - 0.30 + 0.7 * math.exp(-((u - 25) / 2.5) ** 2)
+
+    verts, faces = [], []
+    for i in range(81):
+        u = i - 40
+        for z, bulge in ((1.1, 0), (1.5, 0.22), (4.5, 0.35), (7.5, 0.22), (7.9, 0)):
+            verts.append(strap_point(u, z, band_depth(u) + bulge))
+        if i:
+            for j in range(4):
+                k = i * 5 + j
+                faces.append((k - 5, k, k + 1, k - 4))
+    band_mesh = bpy.data.meshes.new("Folded twill")
+    band_mesh.from_pydata(verts, [], faces)
+    band_mesh.update()
+    band = bpy.data.objects.new("Cream adjustment strap", band_mesh)
+    bpy.context.collection.objects.link(band)
+    band.parent = crown
+    band_mesh.materials.append(bpy.data.materials["BillTwill"])
+    for face in band_mesh.polygons:
+        face.use_smooth = True
+    fold = band.modifiers.new("Folded edge", "SOLIDIFY")
+    fold.thickness = 0.00065
+    edge = band.modifiers.new("Soft selvage", "BEVEL")
+    edge.width = 0.0002
+    edge.segments = 3
+    topstitch = thread_curves("Strap edge stitching", thread, 0.12)
+    for z in (2.0, 7.0):
+        for i in range(-19, 19):
+            strand(topstitch, [strap_point(u, z, band_depth(u) + 0.25) for u in (2*i, 2*i + 1.35)])
+
+    nickel = bpy.data.materials.new("Brushed nickel")
+    nickel.use_nodes = True
+    metal = nickel.node_tree.nodes["Principled BSDF"]
+    metal.inputs["Base Color"].default_value = srgb("#9B9486")
+    metal.inputs["Metallic"].default_value = 0.92
+    metal.inputs["Roughness"].default_value = 0.32
+    frame = thread_curves("Adjustment slider", nickel, 0.63)
+    corners = []
+    for cx, cz, start in ((28.4, 7.5, 0), (21.6, 7.5, 90), (21.6, 1.5, 180), (28.4, 1.5, 270)):
+        for j in range(9):
+            theta = math.radians(start + j * 90 / 8)
+            corners.append(strap_point(cx + 1.1 * math.cos(theta), cz + 1.1 * math.sin(theta), 2.05))
+    strand(frame, corners, closed=True)
+    strand(frame, [strap_point(25, z, 1.65) for z in (0.4, 8.6)])
+
+    # Rest the assembled cap on its rear rim and the two low points of the bill.
+    # Rotate about the rim as one rigid object so all trim stays registered.
+    rear_contact = crown.location + Vector((0, RY, 0))
+    pose = (Matrix.Translation((0, RY, 0)) @ Matrix.Rotation(math.radians(-4), 4, "X")
+            @ Matrix.Translation(-rear_contact))
+    focus = pose @ (crown.location + panel_point(0, 12))
+    for part in (crown, bill, st, btn, *(o for o in bpy.data.objects if o.name.startswith("Torus"))):
+        part.matrix_world = pose @ part.matrix_world
+
+    target = Vector((0, -0.024, 0.029))
+    azimuth, elevation = map(math.radians, (35, 25))
+    direction = Vector((-math.sin(azimuth) * math.cos(elevation),
+                        math.cos(azimuth) * math.cos(elevation), math.sin(elevation)))
+    cam = camera(target + direction * 0.695, target, lens=85)
+    cam.data.dof.focus_distance = (cam.location - focus).dot(direction)
+    cam.data.dof.aperture_fstop = 22
 else:
     camera((0.0, -0.75, 0.22), (0, -0.03, 0.05), lens=85)
 render("cap_" + VIEW)
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "cap_" + VIEW + ".blend"))
+if VIEW != "back":
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "cap_" + VIEW + ".blend"))

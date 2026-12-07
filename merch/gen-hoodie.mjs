@@ -331,28 +331,25 @@ const board = `
   ${txt(W - 100, 128, "A02 · Hoodie", { size: 22, fill: INK, weight: 500, anchor: "end" })}
   ${txt(100, 196, "The hoodie is the certificate you wear: CLAIMED on your chest, the seal on your back, your serial down your sleeve.", { size: 20, fill: INK, weight: 500, anchor: "start" })}
 
-  ${txt(100, 300, "FLAT · FRONT", { size: 16, fill: INK, weight: 700, anchor: "start", ls: 3 })}
-  <g transform="translate(${FX} ${GY}) scale(${K})">${hoodieFront()}</g>
-  ${callout(...P(130, 175), ...P(250, -190), "Left chest · embroidery 80 × 28 mm")}
-  ${callout(slx, sly, ...P(250, -130), "Left sleeve · print 320 × 30 mm")}
-  ${dim(...P(-300, 780), ...P(300, 780), "600 mm chest (size L)")}
-
-  ${txt(780, 300, "FLAT · BACK", { size: 16, fill: INK, weight: 700, anchor: "start", ls: 3 })}
-  <g transform="translate(${BX} ${GY}) scale(${K})">${hoodieBack()}</g>
-  ${dim(...Q(-BP_W / 2, 280 + BP_H + 140), ...Q(BP_W / 2, 280 + BP_H + 140), "280 mm · top edge 260 mm below collar")}
-  ${dim(...Q(470, 260), ...Q(470, 260 + BP_H), "360 mm", true)}
-
-  ${txt(1480, 300, "STUDIO · ON BODY & DETAILS", { size: 16, fill: INK, weight: 700, anchor: "start", ls: 3 })}
+  ${txt(100, 300, "STUDIO · FRONT", { size: 16, fill: INK, weight: 700, anchor: "start", ls: 3 })}
+  ${txt(690, 300, "STUDIO · BACK", { size: 16, fill: INK, weight: 700, anchor: "start", ls: 3 })}
+  ${txt(1440, 300, "STUDIO · ON BODY & DETAILS", { size: 16, fill: INK, weight: 700, anchor: "start", ls: 3 })}
   <defs>
     ${FIG_DEFS}
-    <clipPath id="ob"><rect x="1480" y="330" width="720" height="480" rx="14"/></clipPath>
-    <clipPath id="df"><rect x="1480" y="852" width="350" height="224" rx="12"/></clipPath>
-    <clipPath id="de"><rect x="1850" y="852" width="350" height="224" rx="12"/></clipPath>
+    <clipPath id="sf"><rect x="100" y="330" width="540" height="700" rx="14"/></clipPath>
+    <clipPath id="sb"><rect x="690" y="330" width="540" height="700" rx="14"/></clipPath>
+    <clipPath id="ob"><rect x="1440" y="330" width="760" height="440" rx="14"/></clipPath>
+    <clipPath id="de"><rect x="1440" y="806" width="480" height="270" rx="12"/></clipPath>
+    <clipPath id="sl"><rect x="1940" y="806" width="260" height="270" rx="12"/></clipPath>
   </defs>
-  <image href="${embedJpg("A02_studio_on_body.png", 1200)}" x="1480" y="330" width="720" height="480" preserveAspectRatio="xMidYMid slice" clip-path="url(#ob)"/>
-  ${txt(1480, 834, "FULL-LENGTH · FRONT ON HER, BACK ON HIM · TR-0001 SLEEVE", { size: 12, fill: INK, weight: 700, anchor: "start", ls: 2.2 })}
-  <image href="${embedJpg("A02_3d_hoodie_front.png", 800)}" x="1480" y="852" width="350" height="224" preserveAspectRatio="xMidYMid slice" clip-path="url(#df)"/>
-  <image href="${embedJpg("A02_embroidery_detail.png", 800)}" x="1850" y="852" width="350" height="224" preserveAspectRatio="xMidYMid slice" clip-path="url(#de)"/>
+  <image href="${embedJpg("A02_3d_hoodie_front.png", 1000)}" x="100" y="330" width="540" height="700" preserveAspectRatio="xMidYMid slice" clip-path="url(#sf)"/>
+  ${dim(100, 1064, 640, 1064, "600 mm chest (size L) · left chest 80 × 28 mm · left sleeve 320 × 30 mm")}
+  <image href="${embedJpg("A02_3d_hoodie_back.png", 1000)}" x="690" y="330" width="540" height="700" preserveAspectRatio="xMidYMid slice" clip-path="url(#sb)"/>
+  ${dim(1260, 420, 1260, 920, "280 × 360 mm · 260 mm below collar", true)}
+  <image href="${embedJpg("A02_studio_on_body.png", 1200)}" x="1440" y="330" width="760" height="440" preserveAspectRatio="xMidYMid slice" clip-path="url(#ob)"/>
+  ${txt(1440, 792, "FULL-LENGTH · CHEST EMBROIDERY STUDY (80 × 28 MM) & BACK SEAL", { size: 12, fill: INK, weight: 700, anchor: "start", ls: 2.0 })}
+  <image href="${embedJpg("A02_embroidery_detail.png", 1000)}" x="1440" y="806" width="480" height="270" preserveAspectRatio="xMidYMid slice" clip-path="url(#de)"/>
+  <image href="${embedJpg("A02_3d_hoodie_back.png", 900)}" x="1840" y="690" width="460" height="620" preserveAspectRatio="xMidYMid slice" clip-path="url(#sl)"/>
 
   ${card(100, 1110, 560, 240, "FRONT · LEFT CHEST", [
     "Flat embroidery, Terac Blue thread",

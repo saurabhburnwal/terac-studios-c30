@@ -33,7 +33,7 @@ assets={
     'fit':STUDIO/'lookbook_full.png','stitch':STUDIO/'hoodie_chest_detail.png',
     'tote':STUDIO/'tote_front.png','reverse':STUDIO/'tote_back.png','carry':STUDIO/'carry_full.png',
     'A02board':ROOT/'merch/out/A02_board_preview.png','A04board':ROOT/'merch/out/A04_board_preview.png',
-    'volume':RENDER/'passport/three.png','cap':RENDER/'cap_three.png',
+    'cap':RENDER/'cap_three.png',
     'capface':RENDER/'cap_front.png','capdetail':RENDER/'cap_detail.png'}
 @functools.lru_cache
 def photo(key):
@@ -72,6 +72,9 @@ def spread(c,page):
         caption(c,'The certificate hoodie','Ecru fleece  /  chest stamp, back seal, sleeve serial',42,690)
         caption(c,'The expert passport','Natural canvas  /  six stamp slots',417,690)
         caption(c,'The first stamp','Cream twill  /  embroidered lockup',801,690)
+    elif page==3:
+        rect(c,0,0,1200,750,(0.906,0.902,0.882))
+        image(c,'A02board',0,0,1200,750,'contain')
     elif page==4:
         header(c,'A02   /   CLAIMED hoodie','The chest stamp')
         image(c,'front',40,119,405,574,mode='contain')
@@ -90,6 +93,9 @@ def spread(c,page):
         image(c,'fit',0,0,1200,695,mode='contain')
         label(c,'A02   /   On body',41,728,19,True)
         label(c,'Front and back  /  TR-0001 sleeve serial',735,728,15,False,muted)
+    elif page==9:
+        rect(c,0,0,1200,750,(0.906,0.902,0.882))
+        image(c,'A04board',0,0,1200,750,'contain')
     elif page==10:
         header(c,'A04   /   Tote and cap','The passport and its first stamp')
         image(c,'carry',40,118,461,576,'cover',(.44,.62))
@@ -99,10 +105,10 @@ def spread(c,page):
         label(c,'CLAIMED cap  /  70 mm embroidery',526,718,15,True)
     elif page==11:
         header(c,'A04   /   Expert passport tote','Three stamps earned. Three to go.')
-        image(c,'tote',40,117,475,574,'contain')
-        image(c,'volume',560,117,548,574,'contain')
-        caption(c,'Front print','Six slots on 12 oz natural canvas',42,706)
-        caption(c,'Freestanding construction study','Two sewn panels, an open mouth and flat cotton handles',561,706)
+        image(c,'tote',40,119,432,569,'contain')
+        image(c,'tote',500,148,659,468,focus=(.50,.56),zoom=1.35)
+        caption(c,'Six stamp slots on natural 12 oz canvas','Three stamped (01, 04, 05) and three left blank for future studies',501,650)
+        label(c,'380 × 420 mm tote',40,717,14,False,muted)
     elif page==12:
         header(c,'A04   /   Expert passport tote','The reverse')
         image(c,'reverse',40,119,432,569,'contain')
@@ -115,15 +121,18 @@ def spread(c,page):
         image(c,'capdetail',576,129,584,470,focus=(.5,.55))
         caption(c,'Six-panel cotton twill','Cream base with a centred front lockup',42,647)
         caption(c,'CLAIMED embroidery','Terac Blue thread  /  70 mm wide',578,647)
-pages=[2,4,5,6,10,11,12,13]
+pages=[2,3,4,5,6,9,10,11,12,13]
 for i in pages:
     name=dst/f'page-{i:02}'
     pdf=cairo.PDFSurface(str(name.with_suffix('.pdf')),1200,750)
     c=cairo.Context(pdf);spread(c,i);c.show_page();pdf.finish()
     pix=cairo.ImageSurface(cairo.FORMAT_RGB24,1920,1200)
     c=cairo.Context(pix);c.scale(1.6,1.6);spread(c,i);pix.write_to_png(str(name.with_suffix('.png')))
+src_pages=int(subprocess.check_output(['mutool','show',str(args.source_pdf),'trailer/Root/Pages/Count']).decode().strip())
 argslist=['mutool','merge','-o',str(dst/'SAURABH_C30_Merch.pdf'),'-O','compress,garbage=deduplicate']
-for i in range(1,17):
+for i in range(1,src_pages+1):
+    if src_pages==16 and i==14:
+        continue
     argslist.extend([str(dst/f'page-{i:02}.pdf'),'1'] if i in pages else [str(args.source_pdf),str(i)])
 subprocess.run(argslist,check=True)
 

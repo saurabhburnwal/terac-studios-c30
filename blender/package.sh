@@ -9,7 +9,7 @@ deck="$merch/${name}_Merch.pdf"
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 pages="$(pdfinfo "$deck" | awk '/^Pages:/{print $2}')"
-if [[ "$pages" != 16 ]]; then
+if [[ "$pages" != 15 && "$pages" != 16 ]]; then
   echo "The source deck has $pages pages. Check the page map before rebuilding." >&2
   exit 1
 fi
@@ -35,10 +35,10 @@ copy_view "$studio/hoodie_chest_detail.png" A02_embroidery_detail.png A02_embroi
 copy_view "$studio/tote_front.png" A04_3d_tote_front.png A04_3d_tote_front.png
 copy_view "$studio/tote_back.png" A04_3d_tote_back.png A04_3d_tote_back.png
 copy_view "$studio/carry_full.png" A04_studio_carry.png A04_studio_carry.png
-copy_view blender/renders/passport/three.png A04_3d_tote_three.png A04_3d_tote_three.png
 copy_view blender/renders/cap_three.png A04_3d_cap.png A04_3d_cap.png
 copy_view blender/renders/cap_detail.png A04_cap_detail.png A04_cap_detail.png
 copy_view blender/renders/cap_front.png A04_cap_front.png A04_cap_front.png
+copy_view blender/renders/cap_back.png A04_cap_back.png A04_cap_back.png
 copy_view "$stage/page-10.png" A04_3d_tote-and-cap.png A04_3d_tote-and-cap.png
 for id in A02 A04; do
   for target in "$merch/${name}_${id}_techpack.pdf" "merch/submit/${name}_${id}_techpack.pdf" "merch/techpack/$id.pdf"; do

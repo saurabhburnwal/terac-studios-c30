@@ -49,7 +49,7 @@ for (const p of S.placements || []) {
   page(p.name, `
   <div class="cols">
     <div class="col art"><div class="artbox" style="background:${e(p.ground || S.garment?.["Colour ref"] || "#ECE5D3")}"><img src="${url(p.art)}"></div>
-      <p class="cap">Artwork at true proportion. Vector master: ${e(p.art?.split("/").pop() || "")}</p></div>
+      <p class="cap">${p.caption ? e(p.caption) : `Artwork at true proportion. Vector master: ${e(p.art?.split("/").pop() || "")}`}</p></div>
     <div class="col">
       <h1>${e(p.name)}</h1>
       <table class="kv">${rows({ Method: p.method, "Finished size": p.size, Position: p.position, Colours: p.colours, ...(p.extra || {}) })}</table>

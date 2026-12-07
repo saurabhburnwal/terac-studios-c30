@@ -114,7 +114,8 @@
     },
     {
       "name": "Cap · back + under-brim",
-      "art": "../out/A04_cap_back_view.svg",
+      "art": "../out/A04_cap_back.png",
+      "caption": "Studio render, back view, serial TR-0001. Vector master: A04_cap_back_view.svg",
       "ground": "#E7E6E1",
       "method": "Back: flat embroidery. Under-brim: screen print, 1 ink",
       "size": "Back serial TR-0001: 6 mm cap height, about 45 mm wide",

@@ -2,8 +2,13 @@
 // Tote: screen print, 2 spot inks (Terac Blue + Ink) on natural canvas. Cream areas = no ink (canvas shows).
 // Cap: cream 6-panel, embroidery in Terac Blue. Lockup >= 50 mm; mark-only allowed below 30 mm.
 import { readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 
 const OUT = new URL("./out/", import.meta.url).pathname;
+const embedJpg = (file, width = 1000) => {
+  const b64 = execFileSync("ffmpeg", ["-loglevel", "error", "-i", OUT + file, "-vf", `scale=${width}:-1`, "-f", "image2pipe", "-vcodec", "mjpeg", "-q:v", "4", "-"]).toString("base64");
+  return `data:image/jpeg;base64,${b64}`;
+};
 const BLUE = "#0A06F7", INK = "#111111", CREAM = "#F7F6F2", CANVAS = "#ECE5D3", BG = "#E7E6E1";
 const FONT = "Geist, Inter, Helvetica, Arial, sans-serif";
 const MARK_D = readFileSync(new URL("./brand/logo.svg", import.meta.url), "utf8").match(/ d="([^"]+)"/)[1];
@@ -108,7 +113,7 @@ const capBackEmb = (cx, cy) => txt(cx, cy, "TR-0001", { size: 20, fill: BLUE, we
 
 writeFileSync(OUT + "A04_cap_front_embroidery.svg", svg(320, 140, `${capFrontEmb(160, 70)}`, "A04 Cap — front embroidery, 70 x 26 mm, Terac Blue thread"));
 
-// ---------- A04 presentation board ----------
+// ---------- A04 presentation board (studio + 3D renders, matching A05 layout) ----------
 const W = 2300, H = 1500;
 const board = `
   <rect width="${W}" height="${H}" fill="${BG}"/>
@@ -117,27 +122,45 @@ const board = `
   ${txt(W - 100, 128, "A04 · Tote and cap · a pair", { size: 22, fill: INK, weight: 500, anchor: "end" })}
   ${txt(100, 196, "The tote is an expert passport: one stamp per study. The cap carries the stamp you get first — CLAIMED.", { size: 20, fill: INK, weight: 500, anchor: "start" })}
 
-  ${txt(100, 300, "TOTE · FRONT", { size: 16, fill: INK, weight: 700, anchor: "start", ls: 3 })}
-  ${toteBody(100, 520, toteFrontArt)}
-  ${dim(100, 1140, 100 + TW, 1140, "380 mm")}
-  ${txt(760, 300, "TOTE · BACK", { size: 16, fill: INK, weight: 700, anchor: "start", ls: 3 })}
-  ${toteBody(760, 520, toteBackArt)}
-  ${dim(760 + TW + 34, 520, 760 + TW + 34, 520 + TH, "420 mm", true)}
-  ${txt(100, 1200, "Natural cotton canvas, 12 oz · screen print, 2 spot inks: Terac Blue (Pantone Blue 072 C) + Ink · canvas shows through for the light areas", { size: 15, fill: INK, weight: 500, anchor: "start" })}
+  <defs>
+    <clipPath id="atf"><rect x="100" y="330" width="540" height="720" rx="14"/></clipPath>
+    <clipPath id="atb"><rect x="720" y="330" width="540" height="720" rx="14"/></clipPath>
+    <clipPath id="ac1"><rect x="1440" y="330" width="760" height="390" rx="14"/></clipPath>
+    <clipPath id="ac2"><rect x="1440" y="736" width="760" height="174" rx="12"/></clipPath>
+  </defs>
 
-  ${txt(1880, 300, "CAP · FRONT", { size: 16, fill: INK, weight: 700, anchor: "middle", ls: 3 })}
-  <g transform="translate(1880 600) scale(0.8)">${capFront(0, 0, capFrontEmb(0, -86))}</g>
-  ${txt(1880, 730, "CAP · BACK", { size: 16, fill: INK, weight: 700, anchor: "middle", ls: 3 })}
-  <g transform="translate(1880 990) scale(0.8)">${capBack(0, 0, capBackEmb(0, -100))}</g>
+  ${txt(100, 300, "TOTE · FRONT (STUDIO)", { size: 16, fill: INK, weight: 700, anchor: "start", ls: 3 })}
+  <image href="${embedJpg("A04_3d_tote_front.png", 1000)}" x="100" y="330" width="540" height="720" preserveAspectRatio="xMidYMid slice" clip-path="url(#atf)"/>
+  ${dim(100, 1084, 640, 1084, "380 mm")}
 
-  <g transform="translate(1670 1060)">
-    <rect width="440" height="210" rx="10" fill="${CREAM}"/>
-    ${txt(24, 38, "CAP SPEC", { size: 14, fill: INK, weight: 700, anchor: "start", ls: 3 })}
-    ${txt(24, 72, "Cream 6-panel, unstructured, brass buckle", { size: 15, fill: INK, weight: 500, anchor: "start" })}
-    ${txt(24, 100, "Front: flat embroidery, Terac Blue thread", { size: 15, fill: INK, weight: 500, anchor: "start" })}
-    ${txt(24, 124, "stamp lockup 70 × 26 mm (≥ 50 mm rule)", { size: 15, fill: INK, weight: 500, anchor: "start" })}
-    ${txt(24, 152, "Back: TR-0001 serial, 6 mm caps", { size: 15, fill: INK, weight: 500, anchor: "start" })}
-    ${txt(24, 180, "Under-brim print: “Everyone is an expert in something.”", { size: 15, fill: INK, weight: 500, anchor: "start" })}
+  ${txt(720, 300, "TOTE · BACK (STUDIO)", { size: 16, fill: INK, weight: 700, anchor: "start", ls: 3 })}
+  <image href="${embedJpg("A04_3d_tote_back.png", 1000)}" x="720" y="330" width="540" height="720" preserveAspectRatio="xMidYMid slice" clip-path="url(#atb)"/>
+  ${dim(1290, 330, 1290, 1050, "420 mm", true)}
+
+  <g transform="translate(100 1136)">
+    <rect width="1160" height="196" rx="12" fill="${CREAM}"/>
+    ${txt(28, 44, "TOTE SPEC · NATURAL 12 OZ CANVAS", { size: 14, fill: INK, weight: 700, anchor: "start", ls: 3 })}
+    ${txt(28, 86, "Flat-sewn 380 × 420 mm natural cotton canvas · 2 spot inks: Terac Blue (Pantone Blue 072 C) + Ink", { size: 16, fill: INK, weight: 500, anchor: "start" })}
+    ${txt(28, 120, "Front: Expert Passport TR-0001 with 6 stamp slots (3 stamped, 3 left blank as “YOUR NEXT STAMP”)", { size: 16, fill: INK, weight: 500, anchor: "start" })}
+    ${txt(28, 154, "Back: “Everyone is an expert in something.” · terac.com · DROP 01 — CLAIMED · canvas shows through", { size: 16, fill: INK, weight: 500, anchor: "start" })}
+  </g>
+
+  ${txt(1440, 300, "CAP · 3D STUDIO (70 MM EMBROIDERY)", { size: 16, fill: INK, weight: 700, anchor: "start", ls: 3 })}
+  <image href="${embedJpg("A04_3d_cap.png", 1100)}" x="1440" y="330" width="760" height="390" preserveAspectRatio="xMidYMid slice" clip-path="url(#ac1)"/>
+  <image href="${embedJpg("A04_cap_detail.png", 1100)}" x="1440" y="736" width="760" height="174" preserveAspectRatio="xMidYMid slice" clip-path="url(#ac2)"/>
+
+  <g transform="translate(1440 936)">
+    <rect width="760" height="396" rx="12" fill="${CREAM}"/>
+    ${txt(28, 44, "CAP SPEC · CREAM 6-PANEL TWILL", { size: 14, fill: INK, weight: 700, anchor: "start", ls: 3 })}
+    ${txt(28, 88, "Cream 6-panel, unstructured brushed cotton twill, brass slide buckle", { size: 16, fill: INK, weight: 500, anchor: "start" })}
+    ${txt(28, 122, "Front: flat embroidery, Terac Blue thread — CLAIMED stamp lockup 70 × 26 mm (≥ 50 mm rule)", { size: 16, fill: INK, weight: 500, anchor: "start" })}
+    ${txt(28, 156, "Back: TR-0001 serial in Terac Blue thread above the arch, 6 mm caps", { size: 16, fill: INK, weight: 500, anchor: "start" })}
+    ${txt(28, 190, "Under-brim print: “Everyone is an expert in something.”", { size: 16, fill: INK, weight: 500, anchor: "start" })}
+    <g transform="translate(565 268)">
+      <rect width="166" height="96" rx="8" fill="#FFFFFF" stroke="${INK}" stroke-opacity="0.14"/>
+      ${txt(83, 55, "TR-0001", { size: 16, fill: BLUE, weight: 700, ls: 3 })}
+    </g>
+    ${txt(28, 344, "Back embroidery preview (Terac Blue thread on cream twill)", { size: 14, fill: INK, weight: 500, anchor: "start" })}
   </g>
   ${txt(100, H - 70, "Every piece follows the brand kit: Terac Blue #0A06F7 exact, official mark unaltered, Geist only, max 3 inks.", { size: 15, fill: INK, weight: 500, anchor: "start" })}`;
 writeFileSync(OUT + "A04_board_tote-and-cap.svg", svg(W, H, board, "A04 Tote and cap — CLAIMED"));
