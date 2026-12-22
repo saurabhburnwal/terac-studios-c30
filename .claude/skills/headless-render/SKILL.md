@@ -7,12 +7,12 @@ description: Render SVG or HTML to PNG, PDF or MP4 with the system google-chrome
 
 The Playwright MCP browser is shared by every Claude session on this machine. If one session holds it, the others get `Browser is already in use`. That blocked the Terac sessions several times. These scripts call `google-chrome` directly with a fresh `--user-data-dir` each time, so any number of sessions can render in parallel. They need no browser lock and no permission changes.
 
-Scripts live in `.claude/skills/headless-render/scripts/`, relative to the project root `/home/krypton/MCA/Terac`.
+Scripts live in `.claude/skills/headless-render/scripts/`, relative to the project root `/home/krypton/MCA/Hackathon/Terac`.
 
 ## PNG or PDF from SVG or HTML
 
 ```bash
-S=/home/krypton/MCA/Terac/.claude/skills/headless-render/scripts
+S=/home/krypton/MCA/Hackathon/Terac/.claude/skills/headless-render/scripts
 $S/render.sh merch/out/A02_board_hoodie.svg /tmp/a02.png 2300 1500
 $S/render.sh product/board.html /tmp/p09.pdf 1920 1080
 ```

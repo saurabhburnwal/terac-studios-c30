@@ -10,7 +10,7 @@ The form closes at **8:00 PM IST sharp**. Design ends at 7:30. Start packaging b
 ## 1. Check (repeat after every change)
 
 ```bash
-node /home/krypton/MCA/Terac/.claude/skills/terac-submit/scripts/check-submission.mjs
+node /home/krypton/MCA/Hackathon/Terac/.claude/skills/terac-submit/scripts/check-submission.mjs
 # --dir submissions --name SAURABH --code C30 are the defaults
 ```
 

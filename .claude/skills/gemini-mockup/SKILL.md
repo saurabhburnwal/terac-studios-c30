@@ -23,8 +23,8 @@ Never paste the key into chat, notes, a generator, or any file in the project or
 ## Workflow
 
 ```bash
-G=/home/krypton/MCA/Terac/.claude/skills/gemini-mockup/scripts
-H=/home/krypton/MCA/Terac/.claude/skills/headless-render/scripts
+G=/home/krypton/MCA/Hackathon/Terac/.claude/skills/gemini-mockup/scripts
+H=/home/krypton/MCA/Hackathon/Terac/.claude/skills/headless-render/scripts
 node $G/gemini-image.mjs --list                      # check key + model names
 # 1. blank base (no text, no logos), 4:5 portrait or 3:2 landscape
 node $G/gemini-image.mjs --aspect 4:5 --size 2K --out /tmp/base.png --prompt \

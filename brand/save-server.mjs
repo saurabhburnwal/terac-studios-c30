@@ -1,9 +1,9 @@
-// Local-only helper: serves /home/krypton/MCA/Terac and lets the brand generator page save SVG/PNG files into brand/out/.
+// Local-only helper: serves /home/krypton/MCA/Hackathon/Terac and lets the brand generator page save SVG/PNG files into brand/out/.
 import { createServer } from "node:http";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { extname, join, normalize, basename } from "node:path";
 
-const ROOT = "/home/krypton/MCA/Terac";
+const ROOT = "/home/krypton/MCA/Hackathon/Terac";
 const OUT = join(ROOT, "brand/out");
 const TYPES = { ".html": "text/html", ".svg": "image/svg+xml", ".js": "text/javascript", ".mjs": "text/javascript", ".png": "image/png", ".mp4": "video/mp4", ".json": "application/json", ".css": "text/css" };
 await mkdir(OUT, { recursive: true });

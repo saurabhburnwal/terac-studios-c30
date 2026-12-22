@@ -30,7 +30,7 @@ Resources: artifact https://claude.ai/artifact/RUSb2XUBwHpaAQ9nDSjEPF (forms and
 - Palette: Terac Blue, Ink `#111111`, Cream `#F7F6F2`, Canvas/Ecru `#ECE5D3`, board background `#E7E6E1`.
 - User decisions (see memory): the GROUND TRUTH black sticker is the wildcard direction, and the M03 logo dots emerge from near the centre, not the screen edge.
 
-## Where things live (`/home/krypton/MCA/Terac`)
+## Where things live (`/home/krypton/MCA/Hackathon/Terac`)
 | Track | Work folder | Generators | Final files |
 |---|---|---|---|
 | Merch | `merch/` | `gen-drop.mjs` A01, `gen-hoodie.mjs` A02, `gen-stickers.mjs` A03, `gen-tote-cap.mjs` A04, `gen-wildcard.mjs` A05 | `merch/submit/`, then `submissions/SAURABH_C30_Merch/` |

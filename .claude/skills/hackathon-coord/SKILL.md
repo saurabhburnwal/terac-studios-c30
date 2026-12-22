@@ -10,7 +10,7 @@ Up to four sessions worked in this project at once. What went wrong:
 - Sessions restarted under new names, so replies went to a dead socket (`ENOENT ... socket path is stale`).
 - Two sessions edited the same generator (`gen-hoodie.mjs`) minutes apart. The second render silently replaced the reviewed one.
 
-## The board: `/home/krypton/MCA/Terac/STATUS.md`
+## The board: `/home/krypton/MCA/Hackathon/Terac/STATUS.md`
 
 It is the single source of truth, because session names change and the file doesn't. Read it before starting and update it when you take or finish work. Keep it short:
 

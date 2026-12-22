@@ -2,7 +2,7 @@
 import bpy, math, os
 from mathutils import Vector
 
-ROOT = "/home/krypton/MCA/Terac/blender"
+ROOT = "/home/krypton/MCA/Hackathon/Terac/blender"
 TEX = os.path.join(ROOT, "tex")
 OUT = os.path.join(ROOT, "renders")
 os.makedirs(OUT, exist_ok=True)

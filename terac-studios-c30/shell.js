@@ -104,6 +104,22 @@
     document.addEventListener("pointerdown", function (e) { var el = e.target.closest && e.target.closest(SEL); if (el && !el.closest(".ts-bar")) { el.style.transition = "transform .08s"; el.style.transform = "perspective(900px) scale(.97)"; } }, true);
     document.addEventListener("pointerup", function (e) { var el = e.target.closest && e.target.closest(SEL); if (!el || el.closest(".ts-bar")) return; var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1;
       el.style.transform = ""; el.style.transition = ""; el.style.setProperty("--fz", (x >= 0 ? -1 : 1) * 3 + "deg"); el.style.setProperty("--fy", x * 10 + "deg"); el.classList.remove("ts-flick"); void el.offsetWidth; el.classList.add("ts-flick"); }, true);
+    /* scroll reveal, v2 (opt in per page with <html data-reveal>): subtle vertical move + opacity only. Uses the independent `translate` property so it never fights the hover tilt on `transform`. */
+    if (document.documentElement.hasAttribute("data-reveal")) {
+      var st3 = document.createElement("style");
+      st3.textContent = ".ts-rx{opacity:0;translate:0 18px;transition:opacity .8s cubic-bezier(.22,.61,.36,1),translate .8s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0ms)}.ts-rx.in{opacity:1;translate:0 0}";
+      document.head.appendChild(st3);
+      var RX = "main > section > *, main > nav > *, main > .sec-head, main > .grid > *, main > .stack > *";
+      var rxItems = [].slice.call(document.querySelectorAll(document.documentElement.getAttribute("data-reveal") || RX));
+      if ("IntersectionObserver" in window) {
+        var rxIo = new IntersectionObserver(function (es) {
+          var batch = es.filter(function (en) { return en.isIntersecting; });
+          batch.forEach(function (en, i) { en.target.style.setProperty("--d", Math.min(i, 4) * 80 + "ms"); en.target.classList.add("in"); rxIo.unobserve(en.target); });
+        }, { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+        rxItems.forEach(function (el) { if (el.getBoundingClientRect().top > innerHeight * .92) { el.classList.add("ts-rx"); rxIo.observe(el); } });
+      }
+      return;
+    }
     /* scroll reveal */
     var items = [].slice.call(document.querySelectorAll("main figure, main .tile, main .card, main h2, .ts-pn a.c"));
     if ("IntersectionObserver" in window) {

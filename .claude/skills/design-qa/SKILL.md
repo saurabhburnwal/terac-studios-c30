@@ -12,8 +12,8 @@ Scripts are in `.claude/skills/design-qa/scripts/`. Rendering and measuring use 
 ## 1. Automated checks (about 30 s)
 
 ```bash
-Q=/home/krypton/MCA/Terac/.claude/skills/design-qa/scripts
-H=/home/krypton/MCA/Terac/.claude/skills/headless-render/scripts
+Q=/home/krypton/MCA/Hackathon/Terac/.claude/skills/design-qa/scripts
+H=/home/krypton/MCA/Hackathon/Terac/.claude/skills/headless-render/scripts
 node $Q/brand-check.mjs merch/out brand/out product motion   # exit 1 on FAIL
 $Q/text-fit.sh merch/out/A02_board_hoodie.svg 2300 1500       # text leaving its card/frame/canvas
 $H/measure.sh <file.svg> '<selector>' W H                       # gaps and margins in px

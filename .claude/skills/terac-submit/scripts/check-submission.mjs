@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 
 const a = process.argv.slice(2), opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
-const DIR = opt("--dir", "/home/krypton/MCA/Terac/submissions"), NAME = opt("--name", "SAURABH"), CODE = opt("--code", "C30");
+const DIR = opt("--dir", "/home/krypton/MCA/Hackathon/Terac/submissions"), NAME = opt("--name", "SAURABH"), CODE = opt("--code", "C30");
 const TRACK_LETTER = { Product: "P", Merch: "A", Apparel: "A", Brand: "B", Motion: "M" };
 const nameRx = new RegExp(`^${NAME}_${CODE}_(([PABM])(0[1-9]|1[0-2]))(_[A-Za-z0-9.\\-_]+)?\\.(png|jpe?g|svg|pdf|mp4|webm|gif|fig|zip)$`);
 const trackPdfRx = new RegExp(`^${NAME}_${CODE}_(Product|Merch|Apparel|Brand|Motion)\\.pdf$`);

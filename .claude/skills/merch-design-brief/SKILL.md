@@ -12,8 +12,8 @@ Script: `.claude/skills/merch-design-brief/scripts/tech-pack.mjs`. Worked exampl
 ## Make one
 
 ```bash
-K=/home/krypton/MCA/Terac/.claude/skills/merch-design-brief
-H=/home/krypton/MCA/Terac/.claude/skills/headless-render/scripts
+K=/home/krypton/MCA/Hackathon/Terac/.claude/skills/merch-design-brief
+H=/home/krypton/MCA/Hackathon/Terac/.claude/skills/headless-render/scripts
 cp $K/examples/A02.json $K/examples/A04.json        # start from the example, then edit facts
 node $K/scripts/tech-pack.mjs $K/examples/A04.json /tmp/A04_tp.html
 $H/render.sh /tmp/A04_tp.html merch/submit/SAURABH_C30_A04_techpack.pdf 1123 794 12000

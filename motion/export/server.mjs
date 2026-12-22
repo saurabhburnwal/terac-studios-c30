@@ -4,7 +4,7 @@
 import { createServer } from "node:http";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { join, normalize, extname } from "node:path";
-const ROOT = "/home/krypton/MCA/Terac", FR = join(ROOT, "motion/export/frames");
+const ROOT = "/home/krypton/MCA/Hackathon/Terac", FR = join(ROOT, "motion/export/frames");
 await mkdir(FR, { recursive: true });
 const T = { ".html": "text/html", ".svg": "image/svg+xml", ".mp4": "video/mp4" };
 createServer(async (req, res) => {
